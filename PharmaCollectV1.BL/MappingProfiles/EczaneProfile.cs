@@ -1,0 +1,20 @@
+using AutoMapper;
+using PharmaCollectV1.BL.DTOs;
+using PharmaCollectV1.Core.Entities.Concrete;
+
+namespace PharmaCollectV1.BL.MappingProfiles
+{
+    internal class EczaneProfile : Profile
+    {
+        public EczaneProfile()
+        {
+
+            // DTO to Entity mapping (two-way)
+            CreateMap<EczaneDTO, Eczane>()
+                .ReverseMap()
+                .ForMember(dest => dest.IlceAdi, opt => opt.MapFrom(src => src.Ilce.Ad))
+                .ForMember(dest => dest.IlAdi, opt => opt.MapFrom(src => src.Ilce.Il.Ad))
+                .ForMember(dest => dest.EPosta, opt => opt.MapFrom(src => src.Kullanici.EPosta));
+        }
+    }
+}

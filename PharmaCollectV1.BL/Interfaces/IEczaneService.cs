@@ -1,0 +1,16 @@
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
+using PharmaCollectV1.BL.DTOs;
+
+namespace PharmaCollectV1.BL.Interfaces
+{
+    internal interface IEczaneService
+    {
+        Task<List<EczaneDTO>> GetAllAsync();
+        Task<EczaneDTO> GetByIdAsync(int id);
+        Task AddAsync(EczaneDTO dto);
+        Task UpdateAsync(EczaneDTO dto);
+        Task DeleteAsync(int id);
+        
+    }
+}

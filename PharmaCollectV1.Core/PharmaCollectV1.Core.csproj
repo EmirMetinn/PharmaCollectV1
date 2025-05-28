@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="PharmaCollectV1.DAL" />
+		<InternalsVisibleTo Include="PharmaCollectV1.BL" />
+		<InternalsVisibleTo Include="PharmaCollectV1.Infrastructure" />
+		<InternalsVisibleTo Include="PharmaCollectV1.UI" />
+	</ItemGroup>
+
+</Project>

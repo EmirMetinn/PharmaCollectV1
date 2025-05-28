@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PharmaCollectV1.UI" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PharmaCollectV1.Core\PharmaCollectV1.Core.csproj" />
+    <ProjectReference Include="..\PharmaCollectV1.DAL\PharmaCollectV1.DAL.csproj" />
+    <ProjectReference Include="..\PharmaCollectV1.Infrastructure\PharmaCollectV1.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
+  </ItemGroup>
+
+</Project>
+
