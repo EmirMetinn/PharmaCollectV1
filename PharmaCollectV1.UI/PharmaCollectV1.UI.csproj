@@ -19,4 +19,9 @@
 		<ProjectReference Include="..\PharmaCollectV1.Infrastructure\PharmaCollectV1.Infrastructure.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Areas\Admin\Views\" />
+	  <Folder Include="Controllers\" />
+	</ItemGroup>
+
 </Project>

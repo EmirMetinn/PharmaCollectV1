@@ -1,6 +1,6 @@
 ﻿using System.Linq.Expressions;
 
-public interface IRepository<T> where T : class
+internal interface IRepository<T> where T : class
 {
 
     /// <summary>
@@ -14,7 +14,7 @@ public interface IRepository<T> where T : class
     /// Türe göre güncelleme
     /// </summary>
     /// <param name="entity"></param>
-    public void Update(T entity);
+    public  void Update(T entity);
 
 
     /// <summary>
@@ -22,10 +22,9 @@ public interface IRepository<T> where T : class
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    public T GetById(int id);
+    public  Task<T> GetById(int id);
 
 
-    public T GetByIdwithIncludes(int id);
 
 
     /// <summary>
@@ -33,7 +32,7 @@ public interface IRepository<T> where T : class
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    public T GetDeletedById(int id);
+    public Task<T> GetDeletedById(int id);
 
 
     /// <summary>
@@ -53,34 +52,29 @@ public interface IRepository<T> where T : class
     /// hepsini getirme
     /// </summary>
     /// <returns></returns>
-    public IQueryable<T> GetAll();
+    public Task<IQueryable<T>> GetAll();
 
     /// <summary>
     /// Silinenlerin hepsini getir 
     /// </summary>
     /// <returns></returns>
-    public IQueryable<T> GetAllDeleted();
+    public Task<IQueryable<T>> GetAllDeleted();
 
     /// <summary>
     /// Kritere göre arama
     /// </summary>
     /// <param name="predicate"></param>
     /// <returns></returns>
-    public IQueryable<T> Search(Expression<Func<T, bool>> predicate);
+    public Task<IQueryable<T>> Search(Expression<Func<T, bool>> predicate);
 
 
     /// <summary>
     /// Getirilmek istenen nesnelerin bütün navigationlarıyla beraber getirilmesi
     /// </summary>
     /// <returns></returns>
-    public IQueryable<T> GetAllWithIncludes();
+    public  Task<IQueryable<T>> GetAllWithIncludes();
 
 
-    /// <summary>
-    /// Hangilerini include edeceğini parametre olarak biz verelim
-    /// </summary>
-    /// <returns></returns>
-    public IQueryable<T> GetAllWithSelectedIncludes(params string[] navigationProperties);
 
 
     /// <summary>

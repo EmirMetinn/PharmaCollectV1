@@ -36,5 +36,12 @@ namespace PharmaCollectV1.DAL.Repositories
                 .Where(e => e.IlceId == ilceId)
                 .ToListAsync();
         }
+
+        public async Task<IEnumerable<Ilce>> GetAllWithIlAsync()
+        {
+            return await _dbSet
+                .Include(i => i.Il)
+                .ToListAsync();
+        }
     }
 } 

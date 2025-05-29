@@ -5,12 +5,10 @@ using PharmaCollectV1.DAL.Interfaces;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class RolRepository : GenericRepository<Rol>, IRolRepository
+    internal class UrunRepository : GenericRepository<Urun>, IUrunRepository
     {
-        public RolRepository(PharmaCollectDbContext context) : base(context)
+        public UrunRepository(PharmaCollectDbContext context) : base(context)
         {
         }
-
-
     }
 } 

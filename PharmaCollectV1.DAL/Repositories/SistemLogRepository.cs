@@ -20,13 +20,6 @@ namespace PharmaCollectV1.DAL.Repositories
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<SistemLog>> GetLogsByUserAsync(int kullaniciId)
-        {
-            return await _dbSet
-                .Where(sl => sl.KullaniciId == kullaniciId)
-                .OrderByDescending(sl => sl.Tarih)
-                .ToListAsync();
-        }
 
 
     }

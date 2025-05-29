@@ -2,8 +2,8 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface IRolRepository : IRepository<Rol>
+    internal interface IUrunRepository : IRepository<Urun>
     {
-
+        
     }
 } 

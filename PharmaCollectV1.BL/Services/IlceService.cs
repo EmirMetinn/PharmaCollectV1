@@ -4,6 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -13,22 +14,23 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IIlceRepository _ilceRepository;
 
         public IlceService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _ilceRepository=(IIlceRepository)_unitOfWork.GetRepository<Ilce>();
             _mapper = mapper;
         }
-
         public async Task<List<IlceDTO>> GetAllAsync()
         {
-            var list = await _unitOfWork.Ilce.GetAllWithIncludes().ToListAsync();
+            var list = await _ilceRepository.GetAllWithIncludes().ToListAsync();
             return _mapper.Map<List<IlceDTO>>(list);
         }
 
         public async Task<IlceDTO> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.Ilce.GetByIdWithIncludes(id);
+            var entity = await _ilceRepository.GetById(id);
             return _mapper.Map<IlceDTO>(entity);
         }
 

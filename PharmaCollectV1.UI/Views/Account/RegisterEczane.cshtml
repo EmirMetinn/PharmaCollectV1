@@ -1,0 +1,222 @@
+@model PharmaCollectV1.UI.ViewModels.Account.EczaneRegisterViewModel
+@{
+    ViewData["Title"] = "Eczane Kaydı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient bg-primary text-white text-center py-4">
+                    <h2 class="mb-0">
+                        <i class="fas fa-clinic-medical me-3"></i>Eczane Kaydı
+                    </h2>
+                    <p class="mb-0 mt-2 opacity-75">Eczanenizi PharmaCollect platformuna kaydedin</p>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="RegisterEczane" method="post" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <!-- Hesap Bilgileri -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-user-circle me-2"></i>Hesap Bilgileri
+                                </h5>
+                                <hr>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label fw-bold">
+                                    <i class="fas fa-envelope me-2"></i>E-posta Adresi
+                                </label>
+                                <input asp-for="Email" class="form-control form-control-lg" placeholder="ornek@email.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Password" class="form-label fw-bold">
+                                    <i class="fas fa-lock me-2"></i>Şifre
+                                </label>
+                                <input asp-for="Password" type="password" class="form-control form-control-lg" placeholder="En az 6 karakter" />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ConfirmPassword" class="form-label fw-bold">
+                                    <i class="fas fa-lock me-2"></i>Şifre Tekrarı
+                                </label>
+                                <input asp-for="ConfirmPassword" type="password" class="form-control form-control-lg" placeholder="Şifrenizi tekrar giriniz" />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Eczane Bilgileri -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-clinic-medical me-2"></i>Eczane Bilgileri
+                                </h5>
+                                <hr>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="EczaneAdi" class="form-label fw-bold">
+                                    <i class="fas fa-store me-2"></i>Eczane Adı
+                                </label>
+                                <input asp-for="EczaneAdi" class="form-control form-control-lg" placeholder="Eczane adını giriniz" />
+                                <span asp-validation-for="EczaneAdi" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="SahipAdSoyad" class="form-label fw-bold">
+                                    <i class="fas fa-user me-2"></i>Eczane Sahibi
+                                </label>
+                                <input asp-for="SahipAdSoyad" class="form-control form-control-lg" placeholder="Ad Soyad" />
+                                <span asp-validation-for="SahipAdSoyad" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Telefon" class="form-label fw-bold">
+                                    <i class="fas fa-phone me-2"></i>Telefon Numarası
+                                </label>
+                                <input asp-for="Telefon" class="form-control form-control-lg" placeholder="0XXX XXX XX XX" />
+                                <span asp-validation-for="Telefon" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Konum Bilgileri -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h5 class="text-primary mb-3">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Konum Bilgileri
+                                </h5>
+                                <hr>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IlId" class="form-label fw-bold">
+                                    <i class="fas fa-map me-2"></i>İl
+                                </label>
+                                <select asp-for="IlId" class="form-select form-select-lg" asp-items="@Model.Iller" id="ilSelect">
+                                    <option value="">İl seçiniz</option>
+                                </select>
+                                <span asp-validation-for="IlId" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IlceId" class="form-label fw-bold">
+                                    <i class="fas fa-map-pin me-2"></i>İlçe
+                                </label>
+                                <select asp-for="IlceId" class="form-select form-select-lg" asp-items="@Model.Ilceler" id="ilceSelect">
+                                    <option value="">İlçe seçiniz</option>
+                                </select>
+                                <span asp-validation-for="IlceId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-12 mb-3">
+                                <label asp-for="Adres" class="form-label fw-bold">
+                                    <i class="fas fa-address-card me-2"></i>Adres
+                                </label>
+                                <textarea asp-for="Adres" class="form-control" rows="3" placeholder="Eczane adresini detaylı olarak giriniz"></textarea>
+                                <span asp-validation-for="Adres" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Uyarı Mesajı -->
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Bilgilendirme:</strong> Kaydınız tamamlandıktan sonra sistem yöneticisi tarafından onaylanması gerekmektedir. 
+                            Onay sürecinde e-posta adresinize bilgilendirme gönderilecektir.
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a asp-action="Login" class="btn btn-outline-secondary btn-lg me-md-2">
+                                        <i class="fas fa-arrow-left me-2"></i>Geri Dön
+                                    </a>
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-save me-2"></i>Kayıt Ol
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // İl seçildiğinde İlçeleri yükle
+            $('#ilSelect').change(function() {
+                var ilId = $(this).val();
+                var ilceSelect = $('#ilceSelect');
+                
+                // İlçe dropdown'ını temizle
+                ilceSelect.empty();
+                ilceSelect.append('<option value="">İlçe seçiniz</option>');
+                
+                if (ilId && ilId != '') {
+                    // AJAX ile ilçeleri getir
+                    $.ajax({
+                        url: '/api/api/ilceler/' + ilId,
+                        type: 'GET',
+                        success: function(data) {
+                            $.each(data, function(index, item) {
+                                ilceSelect.append('<option value="' + item.value + '">' + item.text + '</option>');
+                            });
+                        },
+                        error: function() {
+                            alert('İlçeler yüklenirken hata oluştu.');
+                        }
+                    });
+                }
+            });
+
+            // Form validation styling
+            $('form').on('submit', function() {
+                $(this).find('input, select, textarea').removeClass('is-invalid is-valid');
+                
+                $(this).find('.field-validation-error').each(function() {
+                    if ($(this).text().trim() !== '') {
+                        $(this).closest('.mb-3').find('input, select, textarea').addClass('is-invalid');
+                    }
+                });
+                
+                $(this).find('input, select, textarea').each(function() {
+                    if (!$(this).hasClass('is-invalid') && $(this).val().trim() !== '') {
+                        $(this).addClass('is-valid');
+                    }
+                });
+            });
+            
+            // Real-time validation
+            $('input, select, textarea').on('blur', function() {
+                var field = $(this);
+                var validation = field.closest('.mb-3').find('.field-validation-error');
+                
+                if (validation.length > 0 && validation.text().trim() === '') {
+                    field.removeClass('is-invalid').addClass('is-valid');
+                } else if (validation.length > 0 && validation.text().trim() !== '') {
+                    field.removeClass('is-valid').addClass('is-invalid');
+                }
+            });
+        });
+    </script>
+} 
