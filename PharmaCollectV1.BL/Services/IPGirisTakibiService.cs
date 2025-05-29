@@ -4,6 +4,7 @@ using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -13,82 +14,48 @@ namespace PharmaCollectV1.BL.Services
         private readonly IMapper _mapper;
         private const int MaxGirisDenemesi = 5;
         private const int GirisDenemesiSuresiDakika = 15;
+        private readonly IIPGirisTakibiRepository _ipGirisTakibiRepository;
+
 
         public IPGirisTakibiService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _ipGirisTakibiRepository= (IIPGirisTakibiRepository)unitOfWork.GetRepository<IPGirisTakibi>();
             _mapper = mapper;
         }
 
         public async Task<List<IPGirisTakibiDTO>> GetAllAsync()
         {
-            var entities = await _unitOfWork.Repository<IPGirisTakibi>().GetAllAsync();
+            var entities = await _ipGirisTakibiRepository.GetAll();
             return _mapper.Map<List<IPGirisTakibiDTO>>(entities);
         }
 
         public async Task<IPGirisTakibiDTO?> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.Repository<IPGirisTakibi>().GetByIdAsync(id);
+            var entity = await _ipGirisTakibiRepository.GetById(id);
             return _mapper.Map<IPGirisTakibiDTO>(entity);
         }
 
-        public async Task<List<IPGirisTakibiDTO>> GetByKullaniciIdAsync(int kullaniciId)
+        public async Task AddAsync(IPGirisTakibiDTO dto)
         {
-            var entities = await _unitOfWork.Repository<IPGirisTakibi>()
-                .GetQueryable()
-                .Where(ip => ip.KullaniciId == kullaniciId)
-                .OrderByDescending(ip => ip.GirisTarihi)
-                .ToListAsync();
-            return _mapper.Map<List<IPGirisTakibiDTO>>(entities);
+            var entity = _mapper.Map<IPGirisTakibi>(dto);
+            _ipGirisTakibiRepository.Add(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task<List<IPGirisTakibiDTO>> GetByIpAdresAsync(string ipAdres)
+        public async Task UpdateAsync(IPGirisTakibiDTO dto)
         {
-            var entities = await _unitOfWork.Repository<IPGirisTakibi>()
-                .GetQueryable()
-                .Where(ip => ip.IpAdres == ipAdres)
-                .OrderByDescending(ip => ip.GirisTarihi)
-                .ToListAsync();
-            return _mapper.Map<List<IPGirisTakibiDTO>>(entities);
+            var entity = _mapper.Map<IPGirisTakibi>(dto);
+
+            _ipGirisTakibiRepository.Update(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task<List<IPGirisTakibiDTO>> GetByTarihAralikAsync(DateTime baslangic, DateTime bitis)
+        public async Task DeleteAsync(IPGirisTakibiDTO dto)
         {
-            var entities = await _unitOfWork.Repository<IPGirisTakibi>()
-                .GetQueryable()
-                .Where(ip => ip.GirisTarihi >= baslangic && ip.GirisTarihi <= bitis)
-                .OrderByDescending(ip => ip.GirisTarihi)
-                .ToListAsync();
-            return _mapper.Map<List<IPGirisTakibiDTO>>(entities);
-        }
-
-        public async Task GirisKaydiEkleAsync(string ipAdres, int? kullaniciId = null, string? tarayiciBilgisi = null)
-        {
-            var girisKaydi = new IPGirisTakibi
-            {
-                IpAdres = ipAdres,
-                KullaniciId = kullaniciId,
-                TarayiciBilgisi = tarayiciBilgisi,
-                GirisTarihi = DateTime.Now,
-                BasariliGiris = true
-            };
-
-            await _unitOfWork.Repository<IPGirisTakibi>().AddAsync(girisKaydi);
-            await _unitOfWork.SaveChangesAsync();
-        }
-
-        public async Task<bool> IpAdresKontrolAsync(string ipAdres)
-        {
-            var kontrolSuresi = DateTime.Now.AddMinutes(-GirisDenemesiSuresiDakika);
-            
-            var basarisizDenemeSayisi = await _unitOfWork.Repository<IPGirisTakibi>()
-                .GetQueryable()
-                .Where(ip => ip.IpAdres == ipAdres && 
-                            ip.GirisTarihi >= kontrolSuresi && 
-                            !ip.BasariliGiris)
-                .CountAsync();
-
-            return basarisizDenemeSayisi < MaxGirisDenemesi;
+            var entity = _mapper.Map<IPGirisTakibi>(dto);
+            _ipGirisTakibiRepository.Delete(entity);
+            await _unitOfWork.SaveAsync();
         }
     }
 } 
