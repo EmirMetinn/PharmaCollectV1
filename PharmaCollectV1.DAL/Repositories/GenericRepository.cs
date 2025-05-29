@@ -2,6 +2,7 @@
 using PharmaCollectV1.Core.Entities.Abstract;
 using PharmaCollectV1.Core.Entities.Enums;
 using PharmaCollectV1.DAL.Context;
+using PharmaCollectV1.DAL.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-internal class GenericRepository<T> : IRepository<T> where T : BaseEntity
+internal  class GenericRepository<T> : IRepository<T> where T : BaseEntity
 {
     protected readonly PharmaCollectDbContext _context;
     protected readonly DbSet<T> _dbSet;
@@ -20,58 +21,58 @@ internal class GenericRepository<T> : IRepository<T> where T : BaseEntity
         _dbSet = _context.Set<T>();
     }
 
-    public void Add(T entity)
+    public async void Add(T entity)
     {
         entity.CreatedDate = DateTime.Now;
         entity.Status = DataStatus.Created;
         _dbSet.Add(entity);
     }
 
-    public void Update(T entity)
+    public async void Update(T entity)
     {
         entity.UpdatedDate = DateTime.Now;
         entity.Status = DataStatus.Updated;
         _dbSet.Update(entity);
     }
 
-    public void Delete(T entity) // Soft delete
+    public async void Delete(T entity) // Soft delete
     {
         entity.DeletedDate = DateTime.Now;
         entity.Status = DataStatus.Deleted;
         _dbSet.Update(entity);
     }
 
-    public void Remove(T entity) // Hard delete
+    public async void Remove(T entity) // Hard delete
     {
         _dbSet.Remove(entity);
     }
 
-    public T GetById(int id)
+    public async Task<T> GetById(int id)
     {
-        return _dbSet.FirstOrDefault(x => x.Id == id && x.Status != DataStatus.Deleted);
+        return await _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status != DataStatus.Deleted);
     }
 
-    public T GetDeletedById(int id)
+    public  Task<T> GetDeletedById(int id)
     {
-        return _dbSet.FirstOrDefault(x => x.Id == id && x.Status == DataStatus.Deleted);
+        return  _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status == DataStatus.Deleted);
     }
 
-    public IQueryable<T> GetAll()
+    public  Task<IQueryable<T>> GetAll()
     {
-        return _dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
+        return (Task<IQueryable<T>>)_dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
     }
 
-    public IQueryable<T> GetAllDeleted()
+    public Task<IQueryable<T>> GetAllDeleted()
     {
-        return _dbSet.Where(x => x.Status == DataStatus.Deleted).AsQueryable();
+        return (Task<IQueryable<T>>)_dbSet.Where(x => x.Status == DataStatus.Deleted).AsQueryable();
     }
 
-    public IQueryable<T> Search(Expression<Func<T, bool>> predicate)
+    public Task<IQueryable<T>> Search(Expression<Func<T, bool>> predicate)
     {
-        return _dbSet.Where(predicate);
+        return (Task<IQueryable<T>>)_dbSet.Where(predicate);
     }
 
-    public IQueryable<T> GetAllWithIncludes()
+    public Task<IQueryable<T>> GetAllWithIncludes()
     {
         var query = _dbSet.AsQueryable();
         var navigations = _context.Model.FindEntityType(typeof(T))?
@@ -83,38 +84,15 @@ internal class GenericRepository<T> : IRepository<T> where T : BaseEntity
                 query = query.Include(nav);
         }
 
-        return query;
+        return (Task<IQueryable<T>>)query;
     }
 
-    public IQueryable<T> GetAllWithSelectedIncludes(params string[] navigationProperties)
-    {
-        IQueryable<T> query = _dbSet;
-        foreach (var nav in navigationProperties)
-            query = query.Include(nav);
-
-        return query;
-    }
-
-    public T GetByIdwithIncludes(int id)
-    {
-        var key = _context.Model.FindEntityType(typeof(T))
-            ?.FindPrimaryKey()?.Properties.FirstOrDefault();
-
-        if (key == null) throw new Exception("Primary key bulunamadı.");
-
-        var parameter = Expression.Parameter(typeof(T), "x");
-        var predicate = Expression.Lambda<Func<T, bool>>(
-            Expression.Equal(Expression.Property(parameter, key.Name), Expression.Constant(id)),
-            parameter);
-
-        return GetAllWithIncludes().FirstOrDefault(predicate);
-    }
-
-    public void RecoverDeleted(T entity)
+    public async void RecoverDeleted(T entity)
     {
         entity.DeletedDate = null;
         entity.Status = DataStatus.Updated;
         Update(entity);
     }
+
 }
 

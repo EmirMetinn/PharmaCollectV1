@@ -12,8 +12,6 @@ namespace PharmaCollectV1.Core.Entities.Concrete
         public decimal Bakiye { get; set; }
         public int IlceId { get; set; }
         public Ilce Ilce { get; set; }
-        public int KullaniciId { get; set; }
-        public Kullanici Kullanici { get; set; }
         public ICollection<EczaneTalep> Talepler { get; set; }
         public ICollection<IhaleKatilim> IhaleKatilimlar { get; set; }
         public ICollection<SatisIlan> SatisIlanlari { get; set; }

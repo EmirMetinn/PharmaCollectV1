@@ -10,13 +10,6 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<UrunDTO> GetByIdAsync(int id);
         Task AddAsync(UrunDTO dto);
         Task UpdateAsync(UrunDTO dto);
-        Task DeleteAsync(int id);
-        
-        // Özel metodlar
-        Task<List<UrunDTO>> GetByKategoriIdAsync(int kategoriId);
-        Task<List<UrunDTO>> GetByMarkaIdAsync(int markaId);
-        Task<List<UrunDTO>> GetAktifUrunlerAsync();
-        Task<List<UrunDTO>> GetByBarkodAsync(string barkod);
-        Task<List<UrunDTO>> SearchByNameAsync(string searchTerm);
+        Task DeleteAsync(UrunDTO dto);
     }
 } 

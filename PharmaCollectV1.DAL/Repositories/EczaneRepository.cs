@@ -11,11 +11,8 @@ using System.Threading.Tasks;
 internal class EczaneRepository : GenericRepository<Eczane>, IEczaneRepository
 {
 
-
     public EczaneRepository(PharmaCollectDbContext context) : base(context)
     {
-
     }
-
 }
 

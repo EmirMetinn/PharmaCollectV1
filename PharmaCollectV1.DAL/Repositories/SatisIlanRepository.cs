@@ -10,9 +10,5 @@ namespace PharmaCollectV1.DAL.Repositories
         public SatisIlanRepository(PharmaCollectDbContext context) : base(context)
         {
         }
-
-
-
-
     }
 } 

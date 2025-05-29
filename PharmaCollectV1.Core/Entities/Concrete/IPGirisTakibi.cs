@@ -8,7 +8,5 @@ namespace PharmaCollectV1.Core.Entities.Concrete
         public bool AktifMi { get; set; }
         public DateTime GirisZaman { get; set; }
         public DateTime CikisZaman { get; set; }
-        public int KullaniciId { get; set; }
-        public Kullanici Kullanici { get; set; }
     }
 } 

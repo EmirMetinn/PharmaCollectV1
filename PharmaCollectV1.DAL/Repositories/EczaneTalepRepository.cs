@@ -10,7 +10,6 @@ namespace PharmaCollectV1.DAL.Repositories
         public EczaneTalepRepository(PharmaCollectDbContext context) : base(context)
         {
             
-
         }
 
 

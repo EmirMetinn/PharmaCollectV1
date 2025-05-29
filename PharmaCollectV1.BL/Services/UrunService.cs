@@ -1,8 +1,10 @@
 using AutoMapper;
 using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
+using PharmaCollectV1.Core.Entities.Abstract;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -10,47 +12,50 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IUrunRepository _urunRepository;
 
         public UrunService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _urunRepository= (IUrunRepository)unitOfWork.GetRepository<Urun>();
             _mapper = mapper;
         }
 
         public async Task<List<UrunDTO>> GetAllAsync()
         {
-            var entities = await _unitOfWork.Repository<Urun>().GetAllAsync();
+            var entities = await _urunRepository.GetAll();
             return _mapper.Map<List<UrunDTO>>(entities);
         }
 
         public async Task<UrunDTO?> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.Repository<Urun>().GetByIdAsync(id);
+            var entity = await _urunRepository.GetById(id);
             return _mapper.Map<UrunDTO>(entity);
         }
 
-        public async Task<UrunDTO> AddAsync(UrunCreateDTO dto)
+        public async Task AddAsync(UrunDTO dto)
         {
             var entity = _mapper.Map<Urun>(dto);
-            await _unitOfWork.Repository<Urun>().AddAsync(entity);
-            await _unitOfWork.SaveChangesAsync();
-            return _mapper.Map<UrunDTO>(entity);
+            _urunRepository.Add(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task UpdateAsync(int id, UrunUpdateDTO dto)
+        public async Task UpdateAsync(UrunDTO dto)
         {
-            var entity = await _unitOfWork.Repository<Urun>().GetByIdAsync(id);
+            var entity = _mapper.Map<Urun>(dto);
+           
             if (entity == null)
                 throw new Exception("Ürün bulunamadı");
 
-            _mapper.Map(dto, entity);
-            await _unitOfWork.SaveChangesAsync();
+            _urunRepository.Update(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(UrunDTO dto)
         {
-            await _unitOfWork.Repository<Urun>().DeleteAsync(id);
-            await _unitOfWork.SaveChangesAsync();
+            var entity = _mapper.Map<Urun>(dto);
+            _urunRepository.Delete(entity);
+            await _unitOfWork.SaveAsync();
         }
     }
 } 

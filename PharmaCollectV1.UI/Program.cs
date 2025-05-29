@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using PharmaCollectV1.BL.Interfaces;
-using PharmaCollectV1.BL.MappingProfiles;
 using PharmaCollectV1.BL.Services;
 using PharmaCollectV1.DAL.Context;
 using PharmaCollectV1.DAL.Interfaces;
@@ -30,10 +29,8 @@ namespace PharmaCollectV1.UI
             builder.Services.AddScoped<IBakiyeIslemService, BakiyeIslemService>();
             builder.Services.AddScoped<IPremiumUyelikService, PremiumUyelikService>();
             builder.Services.AddScoped<ISistemLogService, SistemLogService>();
-            builder.Services.AddScoped<IRolService, RolService>();
             builder.Services.AddScoped<IIhaleIlceService, IhaleIlceService>();
             builder.Services.AddScoped<IOdemeGecmisiService, OdemeGecmisiService>();
-            builder.Services.AddScoped<IKullaniciService, KullaniciService>();
             builder.Services.AddScoped<ISurucuService, SurucuService>();
             builder.Services.AddScoped<IIhaleKatilimService, IhaleKatilimService>();
             builder.Services.AddScoped<IKategoriService, KategoriService>();
@@ -43,7 +40,6 @@ namespace PharmaCollectV1.UI
             builder.Services.AddScoped<ISistemAyarService, SistemAyarService>();
             builder.Services.AddScoped<ISurucuBolgeAtamaService, SurucuBolgeAtamaService>();
             builder.Services.AddScoped<ITedarikciService, TedarikciService>();
-            builder.Services.AddScoped<ISistemLogService, SistemLogService>();
             builder.Services.AddScoped<IIPGirisTakibiService, IPGirisTakibiService>();
             
             // Özel Repository'ler
@@ -57,10 +53,8 @@ namespace PharmaCollectV1.UI
             builder.Services.AddScoped<IBakiyeIslemRepository, BakiyeIslemRepository>();
             builder.Services.AddScoped<IPremiumUyelikRepository, PremiumUyelikRepository>();
             builder.Services.AddScoped<ISistemLogRepository, SistemLogRepository>();
-            builder.Services.AddScoped<IRolRepository, RolRepository>();
             builder.Services.AddScoped<IIhaleIlceRepository, IhaleIlceRepository>();
             builder.Services.AddScoped<IOdemeGecmisiRepository, OdemeGecmisiRepository>();
-            builder.Services.AddScoped<IKullaniciRepository, KullaniciRepository>();
             builder.Services.AddScoped<ISurucuRepository, SurucuRepository>();
             builder.Services.AddScoped<IIhaleKatilimRepository, IhaleKatilimRepository>();
 
@@ -74,36 +68,11 @@ namespace PharmaCollectV1.UI
             builder.Services.AddScoped<IRepository<SurucuBolgeAtama>, GenericRepository<SurucuBolgeAtama>>();
             builder.Services.AddScoped<IRepository<Urun>, GenericRepository<Urun>>();
             builder.Services.AddScoped<IRepository<Tedarikci>, GenericRepository<Tedarikci>>();
-            
-            builder.Services.AddAutoMapper(typeof(EczaneProfile));
 
             // Add DbContext with environment-based connection string
             builder.Services.AddDbContext<PharmaCollectDbContext>(options =>
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("DefaultConnection")));
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (!app.Environment.IsDevelopment())
-            {
-                app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-                app.UseHsts();
-            }
-
-            app.UseHttpsRedirection();
-            app.UseRouting();
-
-            app.UseAuthorization();
-
-            app.MapStaticAssets();
-            app.MapControllerRoute(
-                name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
-                .WithStaticAssets();
-
-            app.Run();
         }
     }
 }

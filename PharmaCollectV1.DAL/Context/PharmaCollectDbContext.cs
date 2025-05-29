@@ -7,12 +7,10 @@ namespace PharmaCollectV1.DAL.Context
     {
         public PharmaCollectDbContext(DbContextOptions<PharmaCollectDbContext> options) : base(options) { }
 
-        public DbSet<Kullanici> Kullanici { get; set; }
         public DbSet<Eczane> Eczane { get; set; }
         public DbSet<Surucu> Surucu { get; set; }
         public DbSet<Tedarikci> Tedarikci { get; set; }
         public DbSet<PremiumUyelik> PremiumUyelik { get; set; }
-        public DbSet<Rol> Rol { get; set; }
         public DbSet<Il> Il { get; set; }
         public DbSet<Ilce> Ilce { get; set; }
         public DbSet<YakinIlce> YakinIlce { get; set; }

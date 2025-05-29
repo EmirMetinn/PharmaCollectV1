@@ -10,7 +10,5 @@ namespace PharmaCollectV1.DAL.Repositories
         public IhaleRepository(PharmaCollectDbContext context) : base(context)
         {
         }
-
-
     }
 } 
