@@ -10,7 +10,7 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<EczaneDTO> GetByIdAsync(int id);
         Task AddAsync(EczaneDTO dto);
         Task UpdateAsync(EczaneDTO dto);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(EczaneDTO dto);
         
     }
 }

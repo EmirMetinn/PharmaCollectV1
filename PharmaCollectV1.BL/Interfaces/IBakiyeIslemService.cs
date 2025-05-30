@@ -11,16 +11,8 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<BakiyeIslemDTO> GetByIdAsync(int id);
         Task AddAsync(BakiyeIslemDTO dto);
         Task UpdateAsync(BakiyeIslemDTO dto);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(BakiyeIslemDTO dto);
         
-        // Özel metodlar
-        Task<List<BakiyeIslemDTO>> GetByEczaneIdAsync(int eczaneId);
-        Task<List<BakiyeIslemDTO>> GetByIslemTuruAsync(string islemTuru);
-        Task<List<BakiyeIslemDTO>> GetByTarihAralikAsync(DateTime baslangic, DateTime bitis);
-        Task<decimal> GetToplamBakiyeAsync(int eczaneId);
-        Task<List<BakiyeIslemDTO>> GetSonIslemlerAsync(int eczaneId, int adet);
-        Task<bool> BakiyeYeterliMiAsync(int eczaneId, decimal tutar);
-        Task<BakiyeIslemDTO> BakiyeEkleAsync(int eczaneId, decimal tutar, string aciklama);
-        Task<BakiyeIslemDTO> BakiyeDusAsync(int eczaneId, decimal tutar, string aciklama);
+    
     }
 } 
