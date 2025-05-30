@@ -10,11 +10,8 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<SistemAyarDTO> GetByIdAsync(int id);
         Task AddAsync(SistemAyarDTO dto);
         Task UpdateAsync(SistemAyarDTO dto);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(SistemAyarDTO dto);
         
-        // Özel metodlar
-        Task<SistemAyarDTO> GetByAnahtarAsync(string anahtar);
-        Task<List<SistemAyarDTO>> GetByKategoriAsync(string kategori);
-        Task<bool> UpdateDegerAsync(string anahtar, string yeniDeger);
+        
     }
 } 

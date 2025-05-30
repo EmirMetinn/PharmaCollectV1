@@ -3,6 +3,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -10,47 +11,50 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly ITedarikciRepository _tedarikcirepository;
 
-        public TedarikciService(IUnitOfWork unitOfWork, IMapper mapper)
+        public TedarikciService(ITedarikciRepository tedarikciRepository, IUnitOfWork unitOfWork, IMapper mapper)
         {
+            _tedarikcirepository = (ITedarikciRepository)unitOfWork.GetRepository<Tedarikci>();
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
         public async Task<List<TedarikciDTO>> GetAllAsync()
         {
-            var entities = await _unitOfWork.Repository<Tedarikci>().GetAllAsync();
+            var entities = await _tedarikcirepository.GetAll();
             return _mapper.Map<List<TedarikciDTO>>(entities);
         }
 
         public async Task<TedarikciDTO?> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.Repository<Tedarikci>().GetByIdAsync(id);
+            var entity = await _tedarikcirepository.GetById(id);
             return _mapper.Map<TedarikciDTO>(entity);
         }
 
-        public async Task<TedarikciDTO> AddAsync(TedarikciDTO dto)
+        public async Task AddAsync(TedarikciDTO dto)
         {
             var entity = _mapper.Map<Tedarikci>(dto);
-            await _unitOfWork.Repository<Tedarikci>().AddAsync(entity);
-            await _unitOfWork.SaveChangesAsync();
-            return _mapper.Map<TedarikciDTO>(entity);
+            _tedarikcirepository.Add(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task UpdateAsync(int id, TedarikciUpdateDTO dto)
+        public async Task UpdateAsync( TedarikciDTO dto)
         {
-            var entity = await _unitOfWork.Repository<Tedarikci>().GetByIdAsync(id);
+            var entity = _mapper.Map<Tedarikci>(dto);
+
             if (entity == null)
                 throw new Exception("Tedarikçi bulunamadı");
 
-            _mapper.Map(dto, entity);
-            await _unitOfWork.SaveChangesAsync();
+            _tedarikcirepository.Update(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(TedarikciDTO dto)
         {
-            await _unitOfWork.Repository<Tedarikci>().DeleteAsync(id);
-            await _unitOfWork.SaveChangesAsync();
+            var entity = _mapper.Map<Tedarikci>(dto);
+            _tedarikcirepository.Delete(entity);
+            await _unitOfWork.SaveAsync();
         }
     }
 } 

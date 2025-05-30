@@ -9,8 +9,9 @@ namespace PharmaCollectV1.DAL.Interfaces
 {
     internal interface IUnitOfWork: IDisposable 
     {
-        public IRepository<T> GetRepository<T>() where T : BaseEntity;
-        public Task<int> SaveAsync();
+        IRepository<T> GetRepository<T>() where T : BaseEntity;
+        Task<int> SaveAsync();
+        IOdemeGecmisiRepository OdemeGecmisiRepository { get; }
     }
 }
 

@@ -4,6 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -13,80 +14,53 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly ISatisIlanRepository _satisIlanRepository;
 
-        public SatisIlanService(IUnitOfWork unitOfWork, IMapper mapper)
+        public SatisIlanService(ISatisIlanRepository satisIlanRepository, IUnitOfWork unitOfWork, IMapper mapper)
         {
+            _satisIlanRepository = (ISatisIlanRepository)unitOfWork.GetRepository<SatisIlan>();
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
         public async Task<List<SatisIlanDTO>> GetAllAsync()
         {
-            var list = await _unitOfWork.SatisIlan.GetAllWithIncludes().ToListAsync();
+            var query = await _satisIlanRepository.GetAll();
+            var list = await query.ToListAsync();
             return _mapper.Map<List<SatisIlanDTO>>(list);
         }
 
         public async Task<SatisIlanDTO> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.SatisIlan.GetByIdWithIncludes(id);
+            var entity = await _satisIlanRepository.GetById(id);
             return _mapper.Map<SatisIlanDTO>(entity);
         }
 
         public async Task AddAsync(SatisIlanDTO dto)
         {
             var entity = _mapper.Map<SatisIlan>(dto);
-            _unitOfWork.SatisIlan.Add(entity);
+            _satisIlanRepository.Add(entity);
             await _unitOfWork.SaveAsync();
         }
 
         public async Task UpdateAsync(SatisIlanDTO dto)
         {
             var entity = _mapper.Map<SatisIlan>(dto);
-            _unitOfWork.SatisIlan.Update(entity);
+
+            if (entity == null)
+                throw new Exception("Satýþ ilaný bulunamadý");
+
+            _satisIlanRepository.Update(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(SatisIlanDTO dto)
         {
-            var entity = await _unitOfWork.SatisIlan.GetByIdAsync(id);
-            _unitOfWork.SatisIlan.Delete(entity);
+            var entity = _mapper.Map<SatisIlan>(dto);
+            _satisIlanRepository.Delete(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task<List<SatisIlanDTO>> GetByEczaneIdAsync(int eczaneId)
-        {
-            var list = await _unitOfWork.SatisIlan.GetByEczaneIdAsync(eczaneId);
-            return _mapper.Map<List<SatisIlanDTO>>(list);
-        }
-
-        public async Task<List<SatisIlanDTO>> GetByUrunIdAsync(int urunId)
-        {
-            var list = await _unitOfWork.SatisIlan.GetByUrunIdAsync(urunId);
-            return _mapper.Map<List<SatisIlanDTO>>(list);
-        }
-
-        public async Task<List<SatisIlanDTO>> GetByDurumAsync(string durum)
-        {
-            var list = await _unitOfWork.SatisIlan.GetByDurumAsync(durum);
-            return _mapper.Map<List<SatisIlanDTO>>(list);
-        }
-
-        public async Task<List<SatisIlanDTO>> GetAktifIlanlarAsync()
-        {
-            var list = await _unitOfWork.SatisIlan.GetAktifIlanlarAsync();
-            return _mapper.Map<List<SatisIlanDTO>>(list);
-        }
-
-        public async Task<List<SatisIlanDTO>> GetByFiyatAralikAsync(decimal minFiyat, decimal maxFiyat)
-        {
-            var list = await _unitOfWork.SatisIlan.GetByFiyatAralikAsync(minFiyat, maxFiyat);
-            return _mapper.Map<List<SatisIlanDTO>>(list);
-        }
-
-        public async Task<List<SatisIlanDTO>> GetByIlceIdAsync(int ilceId)
-        {
-            var list = await _unitOfWork.SatisIlan.GetByIlceIdAsync(ilceId);
-            return _mapper.Map<List<SatisIlanDTO>>(list);
-        }
+       
     }
 } 

@@ -10,17 +10,5 @@ namespace PharmaCollectV1.DAL.Repositories
         public SistemLogRepository(PharmaCollectDbContext context) : base(context)
         {
         }
-
-        public async Task<IEnumerable<SistemLog>> GetLogsByDateRangeAsync(DateTime startDate, DateTime endDate)
-        {
-            return await _dbSet
-                .Where(sl => sl.Tarih >= startDate && 
-                            sl.Tarih <= endDate)
-                .OrderByDescending(sl => sl.Tarih)
-                .ToListAsync();
-        }
-
-
-
     }
 } 

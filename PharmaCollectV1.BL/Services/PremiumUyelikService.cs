@@ -4,6 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -14,74 +15,53 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IPremiumUyelikRepository _premiumUyelikRepository;
 
-        public PremiumUyelikService(IUnitOfWork unitOfWork, IMapper mapper)
+        public PremiumUyelikService(IPremiumUyelikRepository premiumUyelikRepository, IUnitOfWork unitOfWork, IMapper mapper)
         {
+            _premiumUyelikRepository = (IPremiumUyelikRepository)unitOfWork.GetRepository<PremiumUyelik>();
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
         public async Task<List<PremiumUyelikDTO>> GetAllAsync()
         {
-            var list = await _unitOfWork.PremiumUyelik.GetAllWithIncludes().ToListAsync();
+            var query = await _premiumUyelikRepository.GetAll();
+            var list = await query.ToListAsync();
             return _mapper.Map<List<PremiumUyelikDTO>>(list);
         }
 
         public async Task<PremiumUyelikDTO> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.PremiumUyelik.GetByIdWithIncludes(id);
+            var entity = await _premiumUyelikRepository.GetById(id);
             return _mapper.Map<PremiumUyelikDTO>(entity);
         }
 
         public async Task AddAsync(PremiumUyelikDTO dto)
         {
             var entity = _mapper.Map<PremiumUyelik>(dto);
-            _unitOfWork.PremiumUyelik.Add(entity);
+            _premiumUyelikRepository.Add(entity);
             await _unitOfWork.SaveAsync();
         }
 
         public async Task UpdateAsync(PremiumUyelikDTO dto)
         {
             var entity = _mapper.Map<PremiumUyelik>(dto);
-            _unitOfWork.PremiumUyelik.Update(entity);
+
+            if (entity == null)
+                throw new Exception("Premiun üyelik bulunamadý");
+
+            _premiumUyelikRepository.Update(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(PremiumUyelikDTO dto)
         {
-            var entity = await _unitOfWork.PremiumUyelik.GetByIdAsync(id);
-            _unitOfWork.PremiumUyelik.Delete(entity);
+            var entity = _mapper.Map<PremiumUyelik>(dto);
+            _premiumUyelikRepository.Delete(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task<PremiumUyelikDTO> GetByEczaneIdAsync(int eczaneId)
-        {
-            var entity = await _unitOfWork.PremiumUyelik.GetByEczaneIdAsync(eczaneId);
-            return _mapper.Map<PremiumUyelikDTO>(entity);
-        }
-
-        public async Task<List<PremiumUyelikDTO>> GetAktifUyeliklerAsync()
-        {
-            var list = await _unitOfWork.PremiumUyelik.GetAktifUyeliklerAsync();
-            return _mapper.Map<List<PremiumUyelikDTO>>(list);
-        }
-
-        public async Task<List<PremiumUyelikDTO>> GetSonaErenUyeliklerAsync()
-        {
-            var list = await _unitOfWork.PremiumUyelik.GetSonaErenUyeliklerAsync();
-            return _mapper.Map<List<PremiumUyelikDTO>>(list);
-        }
-
-        public async Task<List<PremiumUyelikDTO>> GetByBaslangicTarihiAralikAsync(DateTime baslangic, DateTime bitis)
-        {
-            var list = await _unitOfWork.PremiumUyelik.GetByBaslangicTarihiAralikAsync(baslangic, bitis);
-            return _mapper.Map<List<PremiumUyelikDTO>>(list);
-        }
-
-        public async Task<List<PremiumUyelikDTO>> GetByBitisTarihiAralikAsync(DateTime baslangic, DateTime bitis)
-        {
-            var list = await _unitOfWork.PremiumUyelik.GetByBitisTarihiAralikAsync(baslangic, bitis);
-            return _mapper.Map<List<PremiumUyelikDTO>>(list);
-        }
+        
     }
 } 

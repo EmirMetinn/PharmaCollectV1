@@ -10,14 +10,8 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<SatisIlanDTO> GetByIdAsync(int id);
         Task AddAsync(SatisIlanDTO dto);
         Task UpdateAsync(SatisIlanDTO dto);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(SatisIlanDTO dto);
         
-        // Özel metodlar
-        Task<List<SatisIlanDTO>> GetByEczaneIdAsync(int eczaneId);
-        Task<List<SatisIlanDTO>> GetByUrunIdAsync(int urunId);
-        Task<List<SatisIlanDTO>> GetByDurumAsync(string durum);
-        Task<List<SatisIlanDTO>> GetAktifIlanlarAsync();
-        Task<List<SatisIlanDTO>> GetByFiyatAralikAsync(decimal minFiyat, decimal maxFiyat);
-        Task<List<SatisIlanDTO>> GetByIlceIdAsync(int ilceId);
+       
     }
 } 
