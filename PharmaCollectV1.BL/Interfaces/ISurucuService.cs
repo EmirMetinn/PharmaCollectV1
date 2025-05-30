@@ -11,13 +11,9 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<SurucuDTO> GetByIdAsync(int id);
         Task AddAsync(SurucuDTO dto);
         Task UpdateAsync(SurucuDTO dto);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(SurucuDTO dto);
         
-        // Özel metodlar
-        Task<List<SurucuDTO>> GetAvailableDriversAsync();
-        Task<List<SurucuDTO>> GetByBolgeAsync(int bolgeId);
-        Task<bool> IsAvailableForDeliveryAsync(int surucuId);
-        Task AssignToBolgeAsync(int surucuId, int bolgeId);
-        Task<List<SurucuDTO>> GetByDurumAsync(string durum);
+      
+        
     }
 } 

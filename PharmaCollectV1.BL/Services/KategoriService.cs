@@ -3,6 +3,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -10,47 +11,51 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IKategoriRepository _kategoriRepository;
+
 
         public KategoriService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _kategoriRepository = (IKategoriRepository)unitOfWork.GetRepository<Kategori>();
             _mapper = mapper;
         }
 
         public async Task<List<KategoriDTO>> GetAllAsync()
         {
-            var entities = await _unitOfWork.Repository<Kategori>().GetAllAsync();
+            var entities = await _kategoriRepository.GetAll();
             return _mapper.Map<List<KategoriDTO>>(entities);
         }
 
-        public async Task<KategoriDTO?> GetByIdAsync(int id)
+        public async Task<KategoriDTO> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.Repository<Kategori>().GetByIdAsync(id);
+            var entity = await _kategoriRepository.GetById(id);
             return _mapper.Map<KategoriDTO>(entity);
         }
 
-        public async Task<KategoriDTO> AddAsync(KategoriCreateDTO dto)
+        public async Task AddAsync(KategoriDTO dto)
         {
             var entity = _mapper.Map<Kategori>(dto);
-            await _unitOfWork.Repository<Kategori>().AddAsync(entity);
-            await _unitOfWork.SaveChangesAsync();
-            return _mapper.Map<KategoriDTO>(entity);
+            _kategoriRepository.Add(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task UpdateAsync(int id, KategoriUpdateDTO dto)
+        public async Task UpdateAsync(KategoriDTO dto)
         {
-            var entity = await _unitOfWork.Repository<Kategori>().GetByIdAsync(id);
+            var entity = _mapper.Map<Kategori>(dto);
+
             if (entity == null)
                 throw new Exception("Kategori bulunamadı");
 
-            _mapper.Map(dto, entity);
-            await _unitOfWork.SaveChangesAsync();
+            _kategoriRepository.Update(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(KategoriDTO dto)
         {
-            await _unitOfWork.Repository<Kategori>().DeleteAsync(id);
-            await _unitOfWork.SaveChangesAsync();
+            var entity = _mapper.Map<Kategori>(dto);
+            _kategoriRepository.Delete(entity);
+            await _unitOfWork.SaveAsync();
         }
     }
 } 

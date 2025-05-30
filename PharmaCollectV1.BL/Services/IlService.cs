@@ -4,6 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,56 +15,52 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IIlRepository _ilRepository;
 
         public IlService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _ilRepository = (IIlRepository)unitOfWork.GetRepository<Il>();
         }
 
         public async Task<List<IlDTO>> GetAllAsync()
         {
-            var list = await _unitOfWork.Il.GetAllWithIncludes().ToListAsync();
+            var list = await _ilRepository.GetAll();
             return _mapper.Map<List<IlDTO>>(list);
         }
 
         public async Task<IlDTO> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.Il.GetByIdWithIncludes(id);
+            var entity = await _ilRepository.GetById(id);
             return _mapper.Map<IlDTO>(entity);
         }
 
         public async Task AddAsync(IlDTO dto)
         {
             var entity = _mapper.Map<Il>(dto);
-            _unitOfWork.Il.Add(entity);
+            _ilRepository.Add(entity);
             await _unitOfWork.SaveAsync();
         }
 
         public async Task UpdateAsync(IlDTO dto)
         {
             var entity = _mapper.Map<Il>(dto);
-            _unitOfWork.Il.Update(entity);
+
+            if (entity == null)
+                throw new Exception("Ýl bulunamadý");
+
+            _ilRepository.Update(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(IlDTO dto)
         {
-            var entity = await _unitOfWork.Il.GetByIdAsync(id);
-            _unitOfWork.Il.Delete(entity);
+            var entity = _mapper.Map<Il>(dto);
+            _ilRepository.Delete(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task<IlDTO> GetByKodAsync(string kod)
-        {
-            var entity = await _unitOfWork.Il.GetByKodAsync(kod);
-            return _mapper.Map<IlDTO>(entity);
-        }
 
-        public async Task<List<string>> GetIlcelerByIlIdAsync(int ilId)
-        {
-            var ilceler = await _unitOfWork.Il.GetIlcelerByIlIdAsync(ilId);
-            return ilceler.Select(x => x.Ad).ToList();
-        }
     }
 } 

@@ -4,6 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -11,56 +12,53 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IYakinIlceRepository _yakinIlceRepository;
+
+
 
         public YakinIlceService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _yakinIlceRepository = (IYakinIlceRepository)unitOfWork.GetRepository<YakinIlce>();
             _mapper = mapper;
         }
 
         public async Task<List<YakinIlceDTO>> GetAllAsync()
         {
-            var entities = await _unitOfWork.Repository<YakinIlce>().GetAllAsync();
+            var entities = await _yakinIlceRepository.GetAll();
             return _mapper.Map<List<YakinIlceDTO>>(entities);
         }
 
         public async Task<YakinIlceDTO?> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.Repository<YakinIlce>().GetByIdAsync(id);
+            var entity = await _yakinIlceRepository.GetById(id);
             return _mapper.Map<YakinIlceDTO>(entity);
         }
 
-        public async Task<List<YakinIlceDTO>> GetByIlceIdAsync(int ilceId)
-        {
-            var entities = await _unitOfWork.Repository<YakinIlce>()
-                .GetQueryable()
-                .Where(yi => yi.IlceId == ilceId || yi.YakinIlceId == ilceId)
-                .ToListAsync();
-            return _mapper.Map<List<YakinIlceDTO>>(entities);
-        }
 
-        public async Task<YakinIlceDTO> AddAsync(YakinIlceCreateDTO dto)
+        public async Task AddAsync(YakinIlceDTO dto)
         {
             var entity = _mapper.Map<YakinIlce>(dto);
-            await _unitOfWork.Repository<YakinIlce>().AddAsync(entity);
-            await _unitOfWork.SaveChangesAsync();
-            return _mapper.Map<YakinIlceDTO>(entity);
+            _yakinIlceRepository.Add(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task UpdateAsync(int id, YakinIlceUpdateDTO dto)
+        public async Task UpdateAsync(YakinIlceDTO dto)
         {
-            var entity = await _unitOfWork.Repository<YakinIlce>().GetByIdAsync(id);
+            var entity = _mapper.Map<YakinIlce>(dto);
+
             if (entity == null)
-                throw new Exception("Yakın ilçe bulunamadı");
+                throw new Exception("Yakın İlçe bulunamadı");
 
-            _mapper.Map(dto, entity);
-            await _unitOfWork.SaveChangesAsync();
+            _yakinIlceRepository.Update(entity);
+            await _unitOfWork.SaveAsync(); ;
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(YakinIlceDTO dto)
         {
-            await _unitOfWork.Repository<YakinIlce>().DeleteAsync(id);
-            await _unitOfWork.SaveChangesAsync();
+            var entity = _mapper.Map<YakinIlce>(dto);
+            _yakinIlceRepository.Delete(entity);
+            await _unitOfWork.SaveAsync();
         }
     }
 } 

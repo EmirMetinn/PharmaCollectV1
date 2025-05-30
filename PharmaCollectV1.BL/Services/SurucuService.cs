@@ -3,6 +3,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -10,81 +11,54 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly ISurucuRepository  _surucuRepository;
 
         public SurucuService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _surucuRepository = (ISurucuRepository)unitOfWork.GetRepository<Surucu>();
             _mapper = mapper;
         }
 
         public async Task<List<SurucuDTO>> GetAllAsync()
         {
-            var entities = await _unitOfWork.SurucuRepository.GetAllAsync();
+            var entities = await _surucuRepository.GetAll();
             return _mapper.Map<List<SurucuDTO>>(entities);
         }
 
         public async Task<SurucuDTO?> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.SurucuRepository.GetByIdAsync(id);
+            var entity = await _surucuRepository.GetById(id);
             return _mapper.Map<SurucuDTO>(entity);
         }
 
-        public async Task<List<SurucuDTO>> GetAvailableDriversAsync()
-        {
-            var entities = await _unitOfWork.SurucuRepository.GetAvailableDriversAsync();
-            return _mapper.Map<List<SurucuDTO>>(entities);
-        }
 
-        public async Task<List<SurucuDTO>> GetByBolgeAsync(int bolgeId)
-        {
-            var entities = await _unitOfWork.SurucuRepository.GetByBolgeAsync(bolgeId);
-            return _mapper.Map<List<SurucuDTO>>(entities);
-        }
-
-        public async Task<bool> IsAvailableForDeliveryAsync(int surucuId)
-        {
-            return await _unitOfWork.SurucuRepository.IsAvailableForDeliveryAsync(surucuId);
-        }
-
-        public async Task<SurucuDTO> AddAsync(SurucuCreateDTO dto)
+        public async Task AddAsync(SurucuDTO dto)
         {
             var entity = _mapper.Map<Surucu>(dto);
-            await _unitOfWork.SurucuRepository.AddAsync(entity);
-            await _unitOfWork.SaveChangesAsync();
-            return _mapper.Map<SurucuDTO>(entity);
+            _surucuRepository.Add(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task UpdateAsync(int id, SurucuUpdateDTO dto)
+        public async Task UpdateAsync(SurucuDTO dto)
         {
-            var entity = await _unitOfWork.SurucuRepository.GetByIdAsync(id);
+            var entity = _mapper.Map<Surucu>(dto);
+
             if (entity == null)
                 throw new Exception("Sürücü bulunamadı");
 
-            _mapper.Map(dto, entity);
-            await _unitOfWork.SaveChangesAsync();
+            _surucuRepository.Update(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(SurucuDTO dto)
         {
-            await _unitOfWork.SurucuRepository.DeleteAsync(id);
-            await _unitOfWork.SaveChangesAsync();
+            var entity = _mapper.Map<Surucu>(dto);
+            _surucuRepository.Delete(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task AssignToBolgeAsync(int surucuId, int bolgeId)
-        {
-            var surucu = await _unitOfWork.SurucuRepository.GetByIdAsync(surucuId);
-            if (surucu == null)
-                throw new Exception("Sürücü bulunamadı");
-
-            var bolgeAtama = new SurucuBolgeAtama
-            {
-                SurucuId = surucuId,
-                IlceId = bolgeId,
-                AtamaTarihi = DateTime.Now
-            };
-
-            await _unitOfWork.Repository<SurucuBolgeAtama>().AddAsync(bolgeAtama);
-            await _unitOfWork.SaveChangesAsync();
-        }
+      
+        
     }
 } 

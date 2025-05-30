@@ -4,6 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -14,73 +15,52 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IBakiyeIslemRepository  _bakiyeIslemRepository;
 
         public BakiyeIslemService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _bakiyeIslemRepository = (IBakiyeIslemRepository)unitOfWork.GetRepository<BakiyeIslem>();
             _mapper = mapper;
         }
 
         public async Task<List<BakiyeIslemDTO>> GetAllAsync()
         {
-            var list = await _unitOfWork.BakiyeIslem.GetAllWithIncludes().ToListAsync();
+            var list = await _bakiyeIslemRepository.GetAll();
             return _mapper.Map<List<BakiyeIslemDTO>>(list);
         }
 
         public async Task<BakiyeIslemDTO> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.BakiyeIslem.GetByIdWithIncludes(id);
+            var entity = await _bakiyeIslemRepository.GetById(id);
             return _mapper.Map<BakiyeIslemDTO>(entity);
         }
 
         public async Task AddAsync(BakiyeIslemDTO dto)
         {
             var entity = _mapper.Map<BakiyeIslem>(dto);
-            _unitOfWork.BakiyeIslem.Add(entity);
+            _bakiyeIslemRepository.Add(entity);
             await _unitOfWork.SaveAsync();
         }
 
         public async Task UpdateAsync(BakiyeIslemDTO dto)
         {
             var entity = _mapper.Map<BakiyeIslem>(dto);
-            _unitOfWork.BakiyeIslem.Update(entity);
+
+            if (entity == null)
+                throw new Exception("Bakiye bulunamad?");
+
+            _bakiyeIslemRepository.Update(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(BakiyeIslemDTO dto)
         {
-            var entity = await _unitOfWork.BakiyeIslem.GetByIdAsync(id);
-            _unitOfWork.BakiyeIslem.Delete(entity);
+            var entity = _mapper.Map<BakiyeIslem>(dto);
+            _bakiyeIslemRepository.Delete(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task<List<BakiyeIslemDTO>> GetByEczaneIdAsync(int eczaneId)
-        {
-            var list = await _unitOfWork.BakiyeIslem.GetByEczaneIdAsync(eczaneId);
-            return _mapper.Map<List<BakiyeIslemDTO>>(list);
-        }
-
-        public async Task<List<BakiyeIslemDTO>> GetByIslemTuruAsync(string islemTuru)
-        {
-            var list = await _unitOfWork.BakiyeIslem.GetByIslemTuruAsync(islemTuru);
-            return _mapper.Map<List<BakiyeIslemDTO>>(list);
-        }
-
-        public async Task<List<BakiyeIslemDTO>> GetByTarihAralikAsync(DateTime baslangic, DateTime bitis)
-        {
-            var list = await _unitOfWork.BakiyeIslem.GetByTarihAralikAsync(baslangic, bitis);
-            return _mapper.Map<List<BakiyeIslemDTO>>(list);
-        }
-
-        public async Task<decimal> GetToplamBakiyeAsync(int eczaneId)
-        {
-            return await _unitOfWork.BakiyeIslem.GetToplamBakiyeAsync(eczaneId);
-        }
-
-        public async Task<List<BakiyeIslemDTO>> GetSonIslemlerAsync(int eczaneId, int adet)
-        {
-            var list = await _unitOfWork.BakiyeIslem.GetSonIslemlerAsync(eczaneId, adet);
-            return _mapper.Map<List<BakiyeIslemDTO>>(list);
-        }
+       
     }
 } 

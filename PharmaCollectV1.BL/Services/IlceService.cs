@@ -24,7 +24,7 @@ namespace PharmaCollectV1.BL.Services
         }
         public async Task<List<IlceDTO>> GetAllAsync()
         {
-            var list = await _ilceRepository.GetAllWithIncludes().ToListAsync();
+            var list = await _ilceRepository.GetAll();
             return _mapper.Map<List<IlceDTO>>(list);
         }
 
@@ -37,34 +37,34 @@ namespace PharmaCollectV1.BL.Services
         public async Task AddAsync(IlceDTO dto)
         {
             var entity = _mapper.Map<Ilce>(dto);
-            _unitOfWork.Ilce.Add(entity);
+            _ilceRepository.Add(entity);
             await _unitOfWork.SaveAsync();
         }
 
         public async Task UpdateAsync(IlceDTO dto)
         {
             var entity = _mapper.Map<Ilce>(dto);
-            _unitOfWork.Ilce.Update(entity);
+
+            if (entity == null)
+                throw new Exception("Ýlçe bulunamadý");
+
+            _ilceRepository.Update(entity);
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(IlceDTO dto)
         {
-            var entity = await _unitOfWork.Ilce.GetByIdAsync(id);
-            _unitOfWork.Ilce.Delete(entity);
+            var entity = _mapper.Map<Ilce>(dto);
+            _ilceRepository.Delete(entity);
             await _unitOfWork.SaveAsync();
         }
 
         public async Task<List<IlceDTO>> GetByIlIdAsync(int ilId)
         {
-            var list = await _unitOfWork.Ilce.GetByIlIdAsync(ilId);
+            var list = await _ilceRepository.GetById(ilId);
             return _mapper.Map<List<IlceDTO>>(list);
         }
 
-        public async Task<IlceDTO> GetByIlKodAndIlceKodAsync(string ilKod, string ilceKod)
-        {
-            var entity = await _unitOfWork.Ilce.GetByIlKodAndIlceKodAsync(ilKod, ilceKod);
-            return _mapper.Map<IlceDTO>(entity);
-        }
+
     }
 } 
