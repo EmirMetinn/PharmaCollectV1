@@ -10,10 +10,9 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<IlDTO> GetByIdAsync(int id);
         Task AddAsync(IlDTO dto);
         Task UpdateAsync(IlDTO dto);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(IlDTO dto);
         
-        // Özel metodlar
-        Task<IlDTO> GetByKodAsync(string kod);
-        Task<List<string>> GetIlcelerByIlIdAsync(int ilId);
+        
+
     }
 } 

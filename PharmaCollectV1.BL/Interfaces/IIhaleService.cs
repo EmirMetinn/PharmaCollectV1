@@ -11,14 +11,9 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<IhaleDTO> GetByIdAsync(int id);
         Task AddAsync(IhaleDTO dto);
         Task UpdateAsync(IhaleDTO dto);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(IhaleDTO dto);
         
-        // Özel metodlar
-        Task<List<IhaleDTO>> GetAktifIhalelerAsync();
-        Task<List<IhaleDTO>> GetByEczaneIdAsync(int eczaneId);
-        Task<List<IhaleDTO>> GetByIlceIdAsync(int ilceId);
-        Task<List<IhaleDTO>> GetByTarihAralikAsync(DateTime baslangic, DateTime bitis);
-        Task<List<IhaleDTO>> GetByDurumAsync(string durum);
-        Task IhaleSonlandir(int ihaleId);
+        
+
     }
 } 
