@@ -1,8 +1,9 @@
 using AutoMapper;
-using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.BL.DTOs;
+using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
+using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -10,83 +11,65 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-
+        private readonly IIhaleKatilimRepository _ihaleKatilimRepository;
         public IhaleKatilimService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _ihaleKatilimRepository = (IIhaleKatilimRepository)unitOfWork.GetRepository<IhaleKatilim>();
         }
 
         public async Task<List<IhaleKatilimDTO>> GetAllAsync()
         {
-            var entities = await _unitOfWork.IhaleKatilimRepository.GetAllAsync();
+            var entities = await _ihaleKatilimRepository.GetAll();
             return _mapper.Map<List<IhaleKatilimDTO>>(entities);
         }
 
         public async Task<IhaleKatilimDTO?> GetByIdAsync(int id)
         {
-            var entity = await _unitOfWork.IhaleKatilimRepository.GetByIdAsync(id);
+            var entity = await _ihaleKatilimRepository.GetById(id);
             return _mapper.Map<IhaleKatilimDTO>(entity);
         }
 
         public async Task<List<IhaleKatilimDTO>> GetByIhaleIdAsync(int ihaleId)
         {
-            var entities = await _unitOfWork.IhaleKatilimRepository.GetByIhaleIdAsync(ihaleId);
+            var entities = await _ihaleKatilimRepository.GetById(ihaleId);
             return _mapper.Map<List<IhaleKatilimDTO>>(entities);
         }
 
         public async Task<List<IhaleKatilimDTO>> GetByEczaneIdAsync(int eczaneId)
         {
-            var entities = await _unitOfWork.IhaleKatilimRepository.GetByEczaneIdAsync(eczaneId);
+            var entities = await _ihaleKatilimRepository.GetById(eczaneId);
             return _mapper.Map<List<IhaleKatilimDTO>>(entities);
         }
 
-        public async Task<bool> HasParticipatedAsync(int ihaleId, int eczaneId)
-        {
-            return await _unitOfWork.IhaleKatilimRepository.HasParticipatedAsync(ihaleId, eczaneId);
-        }
 
-        public async Task<IhaleKatilimDTO> AddAsync(IhaleKatilimDTO dto)
+
+        public async Task AddAsync(IhaleKatilimDTO dto)
         {
             var entity = _mapper.Map<IhaleKatilim>(dto);
-            await _unitOfWork.IhaleKatilimRepository.AddAsync(entity);
-            await _unitOfWork.SaveChangesAsync();
-            return _mapper.Map<IhaleKatilimDTO>(entity);
+            _ihaleKatilimRepository.Add(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task UpdateAsync(int id, IhaleKatilimDTO dto)
+        public async Task UpdateAsync(IhaleKatilimDTO dto)
         {
-            var entity = await _unitOfWork.IhaleKatilimRepository.GetByIdAsync(id);
+            var entity = _mapper.Map<IhaleKatilim>(dto);
+
             if (entity == null)
-                throw new Exception("İhale katılımı bulunamadı");
+                throw new Exception("İhale Katılımı bulunamadı");
 
-            _mapper.Map(dto, entity);
-            await _unitOfWork.SaveChangesAsync();
+            _ihaleKatilimRepository.Update(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(IhaleKatilimDTO dto)
         {
-            await _unitOfWork.IhaleKatilimRepository.DeleteAsync(id);
-            await _unitOfWork.SaveChangesAsync();
+            var entity = _mapper.Map<IhaleKatilim>(dto);
+            _ihaleKatilimRepository.Delete(entity);
+            await _unitOfWork.SaveAsync();
         }
 
-        public async Task<bool> SubmitBidAsync(int ihaleId, int eczaneId, decimal teklifFiyati)
-        {
-            var ihale = await _unitOfWork.IhaleRepository.GetByIdAsync(ihaleId);
-            if (ihale == null || !ihale.Aktif || ihale.BitisTarihi <= DateTime.Now)
-                return false;
 
-            var katilim = new IhaleKatilim
-            {
-                IhaleId = ihaleId,
-                EczaneId = eczaneId,
-                TeklifFiyati = teklifFiyati,
-                TeklifTarihi = DateTime.Now
-            };
-
-            await _unitOfWork.IhaleKatilimRepository.AddAsync(katilim);
-            await _unitOfWork.SaveChangesAsync();
-            return true;
-        }
     }
 } 

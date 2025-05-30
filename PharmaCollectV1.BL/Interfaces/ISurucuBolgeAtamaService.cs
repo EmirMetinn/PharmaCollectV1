@@ -8,8 +8,9 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<SurucuBolgeAtamaDTO?> GetByIdAsync(int id);
         Task<List<SurucuBolgeAtamaDTO>> GetBySurucuIdAsync(int surucuId);
         Task<List<SurucuBolgeAtamaDTO>> GetByIlceIdAsync(int ilceId);
-        Task<SurucuBolgeAtamaDTO> AddAsync(SurucuBolgeAtamaCreateDTO entity);
-        Task UpdateAsync(int id, SurucuBolgeAtamaUpdateDTO entity);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(SurucuBolgeAtamaDTO dto);
+        Task UpdateAsync(SurucuBolgeAtamaDTO dto);
+        Task AddAsync(SurucuBolgeAtamaDTO dto);
+        
     }
 } 
