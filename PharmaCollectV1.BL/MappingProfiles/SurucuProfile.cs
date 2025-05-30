@@ -11,8 +11,8 @@ namespace PharmaCollectV1.BL.MappingProfiles
 
             // DTO to Entity mapping (two-way)
             CreateMap<SurucuDTO, Surucu>()
-                .ReverseMap()
-                .ForMember(dest => dest.EPosta, opt => opt.MapFrom(src => src.Kullanici.EPosta));
+                .ReverseMap();
+                
         }
     }
 } 
