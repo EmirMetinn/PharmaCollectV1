@@ -1,0 +1,112 @@
+/* Sürücü Paneli Özel Stiller */
+
+/* Panel Kartları */
+.panel-karti {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.panel-karti:hover {
+    transform: translateY(-5px);
+}
+
+/* Durum Rozetleri */
+.durum-rozeti {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.durum-aktif { background: #28a745; color: white; }
+.durum-bekliyor { background: #ffc107; color: black; }
+.durum-tamamlandi { background: #6c757d; color: white; }
+
+/* Sürücü Başlığı */
+.surucu-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Navigasyon */
+.surucu-nav .nav-link {
+    color: white !important;
+    font-weight: 500;
+}
+
+.surucu-nav .nav-link:hover {
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+}
+
+.surucu-nav .nav-link.active {
+    background: rgba(255,255,255,0.2);
+    border-radius: 5px;
+}
+
+/* Tablo Stilleri */
+.table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Buton Stilleri */
+.btn-group .btn {
+    margin-right: 5px;
+}
+
+.btn-group .btn:last-child {
+    margin-right: 0;
+}
+
+/* Harita Stilleri */
+#map {
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Liste Stilleri */
+.list-group-item {
+    border-left: none;
+    border-right: none;
+}
+
+.list-group-item:first-child {
+    border-top: none;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive Ayarlar */
+@media (max-width: 768px) {
+    .card-header {
+        flex-direction: column;
+    }
+    
+    .card-header .btn-group {
+        margin-top: 10px;
+    }
+    
+    .table-responsive {
+        margin-bottom: 0;
+    }
+} 

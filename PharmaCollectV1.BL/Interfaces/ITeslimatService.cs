@@ -17,6 +17,9 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<List<TeslimatDTO>> GetByEczaneIdAsync(int eczaneId);
         Task<List<TeslimatDTO>> GetBySurucuIdAsync(int surucuId);
         Task<List<TeslimatDTO>> GetByDurumAsync(TeslimatDurum durum);
-
+        Task<List<TeslimatDTO>> GetIhaleTeslimatlarAsync(int ihaleId, int surucuId);
+        Task TeslimatDurumunuGuncelle(int teslimatId, string yeniDurum);
+        Task TopluTeslimatDurumunuGuncelle(int ihaleId, int surucuId, string yeniDurum);
+        Task IhaleTeslimatlariniBitir(int ihaleId, int surucuId);
     }
 } 

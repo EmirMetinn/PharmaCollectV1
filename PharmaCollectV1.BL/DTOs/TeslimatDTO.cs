@@ -17,6 +17,11 @@ namespace PharmaCollectV1.BL.DTOs
         
         // Sadece düz metin navigation adları
         public string EczaneAdi { get; set; }
+        public string EczaneAdres { get; set; }
+        public string EczaneTelefon { get; set; }
+        public int IhaleId { get; set; }
+        public int SiraNo { get; set; }
         public string SurucuAdSoyad { get; set; }
+        public EczaneDTO Eczane { get; set; }
     }
 } 

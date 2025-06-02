@@ -1,0 +1,220 @@
+@{
+    ViewData["Title"] = "Başvuru Tamamlandı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Başarı Mesajı -->
+            <div class="text-center mb-5">
+                <div class="success-animation mb-4">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 6rem;"></i>
+                </div>
+                <h1 class="display-4 fw-bold text-success mb-3">
+                    Başvuru Başarıyla Alındı!
+                </h1>
+                <p class="lead text-muted">
+                    @TempData["BasariMesaji"]
+                </p>
+            </div>
+
+            <!-- Başvuru Detayları -->
+            <div class="card shadow-lg border-0 mb-5">
+                <div class="card-header bg-gradient-success text-white text-center py-4">
+                    <h4 class="mb-0">
+                        <i class="bi bi-file-earmark-check me-2"></i>
+                        Başvuru Detayları
+                    </h4>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="info-label">
+                                    <i class="bi bi-building text-primary me-2"></i>
+                                    Eczane Adı
+                                </label>
+                                <div class="info-value">@TempData["EczaneAdi"]</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="info-label">
+                                    <i class="bi bi-person-badge text-primary me-2"></i>
+                                    Eczane Sahibi
+                                </label>
+                                <div class="info-value">@TempData["SahipAdi"]</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="info-label">
+                                    <i class="bi bi-geo-alt text-primary me-2"></i>
+                                    Bölge
+                                </label>
+                                <div class="info-value">@TempData["Bolge"]</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="info-label">
+                                    <i class="bi bi-envelope text-primary me-2"></i>
+                                    Email
+                                </label>
+                                <div class="info-value">@TempData["Email"]</div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-item">
+                                <label class="info-label">
+                                    <i class="bi bi-calendar-check text-primary me-2"></i>
+                                    Başvuru Tarihi
+                                </label>
+                                <div class="info-value">@DateTime.Now.ToString("dd MMMM yyyy, HH:mm", new System.Globalization.CultureInfo("tr-TR"))</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bilgilendirme -->
+            <div class="alert alert-info shadow-sm border-0 mb-5">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-info-circle-fill fs-3 me-3"></i>
+                    <div>
+                        <h5 class="mb-2">Sırada Ne Var?</h5>
+                        <p class="mb-0">
+                            <strong>Başvurunuz 1-2 iş günü içinde değerlendirilecektir.</strong><br>
+                            Sonuç hakkında size <strong>@TempData["Email"]</strong> adresine email ile bilgi verilecektir.<br>
+                            Onay sonrası hesabınız aktif hale gelecek ve platformu kullanmaya başlayabileceksiniz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aksiyon Butonları -->
+            <div class="text-center mb-5">
+                <a href="/" class="btn btn-primary btn-lg px-5 py-3 me-3">
+                    <i class="bi bi-house-fill me-2"></i>
+                    Ana Sayfaya Dön
+                </a>
+                <a href="/Basvuru" class="btn btn-outline-secondary btn-lg px-4 py-3">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Yeni Başvuru
+                </a>
+            </div>
+
+            <!-- Destek Bilgisi -->
+            <div class="card bg-light border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <h6 class="text-muted mb-2">
+                        <i class="bi bi-headset me-2"></i>
+                        Sorularınız mı var?
+                    </h6>
+                    <p class="text-muted mb-0">
+                        Başvuru sürecinizle ilgili sorularınız için 
+                        <strong>destek@pharmacollect.com</strong> adresine email gönderebilir 
+                        veya <strong>0850 123 45 67</strong> numarasından bizi arayabilirsiniz.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stil -->
+<style>
+.success-animation {
+    animation: bounce 2s infinite;
+}
+
+.keyframes bounce {
+    0%, 20%, 60%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    80% {
+        transform: translateY(-10px);
+    }
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.info-item {
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+}
+
+.info-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    color: #212529;
+    font-weight: 500;
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.btn {
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.alert {
+    border-radius: 15px;
+}
+</style>
+
+@section Scripts {
+    <script>
+        // Sayfa yüklendiğinde animasyonlar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Kartları sırayla animasyonla göster
+            const elements = document.querySelectorAll('.card, .alert, .btn');
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    element.style.transition = 'all 0.6s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+            
+            // 3 saniye sonra otomatik scroll
+            setTimeout(() => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, 3000);
+        });
+    </script>
+} 
