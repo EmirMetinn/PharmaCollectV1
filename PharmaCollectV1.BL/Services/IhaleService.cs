@@ -7,6 +7,7 @@ using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -47,7 +48,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<Ihale>(dto);
 
             if (entity == null)
-                throw new Exception("�r�n bulunamad�");
+                throw new Exception("�r�n bulunamad�");
 
             _ihaleRepository.Update(entity);
             await _unitOfWork.SaveAsync();
@@ -60,6 +61,19 @@ namespace PharmaCollectV1.BL.Services
             await _unitOfWork.SaveAsync();
         }
 
-  
+        public async Task<List<IhaleDTO>> GetSurucuyeAtanmisIhaleleriAsync(int surucuId)
+        {
+            // Örnek: İhalelerin Katilimlar'ında ilgili sürücüye ait teslimat var mı kontrolü
+            var ihaleler = await _ihaleRepository.GetAll();
+            var filtered = new List<Ihale>();
+            foreach (var ihale in ihaleler)
+            {
+                if (ihale.Katilimlar != null && ihale.Katilimlar.Any(k => k.Teslimatlar != null && k.Teslimatlar.Any(t => t.SurucuId == surucuId)))
+                {
+                    filtered.Add(ihale);
+                }
+            }
+            return _mapper.Map<List<IhaleDTO>>(filtered);
+        }
     }
 } 

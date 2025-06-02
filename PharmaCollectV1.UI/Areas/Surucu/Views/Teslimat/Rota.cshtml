@@ -1,0 +1,123 @@
+@model IEnumerable<PharmaCollectV1.BL.DTOs.TeslimatDTO>
+@using PharmaCollectV1.Core.Entities.Enums
+
+@{
+    ViewData["Title"] = "Teslimat Rotası";
+    Layout = "~/Areas/Surucu/Views/Shared/_Layout.cshtml";
+    var ihaleId = ViewBag.IhaleId ?? 0;
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title">
+                        <i class="bi bi-geo-alt me-2"></i>
+                        Optimize Edilmiş Teslimat Rotası
+                    </h3>
+                    <div>
+                        <button id="btnTeslimatBitir" class="btn btn-success btn-sm">
+                            <i class="bi bi-check-circle me-1"></i>Teslimatı Bitir
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <!-- Harita -->
+                            <div id="map" style="height: 600px;" class="mb-4"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <!-- Rota Listesi -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">Teslimat Sırası</h5>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="list-group list-group-flush">
+                                        @foreach (var teslimat in Model)
+                                        {
+                                            <div class="list-group-item">
+                                                <div class="d-flex w-100 justify-content-between">
+                                                    <h6 class="mb-1">@teslimat.EczaneAdi</h6>
+                                                    <small class="text-muted">
+                                                        @teslimat.TeslimatTarihi.ToString("dd/MM/yyyy HH:mm")
+                                                    </small>
+                                                </div>
+                                                <p class="mb-1">@teslimat.Eczane.Adres</p>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-telephone me-1"></i>@teslimat.Eczane.Telefon
+                                                </small>
+                                                <div class="mt-2">
+                                                    <a href="#" class="btn btn-primary btn-sm">
+                                                        <i class="bi bi-geo-alt me-1"></i>Konuma Git
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+    <script>
+        $(document).ready(function() {
+            // Harita başlatma
+            var map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 12,
+                center: { lat: 41.0082, lng: 28.9784 } // İstanbul merkez
+            });
+
+
+
+            // Marker'ları ekle
+            coordinates.forEach(function(location, index) {
+                var marker = new google.maps.Marker({
+                    position: { lat: location.lat, lng: location.lng },
+                    map: map,
+                    title: location.title,
+                    label: (index + 1).toString()
+                });
+            });
+
+            // Rota çizgisi
+            var path = new google.maps.Polyline({
+                path: coordinates.map(c => ({ lat: c.lat, lng: c.lng })),
+                geodesic: true,
+                strokeColor: '#FF0000',
+                strokeOpacity: 1.0,
+                strokeWeight: 2
+            });
+
+            path.setMap(map);
+
+            // Teslimatı bitir butonu
+            $('#btnTeslimatBitir').click(function() {
+                if (confirm('Tüm teslimatları tamamladığınızdan emin misiniz?')) {
+                    $.post('@Url.Action("TeslimatBitir", "Teslimat")', {
+                        ihaleId: @ihaleId
+                    })
+                    .done(function(response) {
+                        if (response.success) {
+                            window.location.href = '@Url.Action("Index", "AnaSayfa")';
+                        } else {
+                            alert('Teslimatlar tamamlanırken bir hata oluştu.');
+                        }
+                    })
+                    .fail(function() {
+                        alert('Bir hata oluştu.');
+                    });
+                }
+            });
+        });
+    </script>
+} 

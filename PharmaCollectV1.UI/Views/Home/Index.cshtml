@@ -1,8 +1,320 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿@*
+  Nova Template - ASP.NET Core MVC Index Page (Orijinal Nova yapısı, PharmaCollect görselleriyle)
+*@
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<style>
+  .pharma-logo {
+    max-height: 90px;
+    height: auto;
+    width: auto;
+    padding: 4px 18px 4px 0;
+    object-fit: contain;
+    display: block;
+  }
+  .about-img, .hero-img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .animated-logo {
+    display: block;
+    margin: 0 auto 32px auto;
+    height: 48px;
+    animation: logoFadeIn 1.2s ease;
+  }
+  .keyframes logoFadeIn {
+    from { opacity: 0; transform: scale(0.7) translateY(-40px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .logo-large {
+    height: 280px !important;
+    width: auto !important;
+    max-width: 600px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin-right: 15px !important;
+    margin-top: -70px !important;
+    margin-bottom: -70px !important;
+    z-index: 1000 !important;
+    position: relative !important;
+  }
+  .logo-header {
+    background: #fff;
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-bottom: 1px solid #eee;
+  }
+  .logo-header img {
+    height: 120px;
+    width: auto;
+    max-width: 350px;
+    object-fit: contain;
+  }
+</style>
+
+<header id="header" class="header d-flex align-items-center fixed-top">
+  <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+    <a href="~" class="logo d-flex align-items-center">
+      <img src="~/images/logo.png" alt="PharmaCollect Logo" style="transform: scale(2.3); transform-origin: left center; z-index: 9999; position: relative; margin-right: 100px;">
+    </a>
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="~" class="active">Giriş</a></li>
+        <li><a href="#about">Hakkımızda</a></li>
+        <li><a href="#apply">Başvuru</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+                </div>
+</header>
+
+<main class="main">
+  <!-- Hero Section (Türkçeleştirilmiş) -->
+  <section id="hero" class="hero section dark-background">
+    <img src="~/assets/img/homeindex/Homeindex.png" alt="Hero PharmaCollect" data-aos="fade-in">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-4">
+          <h1 data-aos="fade-up">Önemli Olanlara Odaklanın</h1>
+          <blockquote data-aos="fade-up" data-aos-delay="100">
+            <p>PharmaCollect ile ilaç toplama ve yönetim süreçlerinde dijital dönüşüm! Güvenli, yenilikçi ve topluma faydalı çözümlerle geleceğe birlikte yürüyoruz.</p>
+          </blockquote>
+          <div class="d-flex" data-aos="fade-up" data-aos-delay="200">
+            <a href="#about" class="btn-get-started">Hemen Başla</a>
+            <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Tanıtım Videosu</span></a>
+          </div>
+            </div>
+        </div>
+    </div>
+  </section>
+  <!-- /Hero Section -->
+
+  <!-- Hakkımızda Section -->
+  <section id="about" class="about section">
+    <div class="container" data-aos="fade-up">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="text-center mb-4">Hakkımızda</h2>
+          <div class="row">
+            <div class="col-lg-6 mb-4">
+              <h4>Misyonumuz</h4>
+              <p>Türkiye'de kullanılmayan veya son kullanma tarihi yaklaşan ilaçların güvenli şekilde toplanması, yeniden değerlendirilmesi ve ihtiyaç sahiplerine ulaştırılması için dijital bir köprü kurmaktır. Toplumsal fayda ve çevresel sürdürülebilirlik ilkeleriyle hareket ederek, ilaç israfını önlemek ve sağlık hizmetlerini demokratikleştirmektir.</p>
+            </div>
+            <div class="col-lg-6 mb-4">
+              <h4>Vizyonumuz</h4>
+              <p>Türkiye'nin ve bölgenin en güvenilir, şeffaf ve yaygın ilaç toplama platformu olarak, milyonlarca insanın sağlık hizmetlerine erişimini kolaylaştırmak. 2030 yılına kadar tüm eczane ve sağlık kuruluşlarının entegre olduğu, yapay zeka destekli akıllı bir ilaç yönetim ekosistemi yaratmaktır.</p>
+            </div>
+          </div>
+          <div class="text-center">
+            <p class="lead">PharmaCollect, sağlık sektöründe dijital dönüşümü öncüleyen, toplumsal fayda ve sürdürülebilirlik odaklı yenilikçi bir platformdur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+  <!-- Why Us Section (PharmaCollect tanıtım, Türkçe, homeindex2.png görseli) -->
+  <section id="why-us" class="why-us section">
+    <div class="container">
+      <div class="row g-0">
+        <div class="col-xl-5 img-bg" data-aos="fade-up" data-aos-delay="100">
+          <img src="~/assets/img/homeindex/homeindex2.png" alt="PharmaCollect Tanıtım">
+        </div>
+        <div class="col-xl-7 slides position-relative" data-aos="fade-up" data-aos-delay="200">
+          <div class="swiper init-swiper">
+            <script type="application/json" class="swiper-config">
+              {
+                "loop": true,
+                "speed": 600,
+                "autoplay": {
+                  "delay": 5000
+                },
+                "slidesPerView": "auto",
+                "centeredSlides": true,
+                "pagination": {
+                  "el": ".swiper-pagination",
+                  "type": "bullets",
+                  "clickable": true
+                },
+                "navigation": {
+                  "nextEl": ".swiper-button-next",
+                  "prevEl": ".swiper-button-prev"
+                }
+              }
+            </script>
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="item">
+                  <h3 class="mb-3">İhale Sistemi</h3>
+                  <h4 class="mb-3">Şeffaf ve Adil İhale Platformu</h4>
+                  <p>PharmaCollect İhale Sistemi, eczanelerin topladıkları ilaçları en yüksek değerden satabilmeleri için tasarlanmış dijital bir pazaryeridir. <strong>Özellikler:</strong></p>
+                  <ul>
+                    <li>• Gerçek zamanlı ihale takibi ve otomatik teklif sistemi</li>
+                    <li>• Blockchain tabanlı şeffaf işlem geçmişi</li>
+                    <li>• AI destekli fiyat optimizasyonu</li>
+                    <li>• Anında ödeme garantisi ve güvenli escrow sistemi</li>
+                  </ul>
+                  <p>Eczaneler, topladıkları ilaçları kategorize ederek sisteme yükler ve otomatik ihale süreciyle en yüksek teklifi veren alıcıya satış yapabilirler. Bu sistem sayesinde eczaneler %30-40 daha fazla gelir elde edebilmektedir.</p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="item">
+                  <h3 class="mb-3">İlaç Satma & Kar Modeli</h3>
+                  <h4 class="mb-3">Sürdürülebilir Gelir Modeli</h4>
+                  <p><strong>Eczaneler İçin:</strong> Depolarda bekleyen veya iade edilecek ilaçları PharmaCollect üzerinden satarak yıllık ortalama 50.000-150.000 TL ek gelir elde edebilirler. Sistem komisyonu sadece %5 ile sektörün en düşük seviyesindedir.</p>
+                  <p><strong>İlaç Firmaları İçin:</strong> Son kullanma tarihi yaklaşan ürünleri %40-60 indirimle sisteme dahil ederek stok maliyetlerini azaltabilir, vergi avantajından yararlanabilirler.</p>
+                  <p><strong>Sosyal Fayda:</strong> İhtiyaç sahiplerine ulaştırılan her ilaç için bağışçı eczane ve firma sosyal sorumluluk puanı kazanır. Bu puanlar yıl sonunda vergi indirimi ve prestij ödüllerine dönüşür.</p>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="item">
+                  <h3 class="mb-3">Hızlı Kargo</h3>
+                  <h4 class="mb-3">Express Teslimat Ağı</h4>
+                  <p>PharmaCollect Hızlı Kargo Sistemi, ilaçların güvenli ve hızlı teslimatını garanti eden akıllı lojistik ağıdır. <strong>Avantajlar:</strong></p>
+                  <ul>
+                    <li>• Aynı gün teslimat (İstanbul, Ankara, İzmir)</li>
+                    <li>• 24 saat içinde Türkiye geneli teslimat</li>
+                    <li>• Soğuk zincir korumalı özel araçlar</li>
+                    <li>• GPS takipli güvenli taşıma</li>
+                    <li>• Sigortalı kargo güvencesi</li>
+                  </ul>
+                  <p><strong>Özel Hizmetler:</strong> Acil ilaç ihtiyaçları için 7/24 express teslimat, yaşlı hasta priortesi, hastane direkt teslimat ve eczane kapıya teslim hizmetleri. Tüm kargolar soğuk zincir korumalı ve izlenebilir.</p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+    </div>
+</section>
+  <!-- /Why Us Section -->
+
+  <!-- Başvuru Section -->
+  <section id="apply" class="apply section bg-light">
+    <div class="container" data-aos="fade-up">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="text-center">
+            <h2 class="mb-4">
+              <i class="bi bi-plus-circle-fill text-primary me-3"></i>
+              Eczane Başvurusu
+            </h2>
+            <p class="lead mb-4">
+              PharmaCollect platformuna katılın ve dijital dönüşümün parçası olun!
+            </p>
+            <p class="text-muted mb-5">
+              Eczanenizle platformumuza başvurmak için detaylı başvuru formunu doldurabilir, 
+              1-2 iş günü içinde değerlendirme sonucunu öğrenebilirsiniz.
+            </p>
+            
+            <!-- Avantajlar Kartları -->
+            <div class="row g-4 mb-5">
+              <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body text-center p-4">
+                    <i class="bi bi-cash-coin text-success mb-3" style="font-size: 3rem;"></i>
+                    <h5>Ek Gelir</h5>
+                    <p class="text-muted">Yıllık 50.000-150.000 TL ek gelir fırsatı</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body text-center p-4">
+                    <i class="bi bi-truck text-primary mb-3" style="font-size: 3rem;"></i>
+                    <h5>Hızlı Teslimat</h5>
+                    <p class="text-muted">24 saat içinde Türkiye geneli teslimat</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                  <div class="card-body text-center p-4">
+                    <i class="bi bi-shield-check text-warning mb-3" style="font-size: 3rem;"></i>
+                    <h5>Güvenli İşlem</h5>
+                    <p class="text-muted">Blockchain tabanlı şeffaf işlem sistemi</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ana Başvuru Butonu -->
+            <div class="text-center">
+              <a href="/Basvuru" class="btn btn-primary btn-lg px-5 py-3 me-3">
+                <i class="bi bi-arrow-right-circle-fill me-2"></i>
+                Hemen Başvur
+              </a>
+              <a href="#about" class="btn btn-outline-secondary btn-lg px-4 py-3">
+                <i class="bi bi-info-circle me-2"></i>
+                Daha Fazla Bilgi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+  <!-- Nova'nın diğer orijinal section'ları (Services, Call To Action, Features, Recent Posts, Footer vs.) aynı şekilde devam edecek -->
+  <!-- ... Nova'nın orijinal index.html içeriği ... -->
+</main>
+
+<footer id="footer" class="footer light-background">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5 col-md-12 footer-about">
+          <a href="~" class="logo d-flex align-items-center">
+            <span class="sitename">PharmaCollect</span>
+          </a>
+          <p>PharmaCollect, ilaç toplama ve yönetiminde dijital dönüşüm sunar. Toplumsal fayda ve sürdürülebilirlik için güvenli, hızlı ve şeffaf çözümler geliştiriyoruz.</p>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Faydalı Linkler</h4>
+          <ul>
+            <li><a href="#">Ana Sayfa</a></li>
+            <li><a href="#">Hakkımızda</a></li>
+            <li><a href="#">Hizmetler</a></li>
+            <li><a href="#">Kullanım Şartları</a></li>
+            <li><a href="#">Gizlilik Politikası</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Hizmetlerimiz</h4>
+          <ul>
+            <li><a href="#">Dijital İlaç Toplama</a></li>
+            <li><a href="#">Veri Yönetimi</a></li>
+            <li><a href="#">Danışmanlık</a></li>
+            <li><a href="#">Eğitim</a></li>
+            <li><a href="#">İş Birlikleri</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+          <h4>İletişim</h4>
+          <p>Örnek Mah. İlaç Cad. No:1</p>
+          <p>İstanbul, Türkiye</p>
+          <p class="mt-4"><strong>Telefon:</strong> <span>+90 555 555 55 55</span></p>
+          <p><strong>E-posta:</strong> <span>info@pharmacollect.com</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container copyright text-center">
+    <p>© <span>Telif Hakkı</span> <strong class="px-1 sitename">PharmaCollect</strong> <span>Tüm Hakları Saklıdır</span></p>
+  </div>
+</footer>
+<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<div id="preloader"></div>

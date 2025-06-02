@@ -13,7 +13,7 @@ using PharmaCollectV1.DAL.UnitOfWork;
 
 namespace PharmaCollectV1.BL
 {
-    internal static class ServiceCollectionExtensions
+    public static class ServiceCollectionExtensions
     {
         public static IServiceCollection AddBusinessLayer(this IServiceCollection services, IConfiguration configuration)
         {
@@ -40,6 +40,9 @@ namespace PharmaCollectV1.BL
             services.AddScoped<ISurucuBolgeAtamaService, SurucuBolgeAtamaService>();
             services.AddScoped<ITedarikciService, TedarikciService>();
             services.AddScoped<IIPGirisTakibiService, IPGirisTakibiService>();
+            
+            // Gemini AI ve Rota Optimizasyon Servisleri
+            services.AddScoped<RotaOptimizasyonService>();
 
             // Repository Layer
             services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -85,9 +88,7 @@ namespace PharmaCollectV1.BL
 
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
-
             return services;
-
         }
     }
 } 

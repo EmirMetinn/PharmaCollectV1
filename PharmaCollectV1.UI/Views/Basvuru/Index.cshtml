@@ -1,0 +1,349 @@
+@{
+    ViewData["Title"] = "Eczane Başvurusu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Başlık -->
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-primary mb-3">
+                    <i class="bi bi-plus-circle-fill me-3"></i>
+                    Eczane Başvurusu
+                </h1>
+                <p class="lead text-muted">PharmaCollect platformuna katılın ve dijital dönüşümün parçası olun</p>
+            </div>
+
+            <!-- Başarı/Hata Mesajları -->
+            @if (TempData["BasariMesaji"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    @TempData["BasariMesaji"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["HataMesaji"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    @TempData["HataMesaji"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Form -->
+            <form method="post" action="/Basvuru/EczaneBasvurusu" class="needs-validation" novalidate>
+                
+                <!-- 1. BÖLÜM: Kullanıcı Bilgileri -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-person-circle me-2"></i>
+                            1. Kullanıcı Bilgileri
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">
+                                    <i class="bi bi-envelope text-primary me-1"></i>
+                                    Email Adresi <span class="text-danger">*</span>
+                                </label>
+                                <input type="email" class="form-control form-control-lg" id="email" name="email" 
+                                       placeholder="ornek@eczane.com" required>
+                                <div class="invalid-feedback">
+                                    Lütfen geçerli bir email adresi giriniz.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="sifre" class="form-label fw-semibold">
+                                    <i class="bi bi-lock text-primary me-1"></i>
+                                    Şifre <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control form-control-lg" id="sifre" name="sifre" 
+                                           placeholder="En az 8 karakter" minlength="8" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="bi bi-eye" id="toggleIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">
+                                    Şifre en az 8 karakter olmalıdır.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. BÖLÜM: Eczane Bilgileri -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-shop me-2"></i>
+                            2. Eczane Bilgileri
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="eczaneAdi" class="form-label fw-semibold">
+                                    <i class="bi bi-building text-success me-1"></i>
+                                    Eczane Adı <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="eczaneAdi" name="eczaneAdi" 
+                                       placeholder="Sağlık Eczanesi" required>
+                                <div class="invalid-feedback">
+                                    Eczane adı zorunludur.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="sahipAdSoyad" class="form-label fw-semibold">
+                                    <i class="bi bi-person-badge text-success me-1"></i>
+                                    Eczane Sahibi Ad Soyad <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="sahipAdSoyad" name="sahipAdSoyad" 
+                                       placeholder="Ahmet Yılmaz" required>
+                                <div class="invalid-feedback">
+                                    Eczane sahibi adı zorunludur.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="telefon" class="form-label fw-semibold">
+                                    <i class="bi bi-phone text-success me-1"></i>
+                                    Telefon <span class="text-danger">*</span>
+                                </label>
+                                <input type="tel" class="form-control form-control-lg" id="telefon" name="telefon" 
+                                       placeholder="0532 123 45 67" required>
+                                <div class="invalid-feedback">
+                                    Telefon numarası zorunludur.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="il" class="form-label fw-semibold">
+                                    <i class="bi bi-map text-success me-1"></i>
+                                    İl <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select form-select-lg" id="il" name="il" required>
+                                    <option value="">İl Seçiniz</option>
+                                    <option value="İstanbul">İstanbul</option>
+                                    <option value="Ankara">Ankara</option>
+                                    <option value="İzmir">İzmir</option>
+                                    <option value="Bursa">Bursa</option>
+                                    <option value="Antalya">Antalya</option>
+                                    <option value="Adana">Adana</option>
+                                    <option value="Konya">Konya</option>
+                                    <option value="Gaziantep">Gaziantep</option>
+                                    <option value="Şanlıurfa">Şanlıurfa</option>
+                                    <option value="Kocaeli">Kocaeli</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    İl seçimi zorunludur.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="ilce" class="form-label fw-semibold">
+                                    <i class="bi bi-pin-map text-success me-1"></i>
+                                    İlçe <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select form-select-lg" id="ilce" name="ilce" required disabled>
+                                    <option value="">İlçe Seçiniz</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    İlçe seçimi zorunludur.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="adres" class="form-label fw-semibold">
+                                    <i class="bi bi-geo-alt text-success me-1"></i>
+                                    Eczane Adresi <span class="text-danger">*</span>
+                                </label>
+                                <textarea class="form-control form-control-lg" id="adres" name="adres" rows="3" 
+                                          placeholder="Mahalle, Sokak, No bilgileri..." required></textarea>
+                                <div class="invalid-feedback">
+                                    Eczane adresi zorunludur.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gönder Butonu -->
+                <div class="text-center mb-5">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 py-3 me-3">
+                        <i class="bi bi-send-fill me-2"></i>
+                        Başvuruyu Gönder
+                    </button>
+                    <a href="/" class="btn btn-outline-secondary btn-lg px-4 py-3">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Ana Sayfaya Dön
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Stil -->
+<style>
+.card {
+    border: none;
+    border-radius: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    transform: scale(1.02);
+}
+
+.btn {
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form-label {
+    color: #495057;
+    margin-bottom: 8px;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+    padding: 20px;
+}
+
+.animate-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+.keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-select:disabled {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+.form-select:disabled::placeholder {
+    color: #adb5bd;
+}
+</style>
+
+@section Scripts {
+    <script>
+        // İl-İlçe verileri
+        const ilIlceVerileri = {
+            "İstanbul": ["Adalar", "Arnavutköy", "Ataşehir", "Avcılar", "Bağcılar", "Bahçelievler", "Bakırköy", "Başakşehir", "Bayrampaşa", "Beşiktaş", "Beykoz", "Beylikdüzü", "Beyoğlu", "Büyükçekmece", "Çatalca", "Çekmeköy", "Esenler", "Esenyurt", "Eyüpsultan", "Fatih", "Gaziosmanpaşa", "Güngören", "Kadıköy", "Kağıthane", "Kartal", "Küçükçekmece", "Maltepe", "Pendik", "Sancaktepe", "Sarıyer", "Silivri", "Sultanbeyli", "Sultangazi", "Şile", "Şişli", "Tuzla", "Ümraniye", "Üsküdar", "Zeytinburnu"],
+            "Ankara": ["Akyurt", "Altındağ", "Ayaş", "Bala", "Beypazarı", "Çamlıdere", "Çankaya", "Çubuk", "Elmadağ", "Etimesgut", "Evren", "Gölbaşı", "Güdül", "Haymana", "Kalecik", "Kızılcahamam", "Mamak", "Nallıhan", "Polatlı", "Pursaklar", "Sincan", "Şereflikoçhisar", "Yenimahalle"],
+            "İzmir": ["Aliağa", "Balçova", "Bayındır", "Bayraklı", "Bergama", "Beydağ", "Bornova", "Buca", "Çeşme", "Çiğli", "Dikili", "Foça", "Gaziemir", "Güzelbahçe", "Karabağlar", "Karaburun", "Karşıyaka", "Kemalpaşa", "Kınık", "Kiraz", "Konak", "Menderes", "Menemen", "Narlıdere", "Ödemiş", "Seferihisar", "Selçuk", "Tire", "Torbalı", "Urla"],
+            "Bursa": ["Büyükorhan", "Gemlik", "Gürsu", "Harmancık", "İnegöl", "İznik", "Karacabey", "Keles", "Kestel", "Mudanya", "Mustafakemalpaşa", "Nilüfer", "Orhaneli", "Orhangazi", "Osmangazi", "Yenişehir", "Yıldırım"],
+            "Antalya": ["Akseki", "Aksu", "Alanya", "Demre", "Döşemealtı", "Elmalı", "Finike", "Gazipaşa", "Gündoğmuş", "İbradı", "Kaş", "Kemer", "Kepez", "Konyaaltı", "Korkuteli", "Kumluca", "Manavgat", "Muratpaşa", "Serik"],
+            "Adana": ["Aladağ", "Ceyhan", "Çukurova", "Feke", "İmamoğlu", "Karaisalı", "Karataş", "Kozan", "Pozantı", "Saimbeyli", "Sarıçam", "Seyhan", "Tufanbeyli", "Yumurtalık", "Yüreğir"],
+            "Konya": ["Ahırlı", "Akören", "Akşehir", "Altınekin", "Beyşehir", "Bozkır", "Cihanbeyli", "Çeltik", "Çumra", "Derbent", "Derebucak", "Doğanhisar", "Emirgazi", "Ereğli", "Güneysınır", "Hadim", "Halkapınar", "Hüyük", "Ilgın", "Kadınhanı", "Karapınar", "Karatay", "Kulu", "Meram", "Selçuklu", "Seydişehir", "Taşkent", "Tuzlukçu", "Yalıhüyük", "Yunak"],
+            "Gaziantep": ["Araban", "İslahiye", "Karkamış", "Nizip", "Nurdağı", "Oğuzeli", "Şahinbey", "Şehitkamil", "Yavuzeli"],
+            "Şanlıurfa": ["Akçakale", "Birecik", "Bozova", "Ceylanpınar", "Eyyübiye", "Halfeti", "Haliliye", "Harran", "Hilvan", "Karaköprü", "Siverek", "Suruç", "Viranşehir"],
+            "Kocaeli": ["Başiskele", "Çayırova", "Darıca", "Derince", "Dilovası", "Gebze", "Gölcük", "İzmit", "Kandıra", "Karamürsel", "Kartepe", "Körfez"]
+        };
+
+        // Form doğrulama
+        (function() {
+            'use strict';
+            window.addEventListener('load', function() {
+                var forms = document.getElementsByClassName('needs-validation');
+                var validation = Array.prototype.filter.call(forms, function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (form.checkValidity() === false) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+            }, false);
+        })();
+
+        // İl seçildiğinde ilçeleri yükle
+        document.getElementById('il').addEventListener('change', function() {
+            const selectedIl = this.value;
+            const ilceSelect = document.getElementById('ilce');
+            
+            // İlçe dropdown'unu temizle
+            ilceSelect.innerHTML = '<option value="">İlçe Seçiniz</option>';
+            
+            if (selectedIl && ilIlceVerileri[selectedIl]) {
+                // İlçeleri ekle
+                ilIlceVerileri[selectedIl].forEach(function(ilce) {
+                    const option = document.createElement('option');
+                    option.value = ilce;
+                    option.textContent = ilce;
+                    ilceSelect.appendChild(option);
+                });
+                
+                // İlçe dropdown'unu aktif et
+                ilceSelect.disabled = false;
+                ilceSelect.classList.add('animate-in');
+            } else {
+                // İl seçilmemişse ilçe dropdown'unu deaktif et
+                ilceSelect.disabled = true;
+                ilceSelect.classList.remove('animate-in');
+            }
+        });
+
+        // Şifre gösterme/gizleme
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('sifre');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'bi bi-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'bi bi-eye';
+            }
+        });
+
+        // Animasyonlar
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+} 

@@ -1,0 +1,146 @@
+@model IEnumerable<PharmaCollectV1.UI.Areas.Surucu.Views.Models.TeslimatViewModel>
+@using PharmaCollectV1.Core.Entities.Enums
+
+@{
+    ViewData["Title"] = "Teslimat Detayları";
+    Layout = "~/Areas/Surucu/Views/Shared/_Layout.cshtml";
+    var ihale = ViewBag.Ihale as dynamic;
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title">
+                        <i class="bi bi-truck me-2"></i>
+                        @ihale.IhaleAdi - Teslimat Listesi
+                    </h3>
+                    <div>
+                        <button id="btnTopluYolda" class="btn btn-warning btn-sm me-2">
+                            <i class="bi bi-truck me-1"></i>Tümünü Yolda İşaretle
+                        </button>
+                        <button id="btnTopluTeslim" class="btn btn-success btn-sm me-2">
+                            <i class="bi bi-check-circle me-1"></i>Tümünü Teslim Et
+                        </button>
+                        <a href="@Url.Action("Rota", "Teslimat", new { ihaleId = ihale.Id })" 
+                           class="btn btn-primary btn-sm">
+                            <i class="bi bi-geo-alt me-1"></i>Rotayı Gör
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Eczane</th>
+                                    <th>Adres</th>
+                                    <th>Telefon</th>
+                                    <th>Teslim Tarihi</th>
+                                    <th>Durum</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var teslimat in Model)
+                                {
+                                    <tr>
+                                        <td>@teslimat.EczaneAdi</td>
+                                        <td>@teslimat.Adres</td>
+                                        <td>@teslimat.Telefon</td>
+                                        <td>@teslimat.TeslimatTarihi.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td>
+                                            <span class="badge @(teslimat.Durum == "Hazirlaniyor" ? "badge-warning" : teslimat.Durum == "Yolda" ? "badge-info" : teslimat.Durum == "TeslimEdildi" ? "badge-success" : "badge-secondary")">
+                                                @teslimat.Durum
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                @if (teslimat.Durum == "Hazirlaniyor")
+                                                {
+                                                    <button class="btn btn-info btn-sm durum-guncelle" data-id="@teslimat.Id" data-durum="Yolda">
+                                                        <i class="bi bi-truck me-1"></i>Yolda
+                                                    </button>
+                                                }
+                                                @if (teslimat.Durum == "Yolda")
+                                                {
+                                                    <button class="btn btn-success btn-sm durum-guncelle" data-id="@teslimat.Id" data-durum="TeslimEdildi">
+                                                        <i class="bi bi-check-circle me-1"></i>Teslim Et
+                                                    </button>
+                                                }
+                                                <a href="https://www.google.com/maps/search/?api=1&query=@teslimat.Adres" 
+                                                   target="_blank" 
+                                                   class="btn btn-primary btn-sm">
+                                                    <i class="bi bi-geo-alt me-1"></i>Harita
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Tekil durum güncelleme
+            $('.durum-guncelle').click(function() {
+                var btn = $(this);
+                var teslimatId = btn.data('id');
+                var yeniDurum = btn.data('durum');
+
+                $.post('@Url.Action("DurumGuncelle", "Teslimat")', {
+                    teslimatId: teslimatId,
+                    yeniDurum: yeniDurum
+                })
+                .done(function(response) {
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        alert('Durum güncellenirken bir hata oluştu.');
+                    }
+                })
+                .fail(function() {
+                    alert('Bir hata oluştu.');
+                });
+            });
+
+            // Toplu durum güncelleme
+            $('#btnTopluYolda').click(function() {
+                if (confirm('Tüm teslimatları "Yolda" olarak işaretlemek istediğinize emin misiniz?')) {
+                    topluDurumGuncelle('Yolda');
+                }
+            });
+
+            $('#btnTopluTeslim').click(function() {
+                if (confirm('Tüm teslimatları "Teslim Edildi" olarak işaretlemek istediğinize emin misiniz?')) {
+                    topluDurumGuncelle('Teslim Edildi');
+                }
+            });
+
+            function topluDurumGuncelle(durum) {
+                $.post('@Url.Action("TopluDurumGuncelle", "Teslimat")', {
+                    ihaleId: @ihale.Id,
+                    yeniDurum: durum
+                })
+                .done(function(response) {
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        alert('Durumlar güncellenirken bir hata oluştu.');
+                    }
+                })
+                .fail(function() {
+                    alert('Bir hata oluştu.');
+                });
+            }
+        });
+    </script>
+} 

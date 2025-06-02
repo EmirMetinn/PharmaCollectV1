@@ -1,0 +1,217 @@
+@model PharmaCollectV1.UI.Areas.Surucu.Views.Models.SurucuPanelViewModel
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    Layout = "~/Areas/Surucu/Views/Shared/_Layout.cshtml";
+    var atanmisIhaleler = ViewBag.AtanmisIhaleler as List<object>;
+    
+    // İstatistik hesaplamaları
+    var aktifGorevSayisi = 0;
+    var bekleyenGorevSayisi = 0;
+    var toplamEczaneSayisi = 0;
+    
+    if (atanmisIhaleler != null && atanmisIhaleler.Any())
+    {
+        foreach (dynamic ihale in atanmisIhaleler)
+        {
+            if (ihale.Durum == "Aktif") aktifGorevSayisi++;
+            if (ihale.Durum == "Bekliyor") bekleyenGorevSayisi++;
+            toplamEczaneSayisi += (int)ihale.ToplamEczane;
+        }
+    }
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="surucu-header p-4 mb-4">
+                <h1 class="text-white mb-0">
+                    <i class="bi bi-house-door-fill me-3"></i>
+                    Hoşgeldiniz, @ViewBag.SurucuAdi!
+                </h1>
+                <p class="text-white-50 mb-0 mt-2">Bugün toplam @aktifGorevSayisi aktif göreviniz bulunmaktadır.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hata mesajı varsa göster -->
+    @if (!string.IsNullOrEmpty(ViewBag.HataMesaji as string))
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @ViewBag.HataMesaji
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- İstatistik Kartları -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card panel-karti bg-primary text-white">
+                <div class="card-body text-center">
+                    <i class="bi bi-clipboard-check fs-1 mb-2"></i>
+                    <h5>Aktif Görevler</h5>
+                    <h3>@aktifGorevSayisi</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card panel-karti bg-warning text-dark">
+                <div class="card-body text-center">
+                    <i class="bi bi-clock fs-1 mb-2"></i>
+                    <h5>Bekleyen</h5>
+                    <h3>@bekleyenGorevSayisi</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card panel-karti bg-success text-white">
+                <div class="card-body text-center">
+                    <i class="bi bi-shop fs-1 mb-2"></i>
+                    <h5>Toplam Eczane</h5>
+                    <h3>@toplamEczaneSayisi</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card panel-karti bg-info text-white">
+                <div class="card-body text-center">
+                    <i class="bi bi-truck fs-1 mb-2"></i>
+                    <h5>Kazanç</h5>
+                    <h3>₺0</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (atanmisIhaleler != null && atanmisIhaleler.Any())
+    {
+        <!-- Atanmış İhaleler -->
+        <div class="row">
+            <div class="col-12">
+                <h3 class="mb-4">
+                    <i class="bi bi-list-task me-2"></i>
+                    Atanmış İhaleler
+                </h3>
+            </div>
+        </div>
+
+        <div class="row">
+            @foreach (dynamic ihale in atanmisIhaleler)
+            {
+                <div class="col-lg-6 mb-4">
+                    <div class="card panel-karti shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">@ihale.IhaleAdi</h5>
+                            @if (ihale.Durum == "Aktif")
+                            {
+                                <span class="durum-rozeti bg-success">Aktif</span>
+                            }
+                            else if (ihale.Durum == "Bekliyor")
+                            {
+                                <span class="durum-rozeti bg-warning">Bekliyor</span>
+                            }
+                            else
+                            {
+                                <span class="durum-rozeti bg-secondary">@ihale.Durum</span>
+                            }
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">Bölge</small>
+                                    <p class="mb-0 fw-bold">@ihale.Bolge</p>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Toplam Eczane</small>
+                                    <p class="mb-0 fw-bold">@ihale.ToplamEczane</p>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                @if (ihale.Durum == "Aktif")
+                                {
+                                    <a href="@Url.Action("Detaylar", "Teslimat", new { ihaleId = ihale.Id })" 
+                                       class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>Detay Görüntüle
+                                    </a>
+                                    <a href="@Url.Action("Rota", "Teslimat", new { ihaleId = ihale.Id })" 
+                                       class="btn btn-success btn-sm">
+                                        <i class="bi bi-geo-alt me-1"></i>Rotayı Gör
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-secondary btn-sm" disabled>
+                                        <i class="bi bi-clock me-1"></i>Bekliyor
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- Veri yoksa gösterilecek mesaj -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card panel-karti">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+                        <h4 class="text-muted mt-3">Henüz Atanmış İhale Bulunmuyor</h4>
+                        <p class="text-muted">
+                            Size henüz bir ihale atanmamış. Yeni ihaleler atandığında burada görüntülenecektir.
+                        </p>
+                        @if (!string.IsNullOrEmpty(ViewBag.HataMesaji as string))
+                        {
+                            <small class="text-danger">
+                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                Veriler yüklenemedi. Sayfayı yenilemeyi deneyin.
+                            </small>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <h2>@Model.Surucu?.AdSoyad</h2>
+
+    <h3>Teslimatlar</h3>
+    <ul>
+    @foreach(var teslimat in Model.Teslimatlar)
+    {
+        <li>@teslimat.Id - @teslimat.TeslimatTarihi - @teslimat.Durum</li>
+    }
+    </ul>
+
+    <h3>İhaleler</h3>
+    <ul>
+    @foreach(var ihale in Model.Ihaleler)
+    {
+        <li>@ihale.Id - @ihale.BaslangicTarihi</li>
+    }
+    </ul>
+</div>
+
+@section Scripts {
+    <script>
+        // AOS (Animate On Scroll) başlat
+        AOS.init({
+            duration: 600,
+            once: true
+        });
+
+        // Panel kartlarına animasyon ekle
+        document.addEventListener('DOMContentLoaded', function() {
+            const kartlar = document.querySelectorAll('.panel-karti');
+            kartlar.forEach((kart, index) => {
+                kart.setAttribute('data-aos', 'fade-up');
+                kart.setAttribute('data-aos-delay', (index * 100).toString());
+            });
+        });
+    </script>
+} 

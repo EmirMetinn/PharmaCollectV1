@@ -9,6 +9,7 @@ using PharmaCollectV1.DAL.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -49,7 +50,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<Teslimat>(dto);
 
             if (entity == null)
-                throw new Exception("Teslimat bulunamad�");
+                throw new Exception("Teslimat bulunamadı");
 
             _teslimatRepository.Update(entity);
             await _unitOfWork.SaveAsync();
@@ -80,6 +81,44 @@ namespace PharmaCollectV1.BL.Services
             return _mapper.Map<List<TeslimatDTO>>(list);
         }
 
+        public async Task<List<TeslimatDTO>> GetIhaleTeslimatlarAsync(int ihaleId, int surucuId)
+        {
+            var teslimatlar = await _teslimatRepository.GetAll();
+            var filtered = teslimatlar.Where(t => t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId).ToList();
+            return _mapper.Map<List<TeslimatDTO>>(filtered);
+        }
 
+        public async Task TeslimatDurumunuGuncelle(int teslimatId, string yeniDurum)
+        {
+            var teslimat = await _teslimatRepository.GetById(teslimatId);
+            if (teslimat == null) throw new Exception("Teslimat bulunamadı");
+            teslimat.Durum = Enum.Parse<TeslimatDurum>(yeniDurum.Replace(" ", ""));
+            _teslimatRepository.Update(teslimat);
+            await _unitOfWork.SaveAsync();
+        }
+
+        public async Task TopluTeslimatDurumunuGuncelle(int ihaleId, int surucuId, string yeniDurum)
+        {
+            var teslimatlar = await _teslimatRepository.GetAll();
+            var filtered = teslimatlar.Where(t => t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId).ToList();
+            foreach (var teslimat in filtered)
+            {
+                teslimat.Durum = Enum.Parse<TeslimatDurum>(yeniDurum.Replace(" ", ""));
+                _teslimatRepository.Update(teslimat);
+            }
+            await _unitOfWork.SaveAsync();
+        }
+
+        public async Task IhaleTeslimatlariniBitir(int ihaleId, int surucuId)
+        {
+            var teslimatlar = await _teslimatRepository.GetAll();
+            var filtered = teslimatlar.Where(t => t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId).ToList();
+            foreach (var teslimat in filtered)
+            {
+                teslimat.Durum = TeslimatDurum.TeslimEdildi;
+                _teslimatRepository.Update(teslimat);
+            }
+            await _unitOfWork.SaveAsync();
+        }
     }
 } 
