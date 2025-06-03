@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.DTOs
 {
-    internal class IPGirisTakibiDTO
+    public class IPGirisTakibiDTO
     {
         public string IP { get; set; }
         public bool AktifMi { get; set; }

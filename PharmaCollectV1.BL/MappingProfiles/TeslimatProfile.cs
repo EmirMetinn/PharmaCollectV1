@@ -4,7 +4,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.BL.MappingProfiles
 {
-    internal class TeslimatProfile : Profile
+    public class TeslimatProfile : Profile
     {
         public TeslimatProfile()
         {

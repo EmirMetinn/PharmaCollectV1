@@ -1,6 +1,6 @@
 ﻿using System.Linq.Expressions;
 
-internal interface IRepository<T> where T : class
+public interface IRepository<T> where T : class
 {
 
     /// <summary>

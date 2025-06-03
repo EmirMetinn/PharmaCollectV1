@@ -3,7 +3,7 @@ using PharmaCollectV1.Core.Entities.Enums;
 
 namespace PharmaCollectV1.BL.DTOs
 {
-    internal class TeslimatDTO
+    public class TeslimatDTO
     {
         public int Id { get; set; }
         public bool TeslimEdildiMi { get; set; }

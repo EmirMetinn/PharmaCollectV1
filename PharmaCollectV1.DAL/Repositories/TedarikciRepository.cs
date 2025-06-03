@@ -5,7 +5,7 @@ using PharmaCollectV1.DAL.Interfaces;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class TedarikciRepository : GenericRepository<Tedarikci>, ITedarikciRepository
+    public class TedarikciRepository : GenericRepository<Tedarikci>, ITedarikciRepository
     {
         public TedarikciRepository(PharmaCollectDbContext context) : base(context)
         {

@@ -2,7 +2,7 @@ using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface ISurucuBolgeAtamaService
+    public interface ISurucuBolgeAtamaService
     {
         Task<List<SurucuBolgeAtamaDTO>> GetAllAsync();
         Task<SurucuBolgeAtamaDTO?> GetByIdAsync(int id);

@@ -1,7 +1,7 @@
 using PharmaCollectV1.Core.Entities.Abstract;
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class EczaneTalep : BaseEntity
+    public class EczaneTalep : BaseEntity
     {
         public bool OnaylandiMi { get; set; }
         public int Miktar { get; set; }

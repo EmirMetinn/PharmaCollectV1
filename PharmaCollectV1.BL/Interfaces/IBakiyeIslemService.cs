@@ -5,7 +5,7 @@ using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface IBakiyeIslemService
+    public interface IBakiyeIslemService
     {
         Task<List<BakiyeIslemDTO>> GetAllAsync();
         Task<BakiyeIslemDTO> GetByIdAsync(int id);

@@ -12,7 +12,7 @@ namespace PharmaCollectV1.UI
 {
     public class Program
     {
-        internal static void Main(string[] args)
+        public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -43,7 +43,7 @@ namespace PharmaCollectV1.UI
             // Areas routing (Sürücü paneli)
             app.MapControllerRoute(
                 name: "areas",
-                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+                pattern: "{area:exists}/{controller=AnaSayfa}/{action=AnaSayfa/Index}/{id?}");
 
             // Default routing
             app.MapControllerRoute(

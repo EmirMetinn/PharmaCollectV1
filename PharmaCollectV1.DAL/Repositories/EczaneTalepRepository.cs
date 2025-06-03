@@ -5,7 +5,7 @@ using PharmaCollectV1.DAL.Interfaces;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class EczaneTalepRepository : GenericRepository<EczaneTalep>, IEczaneTalepRepository
+    public class EczaneTalepRepository : GenericRepository<EczaneTalep>, IEczaneTalepRepository
     {
         public EczaneTalepRepository(PharmaCollectDbContext context) : base(context)
         {

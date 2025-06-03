@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class Ihale : BaseEntity
+    public class Ihale : BaseEntity
     {
         public int HedefMiktar { get; set; }
         public DateTime BaslangicTarihi { get; set; }

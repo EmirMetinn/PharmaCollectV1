@@ -7,16 +7,16 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class SurucuService : ISurucuService
+    public class SurucuService : ISurucuService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ISurucuRepository  _surucuRepository;
+        private readonly IRepository<Surucu>  _surucuRepository;
 
         public SurucuService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _surucuRepository = (ISurucuRepository)unitOfWork.GetRepository<Surucu>();
+            _surucuRepository = _unitOfWork.GetRepository<Surucu>();
             _mapper = mapper;
         }
 

@@ -6,7 +6,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface IOdemeGecmisiService
+    public interface IOdemeGecmisiService
     {
         Task<List<OdemeGecmisiDTO>> GetAllAsync();
         Task<OdemeGecmisiDTO> GetByIdAsync(int id);

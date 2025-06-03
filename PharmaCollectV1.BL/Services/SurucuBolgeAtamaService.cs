@@ -8,17 +8,17 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class SurucuBolgeAtamaService : ISurucuBolgeAtamaService
+    public class SurucuBolgeAtamaService : ISurucuBolgeAtamaService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ISurucuBolgeAtamaRepository _surucuBolgeAtamaRepository;
+        private readonly IRepository<SurucuBolgeAtama> _surucuBolgeAtamaRepository;
 
         public SurucuBolgeAtamaService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _surucuBolgeAtamaRepository = _unitOfWork.GetRepository<SurucuBolgeAtama>();
             _mapper = mapper;
-            _surucuBolgeAtamaRepository = (ISurucuBolgeAtamaRepository)unitOfWork.GetRepository<SurucuBolgeAtama>();
         }
 
         public async Task<List<SurucuBolgeAtamaDTO>> GetAllAsync()

@@ -7,17 +7,17 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class KategoriService : IKategoriService
+    public class KategoriService : IKategoriService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IKategoriRepository _kategoriRepository;
+        private readonly IRepository<Kategori> _kategoriRepository;
 
 
         public KategoriService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _kategoriRepository = (IKategoriRepository)unitOfWork.GetRepository<Kategori>();
+            _kategoriRepository = _unitOfWork.GetRepository<Kategori>();
             _mapper = mapper;
         }
 

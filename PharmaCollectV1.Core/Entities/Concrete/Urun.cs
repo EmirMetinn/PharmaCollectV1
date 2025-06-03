@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class Urun : BaseEntity
+    public class Urun : BaseEntity
     {
         public string Ad { get; set; }
         public decimal PiyasaFiyati { get; set; }

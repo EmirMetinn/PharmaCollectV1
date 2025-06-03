@@ -4,7 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface IIlService
+    public interface IIlService
     {
         Task<List<IlDTO>> GetAllAsync();
         Task<IlDTO> GetByIdAsync(int id);

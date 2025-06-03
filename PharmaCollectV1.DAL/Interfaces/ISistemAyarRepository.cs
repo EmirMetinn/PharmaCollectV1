@@ -2,7 +2,7 @@
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface ISistemAyarRepository : IRepository<SistemAyar>
+    public interface ISistemAyarRepository : IRepository<SistemAyar>
     {
     }
 }

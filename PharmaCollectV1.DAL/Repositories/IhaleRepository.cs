@@ -5,7 +5,7 @@ using PharmaCollectV1.DAL.Interfaces;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class IhaleRepository : GenericRepository<Ihale>, IIhaleRepository
+    public class IhaleRepository : GenericRepository<Ihale>, IIhaleRepository
     {
         public IhaleRepository(PharmaCollectDbContext context) : base(context)
         {

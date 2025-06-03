@@ -1,0 +1,72 @@
+@model SatisIlanViewModel
+
+@{
+    ViewData["Title"] = "Satış İlanı Sil";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2 text-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Satış İlanı Sil
+    </h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Listeye Dön
+        </a>
+    </div>
+</div>
+
+<div class="alert alert-danger" role="alert">
+    <h4 class="alert-heading">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Dikkat!
+    </h4>
+    <p>Bu satış ilanını silmek üzeresiniz. Bu işlem <strong>geri alınamaz</strong>.</p>
+    <hr>
+    <p class="mb-0">Silmek istediğiniz ilanın bilgilerini kontrol edin.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="card-title mb-0">Silinecek İlan</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">İlan ID:</dt>
+                    <dd class="col-sm-9">@Model.Id</dd>
+                    
+                    <dt class="col-sm-3">Ürün:</dt>
+                    <dd class="col-sm-9"><strong>@Model.UrunAdi</strong></dd>
+                    
+                    <dt class="col-sm-3">Eczane:</dt>
+                    <dd class="col-sm-9"><strong>@Model.EczaneAdi</strong></dd>
+                    
+                    <dt class="col-sm-3">Fiyat:</dt>
+                    <dd class="col-sm-9">@Model.BirimFiyat ₺</dd>
+                    
+                    <dt class="col-sm-3">Miktar:</dt>
+                    <dd class="col-sm-9">@Model.Miktar</dd>
+                </dl>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <form asp-action="Delete" method="post">
+                <input asp-for="Id" type="hidden" />
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a asp-action="Index" class="btn btn-secondary me-md-2">
+                        <i class="bi bi-x-circle me-1"></i>
+                        İptal
+                    </a>
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Bu ilanı silmek istediğinizden emin misiniz?')">
+                        <i class="bi bi-trash me-1"></i>
+                        İlanı Sil
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div> 

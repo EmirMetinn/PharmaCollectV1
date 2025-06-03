@@ -22,9 +22,6 @@
     <ProjectReference Include="..\PharmaCollectV1.Core\PharmaCollectV1.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <InternalsVisibleTo Include="PharmaCollectV1.BL" />
-    <InternalsVisibleTo Include="PharmaCollectV1.UI" />
-  </ItemGroup>
+  
 
 </Project>

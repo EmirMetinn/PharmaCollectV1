@@ -2,7 +2,7 @@ using System;
 
 namespace PharmaCollectV1.BL.DTOs
 {
-    internal class SistemAyarDTO
+    public class SistemAyarDTO
     {
         public int Id { get; set; }
         public string Anahtar { get; set; }

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class SurucuBolgeAtamaRepository : GenericRepository<SurucuBolgeAtama>, ISurucuBolgeAtamaRepository
+    public class SurucuBolgeAtamaRepository : GenericRepository<SurucuBolgeAtama>, ISurucuBolgeAtamaRepository
     {
         public SurucuBolgeAtamaRepository(PharmaCollectDbContext context) : base(context)
         {

@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class Eczane : BaseEntity
+    public class Eczane : BaseEntity
     {
         public string EczaneAdi { get; set; }
         public string SahipAdSoyad { get; set; }

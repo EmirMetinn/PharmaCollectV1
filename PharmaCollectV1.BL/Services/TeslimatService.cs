@@ -13,17 +13,18 @@ using System.Linq;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class TeslimatService : ITeslimatService
+    public class TeslimatService : ITeslimatService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ITeslimatRepository _teslimatRepository;
+        private readonly IRepository<Teslimat> _teslimatRepository;
 
         public TeslimatService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+           _teslimatRepository = _unitOfWork.GetRepository<Teslimat>();
             _mapper = mapper;
-            _teslimatRepository = (ITeslimatRepository)unitOfWork.GetRepository<Teslimat>();
+            
         }
 
         public async Task<List<TeslimatDTO>> GetAllAsync()
@@ -75,11 +76,7 @@ namespace PharmaCollectV1.BL.Services
             return _mapper.Map<List<TeslimatDTO>>(list);
         }
 
-        public async Task<List<TeslimatDTO>> GetByDurumAsync(TeslimatDurum durum)
-        {
-            var list = await _teslimatRepository.GetBy(durum);
-            return _mapper.Map<List<TeslimatDTO>>(list);
-        }
+     
 
         public async Task<List<TeslimatDTO>> GetIhaleTeslimatlarAsync(int ihaleId, int surucuId)
         {

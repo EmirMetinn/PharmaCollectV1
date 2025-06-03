@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface IIhaleRepository : IRepository<Ihale>
+    public interface IIhaleRepository : IRepository<Ihale>
     {
 
     }

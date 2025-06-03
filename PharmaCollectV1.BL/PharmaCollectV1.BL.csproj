@@ -6,9 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <InternalsVisibleTo Include="PharmaCollectV1.UI" />
-  </ItemGroup>
+ 
 
   <ItemGroup>
     <ProjectReference Include="..\PharmaCollectV1.Core\PharmaCollectV1.Core.csproj" />

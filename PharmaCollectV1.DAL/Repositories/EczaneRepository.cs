@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-internal class EczaneRepository : GenericRepository<Eczane>, IEczaneRepository
+public class EczaneRepository : GenericRepository<Eczane>, IEczaneRepository
 {
 
     public EczaneRepository(PharmaCollectDbContext context) : base(context)

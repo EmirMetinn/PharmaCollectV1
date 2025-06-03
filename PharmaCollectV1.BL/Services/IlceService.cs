@@ -10,16 +10,16 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class IlceService : IIlceService
+    public class IlceService : IIlceService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IIlceRepository _ilceRepository;
+        private readonly IRepository<Ilce> _ilceRepository;
 
         public IlceService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _ilceRepository=(IIlceRepository)_unitOfWork.GetRepository<Ilce>();
+            _ilceRepository= _unitOfWork.GetRepository<Ilce>();
             _mapper = mapper;
         }
         public async Task<List<IlceDTO>> GetAllAsync()

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PharmaCollectV1.UI.Models.ViewModels
 {
-    internal class PremiumUyelikViewModel
+    public class PremiumUyelikViewModel
     {
         public int Id { get; set; }
 

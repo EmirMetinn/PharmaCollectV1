@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-internal class KategoriRepository : GenericRepository<Kategori>, IKategoriRepository
+public class KategoriRepository : GenericRepository<Kategori>, IKategoriRepository
 {
 
     public KategoriRepository(PharmaCollectDbContext context) : base(context)

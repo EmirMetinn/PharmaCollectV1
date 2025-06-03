@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-internal class MarkaRepository: GenericRepository<Marka>, IMarkaRepository
+public class MarkaRepository: GenericRepository<Marka>, IMarkaRepository
 {
 
     public MarkaRepository(PharmaCollectDbContext context) : base(context)

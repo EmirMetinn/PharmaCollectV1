@@ -1,0 +1,115 @@
+@model SatisIlanViewModel
+
+@{
+    ViewData["Title"] = "Satış İlanı Detayları";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">
+        <i class="bi bi-eye me-2"></i>
+        Satış İlanı Detayları
+    </h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                <i class="bi bi-pencil me-1"></i>
+                Düzenle
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>
+                Sil
+            </a>
+        </div>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Listeye Dön
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Satış İlanı #@Model.Id</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-5">İlan ID:</dt>
+                            <dd class="col-sm-7">@Model.Id</dd>
+                            
+                            <dt class="col-sm-5">Ürün:</dt>
+                            <dd class="col-sm-7">
+                                <strong>@Model.UrunAdi</strong><br>
+                                <span class="badge bg-primary">@Model.MarkaAdi</span>
+                                <span class="badge bg-info">@Model.KategoriAdi</span>
+                            </dd>
+                            
+                            <dt class="col-sm-5">Eczane:</dt>
+                            <dd class="col-sm-7"><strong>@Model.EczaneAdi</strong></dd>
+                        </dl>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-5">Birim Fiyat:</dt>
+                            <dd class="col-sm-7">
+                                <span class="badge bg-success fs-6">@Model.BirimFiyat ₺</span>
+                            </dd>
+                            
+                            <dt class="col-sm-5">Miktar:</dt>
+                            <dd class="col-sm-7">
+                                <span class="badge bg-secondary fs-6">@Model.Miktar</span>
+                            </dd>
+                            
+                            <dt class="col-sm-5">Son Kullanma:</dt>
+                            <dd class="col-sm-7">@Model.SonKullanmaTarihi.ToString("dd.MM.yyyy")</dd>
+                            
+                            <dt class="col-sm-5">Yayın Tarihi:</dt>
+                            <dd class="col-sm-7">@Model.YayinAcilisTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+                        </dl>
+                    </div>
+                </div>
+                
+                <hr>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h6>Toplam Değer:</h6>
+                        <span class="badge bg-primary fs-5">@((Model.BirimFiyat * Model.Miktar).ToString("F2")) ₺</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">İşlemler</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-pencil me-1"></i>
+                        İlanı Düzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>
+                        İlanı Sil
+                    </a>
+                    <hr>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Yeni İlan Ekle
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-list me-1"></i>
+                        Tüm İlanlar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

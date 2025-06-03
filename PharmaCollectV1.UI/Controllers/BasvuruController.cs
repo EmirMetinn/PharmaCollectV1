@@ -6,11 +6,11 @@ using System.Collections.Generic;
 
 namespace PharmaCollectV1.UI.Controllers
 {
-    internal class BasvuruController : Controller
+    public class BasvuruController : Controller
     {
         private readonly IEczaneService _eczaneService;
 
-        internal BasvuruController(IEczaneService eczaneService)
+        public BasvuruController(IEczaneService eczaneService)
         {
             _eczaneService = eczaneService;
         }
@@ -21,7 +21,7 @@ namespace PharmaCollectV1.UI.Controllers
         }
 
         [HttpPost]
-        internal async Task<IActionResult> EczaneBasvurusu(string email, string sifre, string eczaneAdi, 
+        public async Task<IActionResult> EczaneBasvurusu(string email, string sifre, string eczaneAdi, 
             string sahipAdSoyad, string telefon, string adres, string il, string ilce)
         {
             // Form doğrulaması
@@ -75,7 +75,7 @@ namespace PharmaCollectV1.UI.Controllers
             }
         }
 
-        internal IActionResult BasvuruTamamlandi()
+        public IActionResult BasvuruTamamlandi()
         {
             // Eğer TempData boşsa, direkt başvuru sayfasına yönlendir
             if (TempData["BasariMesaji"] == null)

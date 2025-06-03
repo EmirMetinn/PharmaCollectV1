@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace PharmaCollectV1.Core.Entities.Abstract
 {
     //bütün varlıkların (entities) ortak özelliklerini barındıran interface.
-    internal interface IEntity
+    public interface IEntity
     {
         public int Id { get; set; }
 

@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class Surucu : BaseEntity
+    public class Surucu : BaseEntity
     {
         public string AdSoyad { get; set; }
         public string Telefon { get; set; }

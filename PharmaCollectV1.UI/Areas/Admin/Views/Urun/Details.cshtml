@@ -1,0 +1,145 @@
+@model UrunViewModel
+
+@{
+    ViewData["Title"] = "Ürün Detayları";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">
+        <i class="bi bi-eye me-2"></i>
+        Ürün Detayları
+    </h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                <i class="bi bi-pencil me-1"></i>
+                Düzenle
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i>
+                Sil
+            </a>
+        </div>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Listeye Dön
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">@Model.Ad</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">ID:</dt>
+                            <dd class="col-sm-8">@Model.Id</dd>
+                            
+                            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Ad):</dt>
+                            <dd class="col-sm-8">@Html.DisplayFor(model => model.Ad)</dd>
+                            
+                            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PiyasaFiyati):</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge bg-success fs-6">@Html.DisplayFor(model => model.PiyasaFiyati) ₺</span>
+                            </dd>
+                        </dl>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.MarkaAdi):</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge bg-primary">@Html.DisplayFor(model => model.MarkaAdi)</span>
+                            </dd>
+                            
+                            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.KategoriAdi):</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge bg-info">@Html.DisplayFor(model => model.KategoriAdi)</span>
+                            </dd>
+                            
+                            @if (!string.IsNullOrEmpty(Model.UrunResim))
+                            {
+                                <dt class="col-sm-4">Ürün Resmi:</dt>
+                                <dd class="col-sm-8">
+                                    <a href="@Model.UrunResim" target="_blank" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-image me-1"></i>
+                                        Resmi Görüntüle
+                                    </a>
+                                </dd>
+                            }
+                        </dl>
+                    </div>
+                </div>
+                
+                @if (!string.IsNullOrEmpty(Model.UrunResim))
+                {
+                    <div class="mt-3">
+                        <h6>Ürün Resmi:</h6>
+                        <img src="@Model.UrunResim" alt="@Model.Ad" class="img-thumbnail" style="max-width: 200px; max-height: 200px;" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">İşlemler</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="bi bi-pencil me-1"></i>
+                        Ürünü Düzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>
+                        Ürünü Sil
+                    </a>
+                    <hr>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Yeni Ürün Ekle
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-list me-1"></i>
+                        Tüm Ürünler
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        @if (Model.StokMiktari > 0 || Model.SatisIlanSayisi > 0 || Model.IhaleSayisi > 0)
+        {
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">İstatistikler</h6>
+                </div>
+                <div class="card-body">
+                    <small class="text-muted">
+                        <ul class="list-unstyled">
+                            @if (Model.StokMiktari > 0)
+                            {
+                                <li><i class="bi bi-box me-1"></i> Stok: <strong>@Model.StokMiktari</strong></li>
+                            }
+                            @if (Model.SatisIlanSayisi > 0)
+                            {
+                                <li><i class="bi bi-megaphone me-1"></i> Satış İlanı: <strong>@Model.SatisIlanSayisi</strong></li>
+                            }
+                            @if (Model.IhaleSayisi > 0)
+                            {
+                                <li><i class="bi bi-hammer me-1"></i> İhale: <strong>@Model.IhaleSayisi</strong></li>
+                            }
+                        </ul>
+                    </small>
+                </div>
+            </div>
+        }
+    </div>
+</div> 

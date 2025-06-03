@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface IKategoriRepository : IRepository<Kategori>
+    public interface IKategoriRepository : IRepository<Kategori>
     {
         
     }

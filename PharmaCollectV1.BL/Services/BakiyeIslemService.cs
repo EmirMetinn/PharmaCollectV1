@@ -11,16 +11,16 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class BakiyeIslemService : IBakiyeIslemService
+    public class BakiyeIslemService : IBakiyeIslemService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IBakiyeIslemRepository  _bakiyeIslemRepository;
+        private readonly IRepository<BakiyeIslem> _bakiyeIslemRepository;
 
         public BakiyeIslemService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _bakiyeIslemRepository = (IBakiyeIslemRepository)unitOfWork.GetRepository<BakiyeIslem>();
+            _bakiyeIslemRepository = _unitOfWork.GetRepository<BakiyeIslem>();
             _mapper = mapper;
         }
 

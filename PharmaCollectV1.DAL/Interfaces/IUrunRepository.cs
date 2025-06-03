@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface IUrunRepository : IRepository<Urun>
+    public interface IUrunRepository : IRepository<Urun>
     {
         
     }

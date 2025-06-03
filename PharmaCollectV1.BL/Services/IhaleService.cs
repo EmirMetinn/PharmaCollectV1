@@ -11,17 +11,17 @@ using System.Linq;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class IhaleService : IIhaleService
+    public class IhaleService : IIhaleService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IIhaleRepository _ihaleRepository; 
+        private readonly IRepository<Ihale> _ihaleRepository; 
 
         public IhaleService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _ihaleRepository = _unitOfWork.GetRepository<Ihale>();
             _mapper = mapper;
-            _ihaleRepository = (IIhaleRepository)unitOfWork.GetRepository<Ihale>();
         }
 
         public async Task<List<IhaleDTO>> GetAllAsync()

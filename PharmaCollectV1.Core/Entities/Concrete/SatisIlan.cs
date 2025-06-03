@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class SatisIlan : BaseEntity
+    public class SatisIlan : BaseEntity
     {
         public decimal BirimFiyat { get; set; }
         public int Miktar { get; set; }

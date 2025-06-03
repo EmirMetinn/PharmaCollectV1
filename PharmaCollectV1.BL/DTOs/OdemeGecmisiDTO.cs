@@ -2,7 +2,7 @@ using System;
 
 namespace PharmaCollectV1.BL.DTOs
 {
-    internal class OdemeGecmisiDTO
+    public class OdemeGecmisiDTO
     {
         public int Id { get; set; }
         public DateTime Tarih { get; set; }

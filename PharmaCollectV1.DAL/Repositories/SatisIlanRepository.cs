@@ -5,7 +5,7 @@ using PharmaCollectV1.DAL.Interfaces;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class SatisIlanRepository : GenericRepository<SatisIlan>, ISatisIlanRepository
+    public class SatisIlanRepository : GenericRepository<SatisIlan>, ISatisIlanRepository
     {
         public SatisIlanRepository(PharmaCollectDbContext context) : base(context)
         {

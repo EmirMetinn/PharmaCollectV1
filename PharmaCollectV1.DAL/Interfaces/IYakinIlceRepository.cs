@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface IYakinIlceRepository : IRepository<YakinIlce>
+    public interface IYakinIlceRepository : IRepository<YakinIlce>
     {
         
     }

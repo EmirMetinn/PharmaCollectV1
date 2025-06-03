@@ -10,7 +10,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-internal  class GenericRepository<T> : IRepository<T> where T : BaseEntity
+public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
 {
     protected readonly PharmaCollectDbContext _context;
     protected readonly DbSet<T> _dbSet;

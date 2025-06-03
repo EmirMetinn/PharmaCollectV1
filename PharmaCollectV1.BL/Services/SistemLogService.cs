@@ -11,16 +11,16 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class SistemLogService : ISistemLogService
+    public class SistemLogService : ISistemLogService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ISistemLogRepository _sistemLogRepository;
+        private readonly IRepository<SistemLog> _sistemLogRepository;
 
         public SistemLogService(ISistemLogRepository sistemLogRepository,IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _sistemLogRepository = (ISistemLogRepository)unitOfWork.GetRepository<SistemLog>();
             _unitOfWork = unitOfWork;
+            _sistemLogRepository = _unitOfWork.GetRepository<SistemLog>();
             _mapper = mapper;
         }
     }

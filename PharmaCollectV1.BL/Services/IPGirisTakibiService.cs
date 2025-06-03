@@ -8,19 +8,19 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class IPGirisTakibiService : IIPGirisTakibiService
+    public class IPGirisTakibiService : IIPGirisTakibiService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private const int MaxGirisDenemesi = 5;
         private const int GirisDenemesiSuresiDakika = 15;
-        private readonly IIPGirisTakibiRepository _ipGirisTakibiRepository;
+        private readonly IRepository<IPGirisTakibi> _ipGirisTakibiRepository;
 
 
         public IPGirisTakibiService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _ipGirisTakibiRepository= (IIPGirisTakibiRepository)unitOfWork.GetRepository<IPGirisTakibi>();
+            _ipGirisTakibiRepository= _unitOfWork.GetRepository<IPGirisTakibi>();
             _mapper = mapper;
         }
 

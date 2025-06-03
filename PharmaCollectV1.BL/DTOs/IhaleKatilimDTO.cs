@@ -2,7 +2,7 @@ using System;
 
 namespace PharmaCollectV1.BL.DTOs
 {
-    internal class IhaleKatilimDTO
+    public class IhaleKatilimDTO
     {
         public int Id { get; set; }
         public int TalepMiktar { get; set; }

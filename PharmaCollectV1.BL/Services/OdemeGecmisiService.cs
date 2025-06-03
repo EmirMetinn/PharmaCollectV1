@@ -11,16 +11,16 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class OdemeGecmisiService : IOdemeGecmisiService
+    public class OdemeGecmisiService : IOdemeGecmisiService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IOdemeGecmisiRepository _odemeGecmisiRepository;
+        private readonly IRepository<OdemeGecmisi> _odemeGecmisiRepository;
 
         public OdemeGecmisiService(IOdemeGecmisiRepository odemeGecmisiRepository, IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _odemeGecmisiRepository = (IOdemeGecmisiRepository)unitOfWork.GetRepository<OdemeGecmisi>();
-            _unitOfWork = unitOfWork ;
+            _unitOfWork = unitOfWork;
+            _odemeGecmisiRepository = _unitOfWork.GetRepository<OdemeGecmisi>();
             _mapper = mapper;
         }
 

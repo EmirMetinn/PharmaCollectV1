@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface IEczaneTalepRepository : IRepository<EczaneTalep>
+    public interface IEczaneTalepRepository : IRepository<EczaneTalep>
     {
 
     }

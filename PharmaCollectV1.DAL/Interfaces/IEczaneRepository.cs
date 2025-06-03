@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface IEczaneRepository : IRepository<Eczane>
+    public interface IEczaneRepository : IRepository<Eczane>
     {
     }
 }

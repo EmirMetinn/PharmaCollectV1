@@ -2,7 +2,7 @@ using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface IIhaleKatilimService
+    public interface IIhaleKatilimService
     {
         Task<List<IhaleKatilimDTO>> GetAllAsync();
         Task<IhaleKatilimDTO?> GetByIdAsync(int id);

@@ -5,7 +5,7 @@ using PharmaCollectV1.DAL.Interfaces;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class IlRepository : GenericRepository<Il>, IIlRepository
+    public class IlRepository : GenericRepository<Il>, IIlRepository
     {
         public IlRepository(PharmaCollectDbContext context) : base(context)
         {

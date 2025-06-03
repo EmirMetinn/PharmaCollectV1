@@ -3,7 +3,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.DAL.Context
 {
-    internal class PharmaCollectDbContext : DbContext
+    public class PharmaCollectDbContext : DbContext
     {
         public PharmaCollectDbContext(DbContextOptions<PharmaCollectDbContext> options) : base(options) { }
 
