@@ -8,7 +8,7 @@ using PharmaCollectV1.BL.DTOs;
 namespace PharmaCollectV1.UI.Areas.Surucu.Controllers
 {
     [Area("Surucu")]
-    internal class AnaSayfaController : Controller
+    public class AnaSayfaController : Controller
     {
         private readonly IIhaleService _ihaleService;
         private readonly ITeslimatService _teslimatService;
@@ -24,7 +24,7 @@ namespace PharmaCollectV1.UI.Areas.Surucu.Controllers
             _surucuService = surucuService;
         }
 
-        internal async Task<IActionResult> Index()
+        public async Task<IActionResult> Index()
         {
             try
             {

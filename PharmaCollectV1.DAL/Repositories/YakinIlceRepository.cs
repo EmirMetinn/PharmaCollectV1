@@ -5,7 +5,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class YakinIlceRepository : GenericRepository<YakinIlce>, IYakinIlceRepository
+    public class YakinIlceRepository : GenericRepository<YakinIlce>, IYakinIlceRepository
     {
         public YakinIlceRepository(PharmaCollectDbContext context) : base(context)
         {

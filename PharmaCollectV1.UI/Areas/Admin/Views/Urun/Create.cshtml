@@ -1,0 +1,112 @@
+@model UrunViewModel
+
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">
+        <i class="bi bi-plus-circle me-2"></i>
+        Yeni Ürün Ekle
+    </h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Listeye Dön
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Ürün Bilgileri</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Ad" class="form-label"></label>
+                        <input asp-for="Ad" class="form-control" placeholder="Ürün adını giriniz" />
+                        <span asp-validation-for="Ad" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="PiyasaFiyati" class="form-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="PiyasaFiyati" class="form-control" placeholder="0.00" step="0.01" />
+                                    <span class="input-group-text">₺</span>
+                                </div>
+                                <span asp-validation-for="PiyasaFiyati" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="UrunResim" class="form-label"></label>
+                                <input asp-for="UrunResim" class="form-control" placeholder="Resim URL'si (opsiyonel)" />
+                                <span asp-validation-for="UrunResim" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="MarkaId" class="form-label"></label>
+                                <select asp-for="MarkaId" class="form-select" asp-items="Model.Markalar">
+                                    <option value="">-- Marka Seçiniz --</option>
+                                </select>
+                                <span asp-validation-for="MarkaId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="KategoriId" class="form-label"></label>
+                                <select asp-for="KategoriId" class="form-select" asp-items="Model.Kategoriler">
+                                    <option value="">-- Kategori Seçiniz --</option>
+                                </select>
+                                <span asp-validation-for="KategoriId" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Index" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-x-circle me-1"></i>
+                            İptal
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>
+                            Kaydet
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Yardım</h6>
+            </div>
+            <div class="card-body">
+                <small class="text-muted">
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-info-circle me-1"></i> Tüm alanlar zorunludur</li>
+                        <li><i class="bi bi-currency-dollar me-1"></i> Fiyat TL cinsinden girilmelidir</li>
+                        <li><i class="bi bi-image me-1"></i> Ürün resmi URL formatında olmalıdır</li>
+                    </ul>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 

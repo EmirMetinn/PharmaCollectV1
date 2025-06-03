@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class SistemLog : BaseEntity
+    public class SistemLog : BaseEntity
     {
         public string Detay { get; set; }
         public string Tablo { get; set; }

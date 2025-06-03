@@ -1,7 +1,7 @@
 using PharmaCollectV1.Core.Entities.Abstract;
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class BakiyeIslem : BaseEntity
+    public class BakiyeIslem : BaseEntity
     {
         public decimal Tutar { get; set; }
         public string Aciklama { get; set; }

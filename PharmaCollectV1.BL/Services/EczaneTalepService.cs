@@ -11,17 +11,16 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class EczaneTalepService : IEczaneTalepService
+    public class EczaneTalepService : IEczaneTalepService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IEczaneTalepRepository _eczaneTalepRepository;
+        private readonly IRepository<EczaneTalep> _eczaneTalepRepository;
 
         public EczaneTalepService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _eczaneTalepRepository = (IEczaneTalepRepository)unitOfWork.GetRepository<EczaneTalep>();
-
+            _eczaneTalepRepository = _unitOfWork.GetRepository<EczaneTalep>();
             _mapper = mapper;
         }
 

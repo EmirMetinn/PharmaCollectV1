@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface IMarkaRepository : IRepository<Marka>
+    public interface IMarkaRepository : IRepository<Marka>
     {
         
     }

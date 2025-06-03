@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.Core.Entities.Enums
 {
-    internal enum DataStatus
+    public enum DataStatus
     {
         Created=1,
         Updated,

@@ -1,6 +1,6 @@
 namespace PharmaCollectV1.Core.Entities.Enums
 {
-    internal enum TeslimatDurum
+    public enum TeslimatDurum
     {
         Hazirlaniyor = 1,
         Yolda = 2,

@@ -4,7 +4,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.BL.MappingProfiles
 {
-    internal class BakiyeIslemProfile : Profile
+    public class BakiyeIslemProfile : Profile
     {
         public BakiyeIslemProfile()
         {

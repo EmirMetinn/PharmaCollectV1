@@ -7,16 +7,16 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class IhaleKatilimService : IIhaleKatilimService
+    public class IhaleKatilimService : IIhaleKatilimService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IIhaleKatilimRepository _ihaleKatilimRepository;
+        private readonly IRepository<IhaleKatilim> _ihaleKatilimRepository;
         public IhaleKatilimService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _ihaleKatilimRepository = _unitOfWork.GetRepository<IhaleKatilim>();
             _mapper = mapper;
-            _ihaleKatilimRepository = (IIhaleKatilimRepository)unitOfWork.GetRepository<IhaleKatilim>();
         }
 
         public async Task<List<IhaleKatilimDTO>> GetAllAsync()

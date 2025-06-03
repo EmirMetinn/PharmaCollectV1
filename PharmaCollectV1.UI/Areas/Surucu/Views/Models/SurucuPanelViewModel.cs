@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace PharmaCollectV1.UI.Areas.Surucu.Views.Models
 {
-    internal class SurucuPanelViewModel
+    public class SurucuPanelViewModel
     {
         public SurucuDTO Surucu { get; set; }
         public List<TeslimatDTO> Teslimatlar { get; set; }

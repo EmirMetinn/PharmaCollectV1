@@ -2,7 +2,7 @@ using System;
 
 namespace PharmaCollectV1.BL.DTOs
 {
-    internal class SatisIlanDTO
+    public class SatisIlanDTO
     {
         public int Id { get; set; }
         public decimal BirimFiyat { get; set; }

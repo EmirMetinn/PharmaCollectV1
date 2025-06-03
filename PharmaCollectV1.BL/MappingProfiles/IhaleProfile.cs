@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace PharmaCollectV1.BL.MappingProfiles
 {
-    internal class IhaleProfile : Profile
+    public class IhaleProfile : Profile
     {
         public IhaleProfile()
         {

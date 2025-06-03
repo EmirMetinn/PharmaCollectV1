@@ -8,15 +8,11 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.DAL.UnitOfWork
 {
-    internal class UnitOfWork : IUnitOfWork
+    public class UnitOfWork : IUnitOfWork
     {
         private readonly PharmaCollectDbContext _context;
+        private readonly Dictionary<string, dynamic> _repositories = new();
 
-        // Generic repository cache
-        private readonly Dictionary<Type, object> _repositories = new();
-
-        // Özel repository örnekleri
-        private IOdemeGecmisiRepository _odemeGecmisiRepository;
 
         public UnitOfWork(PharmaCollectDbContext context)
         {
@@ -25,22 +21,16 @@ namespace PharmaCollectV1.DAL.UnitOfWork
 
         public IRepository<T> GetRepository<T>() where T : BaseEntity
         {
-            var type = typeof(T);
-            if (!_repositories.ContainsKey(type))
-            {
-                var repositoryInstance = new GenericRepository<T>(_context);
-                _repositories[type] = repositoryInstance;
-            }
-            return (IRepository<T>)_repositories[type];
-        }
+            var type = typeof(T).Name;
+            var repositoryCreated = _repositories.ContainsKey(type);
 
-        // Özel repository için property
-        public IOdemeGecmisiRepository OdemeGecmisiRepository
-        {
-            get
+            if (!repositoryCreated)
             {
-                return _odemeGecmisiRepository ??= new OdemeGecmisiRepository(_context);
+                var newrepostiry = new GenericRepository<T>(_context);
+                _repositories.Add(type, newrepostiry);
             }
+
+            return _repositories[type];
         }
 
         public async Task<int> SaveAsync()

@@ -9,7 +9,7 @@ using PharmaCollectV1.DAL.Interfaces;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class SistemAyarRepoistory : GenericRepository<SistemAyar>, ISistemAyarRepository
+    public class SistemAyarRepoistory : GenericRepository<SistemAyar>, ISistemAyarRepository
     {
         public SistemAyarRepoistory(PharmaCollectDbContext context) : base(context)
         {

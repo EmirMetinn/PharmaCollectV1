@@ -2,7 +2,7 @@
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface ITedarikciRepository : IRepository<Tedarikci>
+    public interface ITedarikciRepository : IRepository<Tedarikci>
     {
 
     }

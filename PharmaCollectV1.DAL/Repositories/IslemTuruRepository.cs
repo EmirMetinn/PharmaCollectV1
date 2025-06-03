@@ -5,7 +5,7 @@ using PharmaCollectV1.DAL.Interfaces;
 
 namespace PharmaCollectV1.DAL.Repositories
 {
-    internal class IslemTuruRepository : GenericRepository<IslemTuru>, IIslemTuruRepository
+    public class IslemTuruRepository : GenericRepository<IslemTuru>, IIslemTuruRepository
     {
         public IslemTuruRepository(PharmaCollectDbContext context) : base(context)
         {

@@ -7,16 +7,16 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class TedarikciService : ITedarikciService
+    public class TedarikciService : ITedarikciService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ITedarikciRepository _tedarikcirepository;
+        private readonly IRepository<Tedarikci> _tedarikcirepository;
 
         public TedarikciService(ITedarikciRepository tedarikciRepository, IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _tedarikcirepository = (ITedarikciRepository)unitOfWork.GetRepository<Tedarikci>();
             _unitOfWork = unitOfWork;
+            _tedarikcirepository = _unitOfWork.GetRepository<Tedarikci>();
             _mapper = mapper;
         }
 

@@ -8,16 +8,16 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class UrunService : IUrunService
+    public class UrunService : IUrunService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IUrunRepository _urunRepository;
+        private readonly IRepository<Urun> _urunRepository;
 
         public UrunService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _urunRepository= (IUrunRepository)unitOfWork.GetRepository<Urun>();
+            _urunRepository= _unitOfWork.GetRepository<Urun>();
             _mapper = mapper;
         }
 

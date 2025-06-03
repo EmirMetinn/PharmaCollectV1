@@ -4,7 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface IMarkaService
+    public interface IMarkaService
     {
         Task<List<MarkaDTO>> GetAllAsync();
         Task<MarkaDTO> GetByIdAsync(int id);

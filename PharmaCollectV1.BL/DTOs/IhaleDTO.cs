@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace PharmaCollectV1.BL.DTOs
 {
-    internal class IhaleDTO
+    public class IhaleDTO
     {
         public int Id { get; set; }
         public int HedefMiktar { get; set; }

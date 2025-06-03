@@ -11,16 +11,16 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class PremiumUyelikService : IPremiumUyelikService
+    public class PremiumUyelikService : IPremiumUyelikService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IPremiumUyelikRepository _premiumUyelikRepository;
+        private readonly IRepository<PremiumUyelik> _premiumUyelikRepository;
 
         public PremiumUyelikService(IPremiumUyelikRepository premiumUyelikRepository, IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _premiumUyelikRepository = (IPremiumUyelikRepository)unitOfWork.GetRepository<PremiumUyelik>();
             _unitOfWork = unitOfWork;
+            _premiumUyelikRepository = _unitOfWork.GetRepository<PremiumUyelik>();
             _mapper = mapper;
         }
 

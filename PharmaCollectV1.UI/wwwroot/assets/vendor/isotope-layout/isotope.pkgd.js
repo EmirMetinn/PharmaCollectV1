@@ -1379,7 +1379,7 @@ var noop = function() {};
 
 // globally unique identifiers
 var GUID = 0;
-// internal store of all Outlayer intances
+// public store of all Outlayer intances
 var instances = {};
 
 
@@ -1421,7 +1421,7 @@ function Outlayer( element, options ) {
   }
 }
 
-// settings are for internal use only
+// settings are for public use only
 Outlayer.namespace = 'outlayer';
 Outlayer.Item = Item;
 

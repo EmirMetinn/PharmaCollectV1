@@ -3,7 +3,7 @@ using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.Core.Entities.Concrete;
 namespace PharmaCollectV1.BL.MappingProfiles
 {
-    internal class UrunProfile : Profile
+    public class UrunProfile : Profile
     {
         public UrunProfile()
         {

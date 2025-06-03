@@ -8,16 +8,16 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class SistemAyarService : ISistemAyarService
+    public class SistemAyarService : ISistemAyarService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ISistemAyarRepository _sistemAyarRepository;
+        private readonly IRepository<SistemAyar> _sistemAyarRepository;
 
         public SistemAyarService(ISistemAyarRepository odemeGecmisiRepository, IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _sistemAyarRepository = (ISistemAyarRepository)unitOfWork.GetRepository<SistemAyar>();
             _unitOfWork = unitOfWork;
+            _sistemAyarRepository = _unitOfWork.GetRepository<SistemAyar>();
             _mapper = mapper;
         }
 

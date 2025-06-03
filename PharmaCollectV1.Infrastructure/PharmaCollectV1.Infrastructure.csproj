@@ -14,9 +14,6 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <InternalsVisibleTo Include="PharmaCollectV1.BL" />
-  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\PharmaCollectV1.Core\PharmaCollectV1.Core.csproj" />

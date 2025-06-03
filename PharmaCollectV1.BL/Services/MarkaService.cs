@@ -7,17 +7,17 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class MarkaService : IMarkaService
+    public class MarkaService : IMarkaService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IMarkaRepository _markaRepository;
+        private readonly IRepository<Marka> _markaRepository;
 
 
         public MarkaService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _markaRepository = (IMarkaRepository)unitOfWork.GetRepository<Marka>();
+            _markaRepository = _unitOfWork.GetRepository<Marka>();
             _mapper = mapper;
         }
 

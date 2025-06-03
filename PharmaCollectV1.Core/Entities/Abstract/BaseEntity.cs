@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.Core.Entities.Abstract
 {
-    internal abstract class BaseEntity : IEntity
+    public abstract class BaseEntity : IEntity
     {
         public int Id { get; set; }
         public DateTime CreatedDate { get; set; }

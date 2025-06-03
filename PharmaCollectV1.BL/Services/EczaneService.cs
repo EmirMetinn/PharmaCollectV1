@@ -11,16 +11,16 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class EczaneService : IEczaneService
+    public class EczaneService : IEczaneService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IEczaneRepository _eczaneRepository;
+        private readonly IRepository <Eczane> _eczaneRepository;
 
         public EczaneService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _eczaneRepository =(IEczaneRepository)unitOfWork.GetRepository<Eczane>();
+            _eczaneRepository = _unitOfWork.GetRepository<Eczane>();
             _mapper = mapper;
         }
 

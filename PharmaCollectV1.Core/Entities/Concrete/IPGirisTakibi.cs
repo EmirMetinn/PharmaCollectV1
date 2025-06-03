@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class IPGirisTakibi : BaseEntity
+    public class IPGirisTakibi : BaseEntity
     {
         public string IP { get; set; }
         public bool AktifMi { get; set; }

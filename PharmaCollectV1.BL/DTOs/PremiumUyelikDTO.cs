@@ -2,7 +2,7 @@ using System;
 
 namespace PharmaCollectV1.BL.DTOs
 {
-    internal class PremiumUyelikDTO
+    public class PremiumUyelikDTO
     {
         public int Id { get; set; }
         public DateTime BaslangicTarihi { get; set; }

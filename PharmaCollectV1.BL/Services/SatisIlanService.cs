@@ -10,16 +10,16 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class SatisIlanService : ISatisIlanService
+    public class SatisIlanService : ISatisIlanService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly ISatisIlanRepository _satisIlanRepository;
+        private readonly IRepository<SatisIlan> _satisIlanRepository;
 
         public SatisIlanService(ISatisIlanRepository satisIlanRepository, IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _satisIlanRepository = (ISatisIlanRepository)unitOfWork.GetRepository<SatisIlan>();
             _unitOfWork = unitOfWork;
+            _satisIlanRepository = _unitOfWork.GetRepository<SatisIlan>();
             _mapper = mapper;
         }
 

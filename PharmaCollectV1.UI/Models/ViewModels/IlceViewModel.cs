@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace PharmaCollectV1.UI.Models.ViewModels
 {
-    internal class IlceViewModel
+    public class IlceViewModel
     {
         public int Id { get; set; }
 

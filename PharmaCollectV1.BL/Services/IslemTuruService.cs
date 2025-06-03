@@ -7,16 +7,16 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class IslemTuruService : IIslemTuruService
+    public class IslemTuruService : IIslemTuruService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IIslemTuruRepository _islemTuruRepository;
+        private readonly IRepository<IslemTuru> _islemTuruRepository;
 
         public IslemTuruService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _islemTuruRepository = (IIslemTuruRepository)unitOfWork.GetRepository<IslemTuru>();
+            _islemTuruRepository = _unitOfWork.GetRepository<IslemTuru>();
             _mapper = mapper;
         }
 

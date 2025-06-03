@@ -4,7 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface ISistemAyarService
+    public interface ISistemAyarService
     {
         Task<List<SistemAyarDTO>> GetAllAsync();
         Task<SistemAyarDTO> GetByIdAsync(int id);

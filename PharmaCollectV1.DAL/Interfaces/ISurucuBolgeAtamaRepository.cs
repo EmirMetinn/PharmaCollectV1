@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.DAL.Interfaces
 {
-    internal interface ISurucuBolgeAtamaRepository : IRepository<SurucuBolgeAtama>
+    public interface ISurucuBolgeAtamaRepository : IRepository<SurucuBolgeAtama>
     {
     }
 }

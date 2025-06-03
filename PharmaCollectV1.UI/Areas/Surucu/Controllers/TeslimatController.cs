@@ -10,7 +10,7 @@ using PharmaCollectV1.UI.Areas.Surucu.Views.Models;
 namespace PharmaCollectV1.UI.Areas.Surucu.Controllers
 {
     [Area("Surucu")]
-    internal class TeslimatController : Controller
+    public class TeslimatController : Controller
     {
         private readonly ITeslimatService _teslimatService;
         private readonly IIhaleService _ihaleService;

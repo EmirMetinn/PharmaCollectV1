@@ -4,7 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface IEczaneTalepService
+    public interface IEczaneTalepService
     {
         Task<List<EczaneTalepDTO>> GetAllAsync();
         Task<EczaneTalepDTO> GetByIdAsync(int id);

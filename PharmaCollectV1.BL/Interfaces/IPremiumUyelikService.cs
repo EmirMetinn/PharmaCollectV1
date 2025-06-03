@@ -4,7 +4,7 @@ using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.BL.Interfaces
 {
-    internal interface IPremiumUyelikService
+    public interface IPremiumUyelikService
     {
         Task<List<PremiumUyelikDTO>> GetAllAsync();
         Task<PremiumUyelikDTO> GetByIdAsync(int id);

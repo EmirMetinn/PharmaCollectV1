@@ -2,7 +2,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
-    internal class OdemeGecmisi : BaseEntity
+    public class OdemeGecmisi : BaseEntity
     {
         public DateTime Tarih { get; set; }
         public decimal Tutar { get; set; }

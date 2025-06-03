@@ -8,18 +8,18 @@ using PharmaCollectV1.DAL.Repositories;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class YakinIlceService : IYakinIlceService
+    public class YakinIlceService : IYakinIlceService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IYakinIlceRepository _yakinIlceRepository;
+        private readonly IRepository<YakinIlce> _yakinIlceRepository;
 
 
 
         public YakinIlceService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
-            _yakinIlceRepository = (IYakinIlceRepository)unitOfWork.GetRepository<YakinIlce>();
+            _yakinIlceRepository = _unitOfWork.GetRepository<YakinIlce>();
             _mapper = mapper;
         }
 

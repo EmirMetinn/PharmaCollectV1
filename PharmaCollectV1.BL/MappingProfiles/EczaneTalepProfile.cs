@@ -4,7 +4,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 
 namespace PharmaCollectV1.BL.MappingProfiles
 {
-    internal class EczaneTalepProfile : Profile
+    public class EczaneTalepProfile : Profile
     {
         public EczaneTalepProfile()
         {

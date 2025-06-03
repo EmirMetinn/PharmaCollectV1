@@ -6,7 +6,7 @@ using PharmaCollectV1.Core.Entities.Enums;
 
 namespace PharmaCollectV1.UI.Models.ViewModels
 {
-    internal class TeslimatViewModel
+    public class TeslimatViewModel
     {
         public int Id { get; set; }
 

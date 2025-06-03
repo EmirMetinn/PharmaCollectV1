@@ -11,17 +11,17 @@ using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
-    internal class IlService : IIlService
+    public class IlService : IIlService
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IIlRepository _ilRepository;
+        private readonly IRepository<Il> _ilRepository;
 
         public IlService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _ilRepository = _unitOfWork.GetRepository<Il>();
             _mapper = mapper;
-            _ilRepository = (IIlRepository)unitOfWork.GetRepository<Il>();
         }
 
         public async Task<List<IlDTO>> GetAllAsync()

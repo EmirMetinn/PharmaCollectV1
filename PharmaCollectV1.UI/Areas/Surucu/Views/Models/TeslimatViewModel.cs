@@ -2,7 +2,7 @@ using System;
 
 namespace PharmaCollectV1.UI.Areas.Surucu.Views.Models
 {
-    internal class TeslimatViewModel
+    public class TeslimatViewModel
     {
         public int Id { get; set; }
         public string EczaneAdi { get; set; }

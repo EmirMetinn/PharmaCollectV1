@@ -1,0 +1,125 @@
+@model SatisIlanViewModel
+
+@{
+    ViewData["Title"] = "Yeni Satış İlanı Ekle";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">
+        <i class="bi bi-plus-circle me-2"></i>
+        Yeni Satış İlanı Ekle
+    </h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Listeye Dön
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Satış İlanı Bilgileri</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="UrunId" class="form-label"></label>
+                                <select asp-for="UrunId" class="form-select" asp-items="Model.Urunler">
+                                    <option value="">-- Ürün Seçiniz --</option>
+                                </select>
+                                <span asp-validation-for="UrunId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="EczaneId" class="form-label"></label>
+                                <select asp-for="EczaneId" class="form-select" asp-items="Model.Eczaneler">
+                                    <option value="">-- Eczane Seçiniz --</option>
+                                </select>
+                                <span asp-validation-for="EczaneId" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="BirimFiyat" class="form-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="BirimFiyat" class="form-control" placeholder="0.00" step="0.01" />
+                                    <span class="input-group-text">₺</span>
+                                </div>
+                                <span asp-validation-for="BirimFiyat" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="Miktar" class="form-label"></label>
+                                <input asp-for="Miktar" class="form-control" placeholder="Miktar giriniz" />
+                                <span asp-validation-for="Miktar" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="SonKullanmaTarihi" class="form-label"></label>
+                                <input asp-for="SonKullanmaTarihi" class="form-control" type="date" />
+                                <span asp-validation-for="SonKullanmaTarihi" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="YayinAcilisTarihi" class="form-label"></label>
+                                <input asp-for="YayinAcilisTarihi" class="form-control" type="datetime-local" />
+                                <span asp-validation-for="YayinAcilisTarihi" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Index" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-x-circle me-1"></i>
+                            İptal
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>
+                            İlanı Kaydet
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Yardım</h6>
+            </div>
+            <div class="card-body">
+                <small class="text-muted">
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-info-circle me-1"></i> Tüm alanlar zorunludur</li>
+                        <li><i class="bi bi-box me-1"></i> Önce ürün seçiniz</li>
+                        <li><i class="bi bi-shop me-1"></i> İlanı yayınlayacak eczaneyi seçiniz</li>
+                        <li><i class="bi bi-currency-dollar me-1"></i> Birim fiyat TL cinsinden</li>
+                        <li><i class="bi bi-calendar me-1"></i> Son kullanma tarihi gelecekte olmalı</li>
+                    </ul>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 
