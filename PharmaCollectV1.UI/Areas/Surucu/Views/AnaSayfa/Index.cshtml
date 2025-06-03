@@ -199,18 +199,17 @@
 
 @section Scripts {
     <script>
-        // AOS (Animate On Scroll) başlat
-        AOS.init({
-            duration: 600,
-            once: true
-        });
-
-        // Panel kartlarına animasyon ekle
+        // Panel kartlarına hover efekti ekle
         document.addEventListener('DOMContentLoaded', function() {
             const kartlar = document.querySelectorAll('.panel-karti');
-            kartlar.forEach((kart, index) => {
-                kart.setAttribute('data-aos', 'fade-up');
-                kart.setAttribute('data-aos-delay', (index * 100).toString());
+            kartlar.forEach((kart) => {
+                kart.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                kart.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
             });
         });
     </script>
