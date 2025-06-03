@@ -5,20 +5,21 @@
 
 <div class="container mt-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
+        <div class="col-lg-10">
             <!-- Başlık -->
-            <div class="text-center mb-5">
-                <h1 class="display-5 fw-bold text-primary mb-3">
-                    <i class="bi bi-plus-circle-fill me-3"></i>
+            <div class="text-center mb-5 fade-in">
+                <h1 class="display-4 fw-bold mb-3 text-gradient">
+                    <i class="bi bi-capsule-pill me-2"></i>
                     Eczane Başvurusu
                 </h1>
                 <p class="lead text-muted">PharmaCollect platformuna katılın ve dijital dönüşümün parçası olun</p>
+                <div class="divider mx-auto"></div>
             </div>
 
             <!-- Başarı/Hata Mesajları -->
             @if (TempData["BasariMesaji"] != null)
             {
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <div class="alert custom-alert-success alert-dismissible fade show" role="alert">
                     <i class="bi bi-check-circle-fill me-2"></i>
                     @TempData["BasariMesaji"]
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -27,7 +28,7 @@
 
             @if (TempData["HataMesaji"] != null)
             {
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <div class="alert custom-alert-danger alert-dismissible fade show" role="alert">
                     <i class="bi bi-exclamation-triangle-fill me-2"></i>
                     @TempData["HataMesaji"]
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -35,153 +36,192 @@
             }
 
             <!-- Form -->
-            <form method="post" action="/Basvuru/EczaneBasvurusu" class="needs-validation" novalidate>
+            <form method="post" action="/Basvuru/EczaneBasvurusu" class="needs-validation custom-form" novalidate>
+                
+                <!-- Adımlar İndikatörü -->
+                <div class="steps-indicator mb-4">
+                    <div class="step active" id="step1-indicator">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Kullanıcı Bilgileri</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step2-indicator">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Eczane Bilgileri</div>
+                    </div>
+                </div>
                 
                 <!-- 1. BÖLÜM: Kullanıcı Bilgileri -->
-                <div class="card shadow-sm mb-4">
-                    <div class="card-header bg-primary text-white">
-                        <h5 class="mb-0">
-                            <i class="bi bi-person-circle me-2"></i>
-                            1. Kullanıcı Bilgileri
-                        </h5>
-                    </div>
-                    <div class="card-body p-4">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="email" class="form-label fw-semibold">
-                                    <i class="bi bi-envelope text-primary me-1"></i>
-                                    Email Adresi <span class="text-danger">*</span>
-                                </label>
-                                <input type="email" class="form-control form-control-lg" id="email" name="email" 
-                                       placeholder="ornek@eczane.com" required>
-                                <div class="invalid-feedback">
-                                    Lütfen geçerli bir email adresi giriniz.
+                <div class="form-section active" id="step1">
+                    <div class="card glass-card mb-4 fade-in">
+                        <div class="card-body p-5">
+                            <h3 class="section-title mb-4">
+                                <i class="bi bi-person-circle me-2"></i>
+                                Kullanıcı Bilgileri
+                            </h3>
+                            
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating custom-floating">
+                                        <input type="email" class="form-control" id="email" name="email" 
+                                               placeholder="ornek@eczane.com" required>
+                                        <label for="email">
+                                            <i class="bi bi-envelope me-1"></i>
+                                            Email Adresi
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            Lütfen geçerli bir email adresi giriniz.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating custom-floating">
+                                        <input type="password" class="form-control" id="sifre" name="sifre" 
+                                               placeholder="••••••••" minlength="8" required>
+                                        <label for="sifre">
+                                            <i class="bi bi-lock me-1"></i>
+                                            Şifre
+                                        </label>
+                                        <button type="button" class="password-toggle" id="togglePassword">
+                                            <i class="bi bi-eye" id="toggleIcon"></i>
+                                        </button>
+                                        <div class="invalid-feedback">
+                                            Şifre en az 8 karakter olmalıdır.
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <label for="sifre" class="form-label fw-semibold">
-                                    <i class="bi bi-lock text-primary me-1"></i>
-                                    Şifre <span class="text-danger">*</span>
-                                </label>
-                                <div class="input-group">
-                                    <input type="password" class="form-control form-control-lg" id="sifre" name="sifre" 
-                                           placeholder="En az 8 karakter" minlength="8" required>
-                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
-                                        <i class="bi bi-eye" id="toggleIcon"></i>
-                                    </button>
-                                </div>
-                                <div class="invalid-feedback">
-                                    Şifre en az 8 karakter olmalıdır.
-                                </div>
+                            
+                            <div class="text-end mt-4">
+                                <button type="button" class="btn btn-next" onclick="nextStep()">
+                                    İleri <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- 2. BÖLÜM: Eczane Bilgileri -->
-                <div class="card shadow-sm mb-4">
-                    <div class="card-header bg-success text-white">
-                        <h5 class="mb-0">
-                            <i class="bi bi-shop me-2"></i>
-                            2. Eczane Bilgileri
-                        </h5>
-                    </div>
-                    <div class="card-body p-4">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="eczaneAdi" class="form-label fw-semibold">
-                                    <i class="bi bi-building text-success me-1"></i>
-                                    Eczane Adı <span class="text-danger">*</span>
-                                </label>
-                                <input type="text" class="form-control form-control-lg" id="eczaneAdi" name="eczaneAdi" 
-                                       placeholder="Sağlık Eczanesi" required>
-                                <div class="invalid-feedback">
-                                    Eczane adı zorunludur.
+                <div class="form-section" id="step2">
+                    <div class="card glass-card mb-4 fade-in">
+                        <div class="card-body p-5">
+                            <h3 class="section-title mb-4">
+                                <i class="bi bi-shop me-2"></i>
+                                Eczane Bilgileri
+                            </h3>
+                            
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-floating custom-floating">
+                                        <input type="text" class="form-control" id="eczaneAdi" name="eczaneAdi" 
+                                               placeholder="Sağlık Eczanesi" required>
+                                        <label for="eczaneAdi">
+                                            <i class="bi bi-building me-1"></i>
+                                            Eczane Adı
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            Eczane adı zorunludur.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating custom-floating">
+                                        <input type="text" class="form-control" id="sahipAdSoyad" name="sahipAdSoyad" 
+                                               placeholder="Ahmet Yılmaz" required>
+                                        <label for="sahipAdSoyad">
+                                            <i class="bi bi-person-badge me-1"></i>
+                                            Eczane Sahibi Ad Soyad
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            Eczane sahibi adı zorunludur.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating custom-floating">
+                                        <input type="tel" class="form-control" id="telefon" name="telefon" 
+                                               placeholder="0532 123 45 67" required>
+                                        <label for="telefon">
+                                            <i class="bi bi-phone me-1"></i>
+                                            Telefon
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            Telefon numarası zorunludur.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating custom-floating">
+                                        <select class="form-select" id="il" name="il" required>
+                                            <option value="">Seçiniz</option>
+                                            <option value="İstanbul">İstanbul</option>
+                                            <option value="Ankara">Ankara</option>
+                                            <option value="İzmir">İzmir</option>
+                                            <option value="Bursa">Bursa</option>
+                                            <option value="Antalya">Antalya</option>
+                                            <option value="Adana">Adana</option>
+                                            <option value="Konya">Konya</option>
+                                            <option value="Gaziantep">Gaziantep</option>
+                                            <option value="Şanlıurfa">Şanlıurfa</option>
+                                            <option value="Kocaeli">Kocaeli</option>
+                                        </select>
+                                        <label for="il">
+                                            <i class="bi bi-map me-1"></i>
+                                            İl
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            İl seçimi zorunludur.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating custom-floating">
+                                        <select class="form-select" id="ilce" name="ilce" required disabled>
+                                            <option value="">Seçiniz</option>
+                                        </select>
+                                        <label for="ilce">
+                                            <i class="bi bi-pin-map me-1"></i>
+                                            İlçe
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            İlçe seçimi zorunludur.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating custom-floating">
+                                        <textarea class="form-control" id="adres" name="adres" 
+                                                  style="height: 100px" placeholder="Mahalle, Sokak, No bilgileri..." required></textarea>
+                                        <label for="adres">
+                                            <i class="bi bi-geo-alt me-1"></i>
+                                            Eczane Adresi
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            Eczane adresi zorunludur.
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <label for="sahipAdSoyad" class="form-label fw-semibold">
-                                    <i class="bi bi-person-badge text-success me-1"></i>
-                                    Eczane Sahibi Ad Soyad <span class="text-danger">*</span>
-                                </label>
-                                <input type="text" class="form-control form-control-lg" id="sahipAdSoyad" name="sahipAdSoyad" 
-                                       placeholder="Ahmet Yılmaz" required>
-                                <div class="invalid-feedback">
-                                    Eczane sahibi adı zorunludur.
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="telefon" class="form-label fw-semibold">
-                                    <i class="bi bi-phone text-success me-1"></i>
-                                    Telefon <span class="text-danger">*</span>
-                                </label>
-                                <input type="tel" class="form-control form-control-lg" id="telefon" name="telefon" 
-                                       placeholder="0532 123 45 67" required>
-                                <div class="invalid-feedback">
-                                    Telefon numarası zorunludur.
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="il" class="form-label fw-semibold">
-                                    <i class="bi bi-map text-success me-1"></i>
-                                    İl <span class="text-danger">*</span>
-                                </label>
-                                <select class="form-select form-select-lg" id="il" name="il" required>
-                                    <option value="">İl Seçiniz</option>
-                                    <option value="İstanbul">İstanbul</option>
-                                    <option value="Ankara">Ankara</option>
-                                    <option value="İzmir">İzmir</option>
-                                    <option value="Bursa">Bursa</option>
-                                    <option value="Antalya">Antalya</option>
-                                    <option value="Adana">Adana</option>
-                                    <option value="Konya">Konya</option>
-                                    <option value="Gaziantep">Gaziantep</option>
-                                    <option value="Şanlıurfa">Şanlıurfa</option>
-                                    <option value="Kocaeli">Kocaeli</option>
-                                </select>
-                                <div class="invalid-feedback">
-                                    İl seçimi zorunludur.
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="ilce" class="form-label fw-semibold">
-                                    <i class="bi bi-pin-map text-success me-1"></i>
-                                    İlçe <span class="text-danger">*</span>
-                                </label>
-                                <select class="form-select form-select-lg" id="ilce" name="ilce" required disabled>
-                                    <option value="">İlçe Seçiniz</option>
-                                </select>
-                                <div class="invalid-feedback">
-                                    İlçe seçimi zorunludur.
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <label for="adres" class="form-label fw-semibold">
-                                    <i class="bi bi-geo-alt text-success me-1"></i>
-                                    Eczane Adresi <span class="text-danger">*</span>
-                                </label>
-                                <textarea class="form-control form-control-lg" id="adres" name="adres" rows="3" 
-                                          placeholder="Mahalle, Sokak, No bilgileri..." required></textarea>
-                                <div class="invalid-feedback">
-                                    Eczane adresi zorunludur.
-                                </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-back" onclick="prevStep()">
+                                    <i class="bi bi-arrow-left me-2"></i> Geri
+                                </button>
+                                <button type="submit" class="btn btn-submit">
+                                    <i class="bi bi-send-fill me-2"></i>
+                                    Başvuruyu Gönder
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Gönder Butonu -->
-                <div class="text-center mb-5">
-                    <button type="submit" class="btn btn-primary btn-lg px-5 py-3 me-3">
-                        <i class="bi bi-send-fill me-2"></i>
-                        Başvuruyu Gönder
-                    </button>
-                    <a href="/" class="btn btn-outline-secondary btn-lg px-4 py-3">
-                        <i class="bi bi-arrow-left me-2"></i>
+                <div class="text-center mt-4 mb-5">
+                    <a href="/" class="btn btn-outline">
+                        <i class="bi bi-house me-2"></i>
                         Ana Sayfaya Dön
                     </a>
                 </div>
-
             </form>
         </div>
     </div>
@@ -189,56 +229,261 @@
 
 <!-- Stil -->
 <style>
-.card {
-    border: none;
-    border-radius: 15px;
-    transition: transform 0.2s ease-in-out;
+:root {
+    --primary-color: #17283b;
+    --secondary-color: #254160;
+    --accent-color: #56b8e6;
+    --gradient-start: #17283b;
+    --gradient-end: #254160;
+    --text-color: #2b2d42;
+    --light-text: #6c757d;
+    --background-color: #f8f9fa;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --success-color: #38b000;
+    --danger-color: #d90429;
 }
 
-.card:hover {
+body {
+    background-color: var(--background-color);
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(23, 40, 59, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(86, 184, 230, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.divider {
+    height: 4px;
+    width: 80px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border-radius: 2px;
+    margin-top: 20px;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
     transform: translateY(-5px);
 }
 
-.form-control {
-    border-radius: 10px;
+.section-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border-radius: 2px;
+}
+
+.custom-floating {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.form-floating > .form-control,
+.form-floating > .form-select {
+    height: 60px;
+    padding: 1rem 1rem 0.5rem 1rem;
     border: 2px solid #e9ecef;
+    border-radius: 12px;
     transition: all 0.3s ease;
 }
 
-.form-control:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-    transform: scale(1.02);
+.form-floating > .form-control:focus,
+.form-floating > .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem rgba(86, 184, 230, 0.25);
+}
+
+.form-floating > label {
+    padding: 1rem 1rem;
+    color: var(--light-text);
+    font-weight: 500;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select:focus ~ label,
+.form-floating > .form-select:not([value=""]):valid ~ label {
+    transform: scale(0.85) translateY(-0.75rem) translateX(-0.15rem);
+    color: var(--primary-color);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--light-text);
+    cursor: pointer;
+    z-index: 5;
+}
+
+.password-toggle:hover {
+    color: var(--primary-color);
 }
 
 .btn {
-    border-radius: 10px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
     transition: all 0.3s ease;
 }
 
-.btn:hover {
+.btn-next,
+.btn-submit {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border: none;
+    color: white;
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+    background: linear-gradient(90deg, var(--accent-color), var(--gradient-start));
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 15px rgba(23, 40, 59, 0.3);
 }
 
-.form-label {
-    color: #495057;
+.btn-back {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-back:hover {
+    background-color: rgba(23, 40, 59, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--light-text);
+    color: var(--light-text);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.custom-alert-success {
+    background-color: rgba(56, 176, 0, 0.15);
+    border-left: 4px solid var(--success-color);
+    color: var(--success-color);
+    border-radius: 10px;
+}
+
+.custom-alert-danger {
+    background-color: rgba(217, 4, 41, 0.15);
+    border-left: 4px solid var(--danger-color);
+    color: var(--danger-color);
+    border-radius: 10px;
+}
+
+/* Adım göstergeleri */
+.steps-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    color: var(--light-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
     margin-bottom: 8px;
+    transition: all 0.3s ease;
 }
 
-.card-header {
-    border-radius: 15px 15px 0 0 !important;
-    padding: 20px;
+.step.active .step-number {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    color: white;
+    box-shadow: 0 4px 15px rgba(23, 40, 59, 0.3);
 }
 
-.animate-in {
-    animation: slideIn 0.3s ease-out;
+.step-title {
+    font-size: 0.9rem;
+    color: var(--light-text);
+    font-weight: 500;
+    transition: all 0.3s ease;
 }
 
-.keyframes slideIn {
+.step.active .step-title {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.step-line {
+    flex: 1;
+    height: 3px;
+    background-color: #e9ecef;
+    margin: 0 15px;
+    position: relative;
+    top: -20px;
+}
+
+/* Form bölümleri */
+.form-section {
+    display: none;
+}
+
+.form-section.active {
+    display: block;
+}
+
+/* Animasyonlar */
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
@@ -246,14 +491,27 @@
     }
 }
 
-.form-select:disabled {
-    background-color: #f8f9fa;
-    color: #6c757d;
-    cursor: not-allowed;
-}
-
-.form-select:disabled::placeholder {
-    color: #adb5bd;
+.media (max-width: 768px) {
+    .glass-card {
+        padding: 1.5rem;
+    }
+    
+    .form-floating > .form-control,
+    .form-floating > .form-select {
+        height: 55px;
+    }
+    
+    .steps-indicator {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .step-line {
+        width: 3px;
+        height: 30px;
+        margin: 5px 0;
+        top: 0;
+    }
 }
 </style>
 
@@ -296,7 +554,7 @@
             const ilceSelect = document.getElementById('ilce');
             
             // İlçe dropdown'unu temizle
-            ilceSelect.innerHTML = '<option value="">İlçe Seçiniz</option>';
+            ilceSelect.innerHTML = '<option value="">Seçiniz</option>';
             
             if (selectedIl && ilIlceVerileri[selectedIl]) {
                 // İlçeleri ekle
@@ -309,11 +567,9 @@
                 
                 // İlçe dropdown'unu aktif et
                 ilceSelect.disabled = false;
-                ilceSelect.classList.add('animate-in');
             } else {
                 // İl seçilmemişse ilçe dropdown'unu deaktif et
                 ilceSelect.disabled = true;
-                ilceSelect.classList.remove('animate-in');
             }
         });
 
@@ -331,19 +587,41 @@
             }
         });
 
-        // Animasyonlar
-        document.addEventListener('DOMContentLoaded', function() {
-            const cards = document.querySelectorAll('.card');
-            cards.forEach((card, index) => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                
-                setTimeout(() => {
-                    card.style.transition = 'all 0.6s ease';
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                }, index * 200);
+        // Adımlar arası geçiş
+        function nextStep() {
+            // İlk adımın validasyonu
+            const step1Inputs = document.querySelectorAll('#step1 input');
+            let isValid = true;
+            
+            step1Inputs.forEach(input => {
+                if (!input.checkValidity()) {
+                    isValid = false;
+                    input.classList.add('is-invalid');
+                } else {
+                    input.classList.remove('is-invalid');
+                }
             });
-        });
+            
+            if (!isValid) return;
+            
+            // Adımlar arası geçiş
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+            document.getElementById('step1-indicator').classList.remove('active');
+            document.getElementById('step2-indicator').classList.add('active');
+            
+            // Animasyon
+            document.getElementById('step2').classList.add('fade-in');
+        }
+        
+        function prevStep() {
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+            document.getElementById('step2-indicator').classList.remove('active');
+            document.getElementById('step1-indicator').classList.add('active');
+            
+            // Animasyon
+            document.getElementById('step1').classList.add('fade-in');
+        }
     </script>
 } 

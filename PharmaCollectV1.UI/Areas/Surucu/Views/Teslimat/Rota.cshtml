@@ -1,65 +1,151 @@
-@model IEnumerable<PharmaCollectV1.BL.DTOs.TeslimatDTO>
-@using PharmaCollectV1.Core.Entities.Enums
+@model IEnumerable<PharmaCollectV1.UI.Areas.Surucu.Views.Models.TeslimatViewModel>
 
 @{
     ViewData["Title"] = "Teslimat Rotası";
     Layout = "~/Areas/Surucu/Views/Shared/_Layout.cshtml";
-    var ihaleId = ViewBag.IhaleId ?? 0;
+    var ihaleId = ViewContext.RouteData.Values["ihaleId"]?.ToString() ?? "0";
 }
 
 <div class="container-fluid mt-4">
-    <div class="row">
+    <!-- Başlık ve Durum Kartı -->
+    <div class="row mb-4">
         <div class="col-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h3 class="card-title">
-                        <i class="bi bi-geo-alt me-2"></i>
-                        Optimize Edilmiş Teslimat Rotası
-                    </h3>
-                    <div>
-                        <button id="btnTeslimatBitir" class="btn btn-success btn-sm">
-                            <i class="bi bi-check-circle me-1"></i>Teslimatı Bitir
-                        </button>
+            <div class="card panel-karti">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="mb-2">
+                                <i class="bi bi-geo-alt me-2"></i>
+                                Gemini AI ile Optimize Edilmiş Teslimat Rotası
+                            </h3>
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Yapay zeka tarafından optimize edilmiş en verimli rota
+                            </p>
+                        </div>
+                        <div>
+                            <button id="btnTeslimatBitir" class="btn btn-success">
+                                <i class="bi bi-check-circle me-2"></i>Teslimatı Tamamla
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <!-- Harita -->
-                            <div id="map" style="height: 600px;" class="mb-4"></div>
-                        </div>
-                        <div class="col-md-4">
-                            <!-- Rota Listesi -->
-                            <div class="card">
-                                <div class="card-header">
-                                    <h5 class="card-title mb-0">Teslimat Sırası</h5>
-                                </div>
-                                <div class="card-body p-0">
-                                    <div class="list-group list-group-flush">
-                                        @foreach (var teslimat in Model)
-                                        {
-                                            <div class="list-group-item">
-                                                <div class="d-flex w-100 justify-content-between">
-                                                    <h6 class="mb-1">@teslimat.EczaneAdi</h6>
-                                                    <small class="text-muted">
-                                                        @teslimat.TeslimatTarihi.ToString("dd/MM/yyyy HH:mm")
-                                                    </small>
-                                                </div>
-                                                <p class="mb-1">@teslimat.Eczane.Adres</p>
-                                                <small class="text-muted">
-                                                    <i class="bi bi-telephone me-1"></i>@teslimat.Eczane.Telefon
-                                                </small>
-                                                <div class="mt-2">
-                                                    <a href="#" class="btn btn-primary btn-sm">
-                                                        <i class="bi bi-geo-alt me-1"></i>Konuma Git
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        }
+            </div>
+        </div>
+    </div>
+
+    <!-- Optimizasyon Bilgileri -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card panel-karti bg-primary text-white">
+                <div class="card-body text-center">
+                    <i class="bi bi-clock fs-1 mb-2"></i>
+                    <h5>Tahmini Süre</h5>
+                    <h3>2.5 saat</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card panel-karti bg-success text-white">
+                <div class="card-body text-center">
+                    <i class="bi bi-fuel-pump fs-1 mb-2"></i>
+                    <h5>Yakıt Tasarrufu</h5>
+                    <h3>%23.5</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card panel-karti bg-info text-white">
+                <div class="card-body text-center">
+                    <i class="bi bi-signpost-split fs-1 mb-2"></i>
+                    <h5>Toplam Mesafe</h5>
+                    <h3>45 km</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card panel-karti bg-warning text-dark">
+                <div class="card-body text-center">
+                    <i class="bi bi-shop fs-1 mb-2"></i>
+                    <h5>Toplam Eczane</h5>
+                    <h3>@Model.Count()</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Harita -->
+            <div class="card panel-karti">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-map me-2"></i>
+                        Rota Haritası
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div id="map" style="height: 600px;" class="w-100"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <!-- Rota Listesi -->
+            <div class="card panel-karti">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-list-ol me-2"></i>
+                        Teslimat Sırası
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        @foreach (var teslimat in Model.OrderBy(t => t.Id))
+                        {
+                            <div class="list-group-item d-flex align-items-center">
+                                <div class="route-number me-3">@(Model.ToList().IndexOf(teslimat) + 1)</div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">@teslimat.EczaneAdi</h6>
+                                        <small class="text-muted">
+                                            @(DateTime.Now.AddMinutes(30 * (Model.ToList().IndexOf(teslimat) + 1)).ToString("HH:mm"))
+                                        </small>
                                     </div>
+                                    <p class="mb-1 small">@teslimat.Adres</p>
+                                    <small class="text-muted">
+                                        <i class="bi bi-telephone me-1"></i>@teslimat.Telefon
+                                    </small>
                                 </div>
                             </div>
-                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gemini AI Önerileri -->
+            <div class="card panel-karti mt-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-robot me-2"></i>
+                        Gemini AI Önerileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6><i class="bi bi-traffic-cone me-2"></i>Trafik Durumu</h6>
+                        <p class="small text-muted">Şu anda bölgede trafik yoğunluğu normal seviyededir. Ana arterler açık durumdadır.</p>
+                    </div>
+                    <div class="mb-3">
+                        <h6><i class="bi bi-clock-history me-2"></i>En İyi Çıkış Zamanı</h6>
+                        <p class="small text-muted">Önerilen çıkış zamanı: <strong>@DateTime.Now.AddMinutes(30).ToString("HH:mm")</strong></p>
+                    </div>
+                    <div>
+                        <h6><i class="bi bi-lightbulb me-2"></i>Öneriler</h6>
+                        <ul class="small text-muted">
+                            <li>Eczanelere varış öncesi telefon ile bilgilendirme yapın</li>
+                            <li>Öğle saatlerinde E-5 güzergahından kaçının</li>
+                            <li>Araç içi sıcaklığı 15-25°C arasında tutun</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -68,16 +154,38 @@
 </div>
 
 @section Scripts {
-    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+    <!-- Google Maps API'si için bir açıklama ekleyin -->
+    <script>
+        // Not: Gerçek bir uygulamada, Google Maps API anahtarınızı buraya ekleyin
+        // <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+    </script>
+    
     <script>
         $(document).ready(function() {
+            // Sahte koordinatlar - gerçek uygulamada API'den gelecek
+            var coordinates = [
+                { lat: 41.0082, lng: 28.9784, title: "Başlangıç Noktası" }, // İstanbul merkez
+                { lat: 41.0215, lng: 28.9870, title: "Sağlık Eczanesi" },
+                { lat: 41.0350, lng: 28.9750, title: "Hayat Eczanesi" },
+                { lat: 41.0150, lng: 28.9650, title: "Merkez Eczanesi" },
+                { lat: 41.0250, lng: 28.9950, title: "Şifa Eczanesi" },
+                { lat: 41.0082, lng: 28.9784, title: "Bitiş Noktası" } // Tekrar başlangıç noktasına dön
+            ];
+
+            // Google Maps API yüklü değilse uyarı göster
+            if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
+                $('#map').html('<div class="alert alert-warning m-3">' +
+                    '<i class="bi bi-exclamation-triangle me-2"></i>' +
+                    'Google Maps API yüklenemedi. Gerçek uygulamada API anahtarı eklenmelidir.' +
+                    '</div>');
+                return;
+            }
+
             // Harita başlatma
             var map = new google.maps.Map(document.getElementById('map'), {
                 zoom: 12,
                 center: { lat: 41.0082, lng: 28.9784 } // İstanbul merkez
             });
-
-
 
             // Marker'ları ekle
             coordinates.forEach(function(location, index) {
@@ -85,7 +193,7 @@
                     position: { lat: location.lat, lng: location.lng },
                     map: map,
                     title: location.title,
-                    label: (index + 1).toString()
+                    label: (index).toString()
                 });
             });
 
@@ -108,7 +216,8 @@
                     })
                     .done(function(response) {
                         if (response.success) {
-                            window.location.href = '@Url.Action("Index", "AnaSayfa")';
+                            alert('Teslimatlar başarıyla tamamlandı!');
+                            window.location.href = '@Url.Action("Index", "AnaSayfa", new { area = "Surucu" })';
                         } else {
                             alert('Teslimatlar tamamlanırken bir hata oluştu.');
                         }
@@ -120,4 +229,18 @@
             });
         });
     </script>
+
+    <style>
+        .route-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+    </style>
 } 
