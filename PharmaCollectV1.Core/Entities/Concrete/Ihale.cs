@@ -1,4 +1,5 @@
 using PharmaCollectV1.Core.Entities.Abstract;
+using PharmaCollectV1.Core.Entities.Enums;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
 {
@@ -12,6 +13,7 @@ namespace PharmaCollectV1.Core.Entities.Concrete
         public decimal PiyasaFiyati { get; set; }
         public int MinimumKatilim { get; set; }
         public int MaksimumMiktar { get; set; }
+        public IhaleDurum Durum { get; set; } = IhaleDurum.Aktif;
         public int UrunId { get; set; }
         public Urun Urun { get; set; }
         public int TedarikciId { get; set; }

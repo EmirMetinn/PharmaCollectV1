@@ -11,7 +11,6 @@ namespace PharmaCollectV1.DAL.Interfaces
     {
         IRepository<T> GetRepository<T>() where T : BaseEntity;
         Task<int> SaveAsync();
-     
     }
 }
 

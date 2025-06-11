@@ -66,14 +66,16 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<TeslimatDTO>> GetByEczaneIdAsync(int eczaneId)
         {
-            var list = await _teslimatRepository.GetById(eczaneId);
-            return _mapper.Map<List<TeslimatDTO>>(list);
+            var list = await _teslimatRepository.GetAll();
+            var filtered = list.Where(t => t.IhaleKatilim.EczaneId == eczaneId).ToList();
+            return _mapper.Map<List<TeslimatDTO>>(filtered);
         }
 
         public async Task<List<TeslimatDTO>> GetBySurucuIdAsync(int surucuId)
         {
-            var list = await _teslimatRepository.GetById(surucuId);
-            return _mapper.Map<List<TeslimatDTO>>(list);
+            var list = await _teslimatRepository.GetAll();
+            var filtered = list.Where(t => t.SurucuId == surucuId).ToList();
+            return _mapper.Map<List<TeslimatDTO>>(filtered);
         }
 
      

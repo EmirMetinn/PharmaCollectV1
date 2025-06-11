@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PharmaCollectV1.Core.Entities.Enums;
 
 namespace PharmaCollectV1.BL.DTOs
 {
@@ -14,6 +15,7 @@ namespace PharmaCollectV1.BL.DTOs
         public decimal PiyasaFiyati { get; set; }
         public int MinimumKatilim { get; set; }
         public int MaksimumMiktar { get; set; }
+        public IhaleDurum Durum { get; set; }
         
         // Foreign Keys
         public int UrunId { get; set; }
