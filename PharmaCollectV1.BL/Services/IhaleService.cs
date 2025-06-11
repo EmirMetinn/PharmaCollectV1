@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
+using PharmaCollectV1.Core.Entities.Enums;
 using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
@@ -48,7 +49,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<Ihale>(dto);
 
             if (entity == null)
-                throw new Exception("�r�n bulunamad�");
+                throw new Exception("Ürün bulunamadı");
 
             _ihaleRepository.Update(entity);
             await _unitOfWork.SaveAsync();
@@ -63,16 +64,28 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<IhaleDTO>> GetSurucuyeAtanmisIhaleleriAsync(int surucuId)
         {
-            // Örnek: İhalelerin Katilimlar'ında ilgili sürücüye ait teslimat var mı kontrolü
+            // Tüm ihaleleri getir
             var ihaleler = await _ihaleRepository.GetAll();
+            var ihaleList = ihaleler.ToList();
+            
+            // Sadece sürücüye atanmış ve aktif olan ihaleleri filtrele
             var filtered = new List<Ihale>();
-            foreach (var ihale in ihaleler)
+            foreach (var ihale in ihaleList)
             {
-                if (ihale.Katilimlar != null && ihale.Katilimlar.Any(k => k.Teslimatlar != null && k.Teslimatlar.Any(t => t.SurucuId == surucuId)))
+                if (ihale.Durum == IhaleDurum.Aktif && 
+                    ihale.Katilimlar != null && 
+                    ihale.Katilimlar.Any(k => 
+                        k.Teslimatlar != null && 
+                        k.Teslimatlar.Any(t => 
+                            t.SurucuId == surucuId && 
+                            !t.TeslimEdildiMi
+                        )
+                    ))
                 {
                     filtered.Add(ihale);
                 }
             }
+            
             return _mapper.Map<List<IhaleDTO>>(filtered);
         }
     }

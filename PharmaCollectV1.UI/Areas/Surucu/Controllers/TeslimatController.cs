@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System;
 using PharmaCollectV1.UI.Areas.Surucu.Views.Models;
+using Microsoft.Extensions.Configuration;
 
 namespace PharmaCollectV1.UI.Areas.Surucu.Controllers
 {
@@ -15,15 +16,18 @@ namespace PharmaCollectV1.UI.Areas.Surucu.Controllers
         private readonly ITeslimatService _teslimatService;
         private readonly IIhaleService _ihaleService;
         private readonly RotaOptimizasyonService _rotaOptimizasyonService;
+        private readonly IConfiguration _configuration;
 
         public TeslimatController(
             ITeslimatService teslimatService,
             IIhaleService ihaleService,
-            RotaOptimizasyonService rotaOptimizasyonService)
+            RotaOptimizasyonService rotaOptimizasyonService,
+            IConfiguration configuration)
         {
             _teslimatService = teslimatService;
             _ihaleService = ihaleService;
             _rotaOptimizasyonService = rotaOptimizasyonService;
+            _configuration = configuration;
         }
 
         public async Task<IActionResult> Detaylar(int ihaleId)
@@ -84,22 +88,35 @@ namespace PharmaCollectV1.UI.Areas.Surucu.Controllers
         {
             try
             {
+                // Gerçek verileri al
                 var surucuId = 1; // Geçici olarak ID=1
                 var dtoList = await _teslimatService.GetIhaleTeslimatlarAsync(ihaleId, surucuId);
+                
+                if (dtoList == null || !dtoList.Any())
+                {
+                    ViewBag.HataMesaji = "Bu ihale için teslimat kaydı bulunamadı.";
+                    return View(new List<TeslimatViewModel>());
+                }
+                
                 var viewModelList = dtoList.Select(dto => new TeslimatViewModel
                 {
                     Id = dto.Id,
-                    EczaneAdi = dto.Eczane?.EczaneAdi,
-                    Adres = dto.Eczane?.Adres,
-                    Telefon = dto.Eczane?.Telefon,
+                    EczaneAdi = dto.Eczane?.EczaneAdi ?? "Bilinmeyen Eczane",
+                    Adres = dto.Eczane?.Adres ?? "Adres bilgisi yok",
+                    Telefon = dto.Eczane?.Telefon ?? "Telefon bilgisi yok",
                     TeslimatTarihi = dto.TeslimatTarihi,
                     Durum = dto.Durum.ToString()
                 }).ToList();
+                
+                // API anahtarlarını ViewBag'e ekle
+                ViewBag.GoogleMapsApiKey = _configuration["GoogleMaps:ApiKey"];
+                ViewBag.GeminiApiKey = _configuration["GeminiAI:ApiKey"];
+                
                 return View(viewModelList);
             }
             catch (Exception ex)
             {
-                ViewBag.HataMesaji = "Rota oluşturulurken bir hata oluştu.";
+                ViewBag.HataMesaji = $"Rota oluşturulurken bir hata oluştu: {ex.Message}";
                 return View(new List<TeslimatViewModel>());
             }
         }

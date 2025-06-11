@@ -3,22 +3,11 @@
 @{
     ViewData["Title"] = "Ana Sayfa";
     Layout = "~/Areas/Surucu/Views/Shared/_Layout.cshtml";
-    var atanmisIhaleler = ViewBag.AtanmisIhaleler as List<object>;
     
     // İstatistik hesaplamaları
-    var aktifGorevSayisi = 0;
+    var aktifGorevSayisi = Model.Ihaleler?.Count(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif) ?? 0;
     var bekleyenGorevSayisi = 0;
-    var toplamEczaneSayisi = 0;
-    
-    if (atanmisIhaleler != null && atanmisIhaleler.Any())
-    {
-        foreach (dynamic ihale in atanmisIhaleler)
-        {
-            if (ihale.Durum == "Aktif") aktifGorevSayisi++;
-            if (ihale.Durum == "Bekliyor") bekleyenGorevSayisi++;
-            toplamEczaneSayisi += (int)ihale.ToplamEczane;
-        }
-    }
+    var toplamEczaneSayisi = Model.Teslimatlar?.Count ?? 0;
 }
 
 <div class="container-fluid mt-4">
@@ -27,7 +16,7 @@
             <div class="surucu-header p-4 mb-4">
                 <h1 class="text-white mb-0">
                     <i class="bi bi-house-door-fill me-3"></i>
-                    Hoşgeldiniz, @ViewBag.SurucuAdi!
+                    Hoşgeldiniz, @(Model.Surucu?.AdSoyad ?? "Sürücü")!
                 </h1>
                 <p class="text-white-50 mb-0 mt-2">Bugün toplam @aktifGorevSayisi aktif göreviniz bulunmaktadır.</p>
             </div>
@@ -84,7 +73,7 @@
         </div>
     </div>
 
-    @if (atanmisIhaleler != null && atanmisIhaleler.Any())
+    @if (Model.Ihaleler != null && Model.Ihaleler.Any())
     {
         <!-- Atanmış İhaleler -->
         <div class="row">
@@ -97,19 +86,19 @@
         </div>
 
         <div class="row">
-            @foreach (dynamic ihale in atanmisIhaleler)
+            @foreach (var ihale in Model.Ihaleler)
             {
                 <div class="col-lg-6 mb-4">
                     <div class="card panel-karti shadow-sm">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">@ihale.IhaleAdi</h5>
-                            @if (ihale.Durum == "Aktif")
+                            <h5 class="mb-0">@ihale.UrunAdi</h5>
+                            @if (ihale.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif)
                             {
                                 <span class="durum-rozeti bg-success">Aktif</span>
                             }
-                            else if (ihale.Durum == "Bekliyor")
+                            else if (ihale.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Tamamlandi)
                             {
-                                <span class="durum-rozeti bg-warning">Bekliyor</span>
+                                <span class="durum-rozeti bg-secondary">Tamamlandı</span>
                             }
                             else
                             {
@@ -119,17 +108,17 @@
                         <div class="card-body">
                             <div class="row mb-3">
                                 <div class="col-6">
-                                    <small class="text-muted">Bölge</small>
-                                    <p class="mb-0 fw-bold">@ihale.Bolge</p>
+                                    <small class="text-muted">Tedarikçi</small>
+                                    <p class="mb-0 fw-bold">@ihale.TedarikciAdi</p>
                                 </div>
                                 <div class="col-6">
-                                    <small class="text-muted">Toplam Eczane</small>
-                                    <p class="mb-0 fw-bold">@ihale.ToplamEczane</p>
+                                    <small class="text-muted">İlçeler</small>
+                                    <p class="mb-0 fw-bold">@(string.Join(", ", ihale.IhaleIlceler ?? new List<string>()))</p>
                                 </div>
                             </div>
 
                             <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                                @if (ihale.Durum == "Aktif")
+                                @if (ihale.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif)
                                 {
                                     <a href="@Url.Action("Detaylar", "Teslimat", new { ihaleId = ihale.Id })" 
                                        class="btn btn-primary btn-sm">
@@ -143,7 +132,7 @@
                                 else
                                 {
                                     <button class="btn btn-secondary btn-sm" disabled>
-                                        <i class="bi bi-clock me-1"></i>Bekliyor
+                                        <i class="bi bi-clock me-1"></i>Tamamlandı
                                     </button>
                                 }
                             </div>

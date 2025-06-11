@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using PharmaCollectV1.Core.Entities.Concrete;
+using PharmaCollectV1.Core.Entities.Enums;
+using System;
+using System.Collections.Generic;
 
 namespace PharmaCollectV1.DAL.Context
 {
@@ -34,12 +37,394 @@ namespace PharmaCollectV1.DAL.Context
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-            // İlişki ve konfigürasyonlar burada yapılabilir.
+            
+            // İlişki ve konfigürasyonlar
             modelBuilder.Entity<Teslimat>()
-            .HasOne(t => t.Surucu)
-            .WithMany(s => s.Teslimatlar)
-            .HasForeignKey(t => t.SurucuId)
-            .OnDelete(DeleteBehavior.Restrict);
+                .HasOne(t => t.Surucu)
+                .WithMany(s => s.Teslimatlar)
+                .HasForeignKey(t => t.SurucuId)
+                .OnDelete(DeleteBehavior.Restrict);
+                
+            // Seed Data
+            SeedData(modelBuilder);
+        }
+        
+        private void SeedData(ModelBuilder modelBuilder)
+        {
+            // Sabit tarih kullan
+            var baseDate = new DateTime(2023, 1, 1);
+            
+            // İşlem Türleri
+            modelBuilder.Entity<IslemTuru>().HasData(
+                new IslemTuru { Id = 1, IslemAdi = "Bakiye Yükleme", CreatedDate = baseDate, Status = DataStatus.Created },
+                new IslemTuru { Id = 2, IslemAdi = "İhale Katılım Ödemesi", CreatedDate = baseDate, Status = DataStatus.Created },
+                new IslemTuru { Id = 3, IslemAdi = "Premium Üyelik Ödemesi", CreatedDate = baseDate, Status = DataStatus.Created },
+                new IslemTuru { Id = 4, IslemAdi = "İade", CreatedDate = baseDate, Status = DataStatus.Created }
+            );
+            
+            // Sistem Ayarları
+            modelBuilder.Entity<SistemAyar>().HasData(
+                new SistemAyar { Id = 1, Anahtar = "SiteBaslik", Deger = "PharmaCollect", Aciklama = "Site başlığı", CreatedDate = baseDate, Status = DataStatus.Created },
+                new SistemAyar { Id = 2, Anahtar = "IletisimTelefon", Deger = "0212 123 45 67", Aciklama = "İletişim telefon numarası", CreatedDate = baseDate, Status = DataStatus.Created },
+                new SistemAyar { Id = 3, Anahtar = "IletisimEposta", Deger = "info@pharmacollect.com", Aciklama = "İletişim e-posta adresi", CreatedDate = baseDate, Status = DataStatus.Created },
+                new SistemAyar { Id = 4, Anahtar = "PremiumUyelikUcret", Deger = "1000", Aciklama = "Premium üyelik ücreti", CreatedDate = baseDate, Status = DataStatus.Created },
+                new SistemAyar { Id = 5, Anahtar = "GoogleMapsApiKey", Deger = "AIzaSyCGLIlkCFEl82GHXUYkKtCEJLK2eXiJWfI", Aciklama = "Google Maps API Anahtarı", CreatedDate = baseDate, Status = DataStatus.Created },
+                new SistemAyar { Id = 6, Anahtar = "GeminiApiKey", Deger = "AIzaSyANpYe4ItOa9qweyvy5oLPHbjqKSxp54QY", Aciklama = "Gemini AI API Anahtarı", CreatedDate = baseDate, Status = DataStatus.Created }
+            );
+            
+            // İller
+            modelBuilder.Entity<Il>().HasData(
+                new Il { Id = 1, Ad = "İstanbul", CreatedDate = baseDate, Status = DataStatus.Created },
+                new Il { Id = 2, Ad = "Ankara", CreatedDate = baseDate, Status = DataStatus.Created },
+                new Il { Id = 3, Ad = "İzmir", CreatedDate = baseDate, Status = DataStatus.Created }
+            );
+            
+            // İlçeler (İstanbul için)
+            modelBuilder.Entity<Ilce>().HasData(
+                new Ilce { Id = 1, Ad = "Kadıköy", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
+                new Ilce { Id = 2, Ad = "Beşiktaş", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
+                new Ilce { Id = 3, Ad = "Şişli", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
+                new Ilce { Id = 4, Ad = "Üsküdar", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
+                new Ilce { Id = 5, Ad = "Beyoğlu", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created }
+            );
+            
+            // Kategoriler
+            modelBuilder.Entity<Kategori>().HasData(
+                new Kategori { Id = 1, Ad = "Ağrı Kesiciler", CreatedDate = baseDate, Status = DataStatus.Created },
+                new Kategori { Id = 2, Ad = "Antibiyotikler", CreatedDate = baseDate, Status = DataStatus.Created },
+                new Kategori { Id = 3, Ad = "Vitaminler", CreatedDate = baseDate, Status = DataStatus.Created }
+            );
+            
+            // Markalar
+            modelBuilder.Entity<Marka>().HasData(
+                new Marka { Id = 1, Ad = "Novartis", CreatedDate = baseDate, Status = DataStatus.Created },
+                new Marka { Id = 2, Ad = "Bayer", CreatedDate = baseDate, Status = DataStatus.Created },
+                new Marka { Id = 3, Ad = "Pfizer", CreatedDate = baseDate, Status = DataStatus.Created },
+                new Marka { Id = 4, Ad = "Roche", CreatedDate = baseDate, Status = DataStatus.Created }
+            );
+            
+            // Demo Sürücü
+            modelBuilder.Entity<Surucu>().HasData(
+                new Surucu { 
+                    Id = 1, 
+                    AdSoyad = "Demo Sürücü", 
+                    Telefon = "05551234567",
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
+            
+            // Demo Eczaneler
+            modelBuilder.Entity<Eczane>().HasData(
+                new Eczane { 
+                    Id = 1, 
+                    EczaneAdi = "Sağlık Eczanesi", 
+                    SahipAdSoyad = "Ahmet Yılmaz", 
+                    Adres = "Bağdat Caddesi No:123, Kadıköy", 
+                    Telefon = "02161234567", 
+                    Bakiye = 5000, 
+                    IlceId = 1, 
+                    TicketAdet = 10, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Eczane { 
+                    Id = 2, 
+                    EczaneAdi = "Hayat Eczanesi", 
+                    SahipAdSoyad = "Mehmet Demir", 
+                    Adres = "Barbaros Bulvarı No:45, Beşiktaş", 
+                    Telefon = "02122345678", 
+                    Bakiye = 7500, 
+                    IlceId = 2, 
+                    TicketAdet = 15, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Eczane { 
+                    Id = 3, 
+                    EczaneAdi = "Merkez Eczanesi", 
+                    SahipAdSoyad = "Ayşe Kaya", 
+                    Adres = "Halaskargazi Caddesi No:78, Şişli", 
+                    Telefon = "02123456789", 
+                    Bakiye = 3000, 
+                    IlceId = 3, 
+                    TicketAdet = 5, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Eczane { 
+                    Id = 4, 
+                    EczaneAdi = "Şifa Eczanesi", 
+                    SahipAdSoyad = "Fatma Şahin", 
+                    Adres = "Mimar Sinan Caddesi No:12, Üsküdar", 
+                    Telefon = "02164567890", 
+                    Bakiye = 4500, 
+                    IlceId = 4, 
+                    TicketAdet = 8, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Eczane { 
+                    Id = 5, 
+                    EczaneAdi = "İstiklal Eczanesi", 
+                    SahipAdSoyad = "Ali Öztürk", 
+                    Adres = "İstiklal Caddesi No:56, Beyoğlu", 
+                    Telefon = "02125678901", 
+                    Bakiye = 6000, 
+                    IlceId = 5, 
+                    TicketAdet = 12, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
+            
+            // Demo Tedarikçi
+            modelBuilder.Entity<Tedarikci>().HasData(
+                new Tedarikci { 
+                    Id = 1, 
+                    Ad = "MedPharma", 
+                    Adres = "Organize Sanayi Bölgesi, 34555 İstanbul", 
+                    Telefon = "02163334444", 
+                    EPosta = "info@medpharma.com", 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
+            
+            // Demo Ürünler
+            modelBuilder.Entity<Urun>().HasData(
+                new Urun { 
+                    Id = 1, 
+                    Ad = "Aspirin", 
+                    PiyasaFiyati = 25.50M, 
+                    UrunResim = "aspirin.jpg", 
+                    MarkaId = 2, 
+                    KategoriId = 1, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Urun { 
+                    Id = 2, 
+                    Ad = "Amoksisilin", 
+                    PiyasaFiyati = 45.75M, 
+                    UrunResim = "amoksisilin.jpg", 
+                    MarkaId = 3, 
+                    KategoriId = 2, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Urun { 
+                    Id = 3, 
+                    Ad = "Multivitamin", 
+                    PiyasaFiyati = 60.00M, 
+                    UrunResim = "multivitamin.jpg", 
+                    MarkaId = 1, 
+                    KategoriId = 3, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
+            
+            // Demo İhaleler
+            modelBuilder.Entity<Ihale>().HasData(
+                new Ihale { 
+                    Id = 1, 
+                    UrunId = 1, 
+                    TedarikciId = 1, 
+                    HedefMiktar = 1000, 
+                    UrunIhaleFiyati = 20.00M, 
+                    PiyasaFiyati = 25.50M, 
+                    BaslangicTarihi = new DateTime(2023, 1, 10), 
+                    KapanisTarihi = new DateTime(2023, 1, 15),
+                    BitisTarihi = new DateTime(2023, 1, 20), 
+                    MinimumKatilim = 5,
+                    MaksimumMiktar = 200,
+                    Durum = IhaleDurum.Tamamlandi,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Ihale { 
+                    Id = 2, 
+                    UrunId = 2, 
+                    TedarikciId = 1, 
+                    HedefMiktar = 500, 
+                    UrunIhaleFiyati = 40.00M, 
+                    PiyasaFiyati = 45.75M, 
+                    BaslangicTarihi = new DateTime(2023, 1, 15), 
+                    KapanisTarihi = new DateTime(2023, 1, 22),
+                    BitisTarihi = new DateTime(2023, 1, 25), 
+                    MinimumKatilim = 3,
+                    MaksimumMiktar = 150,
+                    Durum = IhaleDurum.Aktif,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Ihale { 
+                    Id = 3, 
+                    UrunId = 3, 
+                    TedarikciId = 1, 
+                    HedefMiktar = 800, 
+                    UrunIhaleFiyati = 55.00M, 
+                    PiyasaFiyati = 60.00M, 
+                    BaslangicTarihi = new DateTime(2023, 1, 12), 
+                    KapanisTarihi = new DateTime(2023, 1, 17),
+                    BitisTarihi = new DateTime(2023, 1, 19), 
+                    MinimumKatilim = 4,
+                    MaksimumMiktar = 180,
+                    Durum = IhaleDurum.Tamamlandi,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
+            
+            // İhale İlçeleri
+            modelBuilder.Entity<IhaleIlce>().HasData(
+                // İhale 1 için ilçeler
+                new IhaleIlce { Id = 1, IhaleId = 1, IlceId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
+                new IhaleIlce { Id = 2, IhaleId = 1, IlceId = 2, CreatedDate = baseDate, Status = DataStatus.Created },
+                new IhaleIlce { Id = 3, IhaleId = 1, IlceId = 3, CreatedDate = baseDate, Status = DataStatus.Created },
+                
+                // İhale 2 için ilçeler
+                new IhaleIlce { Id = 4, IhaleId = 2, IlceId = 3, CreatedDate = baseDate, Status = DataStatus.Created },
+                new IhaleIlce { Id = 5, IhaleId = 2, IlceId = 4, CreatedDate = baseDate, Status = DataStatus.Created },
+                
+                // İhale 3 için ilçeler
+                new IhaleIlce { Id = 6, IhaleId = 3, IlceId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
+                new IhaleIlce { Id = 7, IhaleId = 3, IlceId = 5, CreatedDate = baseDate, Status = DataStatus.Created }
+            );
+            
+            // İhale Katılımları
+            modelBuilder.Entity<IhaleKatilim>().HasData(
+                // İhale 1 için katılımlar
+                new IhaleKatilim { 
+                    Id = 1, 
+                    IhaleId = 1, 
+                    EczaneId = 1, 
+                    TalepMiktar = 200,
+                    Durum = IhaleKatilimDurum.Onaylandi,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new IhaleKatilim { 
+                    Id = 2, 
+                    IhaleId = 1, 
+                    EczaneId = 2, 
+                    TalepMiktar = 150,
+                    Durum = IhaleKatilimDurum.Onaylandi,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                
+                // İhale 3 için katılımlar
+                new IhaleKatilim { 
+                    Id = 3, 
+                    IhaleId = 3, 
+                    EczaneId = 1, 
+                    TalepMiktar = 100,
+                    Durum = IhaleKatilimDurum.Onaylandi,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new IhaleKatilim { 
+                    Id = 4, 
+                    IhaleId = 3, 
+                    EczaneId = 5, 
+                    TalepMiktar = 120,
+                    Durum = IhaleKatilimDurum.Onaylandi,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
+            
+            // Teslimatlar
+            modelBuilder.Entity<Teslimat>().HasData(
+                // İhale 1'in teslimatları
+                new Teslimat { 
+                    Id = 1, 
+                    IhaleKatilimId = 1, 
+                    SurucuId = 1, 
+                    TeslimatTarihi = new DateTime(2023, 1, 21), 
+                    OlusturulmaTarihi = new DateTime(2023, 1, 18),
+                    TeslimEdildiMi = false,
+                    Durum = TeslimatDurum.Hazirlaniyor, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Teslimat { 
+                    Id = 2, 
+                    IhaleKatilimId = 2, 
+                    SurucuId = 1, 
+                    TeslimatTarihi = new DateTime(2023, 1, 21), 
+                    OlusturulmaTarihi = new DateTime(2023, 1, 18),
+                    TeslimEdildiMi = false,
+                    Durum = TeslimatDurum.Hazirlaniyor, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                
+                // İhale 3'ün teslimatları
+                new Teslimat { 
+                    Id = 3, 
+                    IhaleKatilimId = 3, 
+                    SurucuId = 1, 
+                    TeslimatTarihi = new DateTime(2023, 1, 22), 
+                    OlusturulmaTarihi = new DateTime(2023, 1, 19),
+                    TeslimEdildiMi = false,
+                    Durum = TeslimatDurum.Hazirlaniyor, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Teslimat { 
+                    Id = 4, 
+                    IhaleKatilimId = 4, 
+                    SurucuId = 1, 
+                    TeslimatTarihi = new DateTime(2023, 1, 22), 
+                    OlusturulmaTarihi = new DateTime(2023, 1, 19),
+                    TeslimEdildiMi = false,
+                    Durum = TeslimatDurum.Hazirlaniyor, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
+            
+            // Demo sürücü için bölge atamaları
+            modelBuilder.Entity<SurucuBolgeAtama>().HasData(
+                new SurucuBolgeAtama { 
+                    Id = 1, 
+                    SurucuId = 1, 
+                    IlceId = 1, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new SurucuBolgeAtama { 
+                    Id = 2, 
+                    SurucuId = 1, 
+                    IlceId = 2, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new SurucuBolgeAtama { 
+                    Id = 3, 
+                    SurucuId = 1, 
+                    IlceId = 3, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new SurucuBolgeAtama { 
+                    Id = 4, 
+                    SurucuId = 1, 
+                    IlceId = 4, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new SurucuBolgeAtama { 
+                    Id = 5, 
+                    SurucuId = 1, 
+                    IlceId = 5, 
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
         }
     }
 }

@@ -12,13 +12,13 @@ namespace PharmaCollectV1.UI
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Servis kayıtları
             builder.Services.AddControllersWithViews();
-            
+
             // Katman servislerini kaydet
             builder.Services.AddBusinessLayer(builder.Configuration);
             builder.Services.AddInfrastructureServices(builder.Configuration);
@@ -32,7 +32,6 @@ namespace PharmaCollectV1.UI
                 app.UseHsts();
             }
 
-            // Middleware pipeline
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
@@ -40,18 +39,17 @@ namespace PharmaCollectV1.UI
 
             app.UseAuthorization();
 
-            // Areas routing (Sürücü paneli)
+            // Alan adı (Area) yapılandırması
             app.MapControllerRoute(
                 name: "areas",
-                pattern: "{area:exists}/{controller=AnaSayfa}/{action=AnaSayfa/Index}/{id?}");
+                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
-            // Default routing
+            // Varsayılan rota
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
-            // Web uygulamasını başlat
-            app.Run();
+            await app.RunAsync();
         }
     }
 }
