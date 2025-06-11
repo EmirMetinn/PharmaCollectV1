@@ -1,0 +1,61 @@
+﻿@model List<PharmaCollectV1.BL.DTOs.IhaleDTO>
+
+@{
+    ViewData["Title"] = "Katılabileceği İhaleler";
+}
+
+<h2 class="mb-4">Katılabileceğiniz İhaleler</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (Model.Any())
+{
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Ürün</th>
+                <th>Hedef Miktar</th>
+                <th>Piyasa Fiyatı</th>
+                <th>İhale Fiyatı</th>
+                <th>Başlangıç Tarihi</th>
+                <th>Bitiş Tarihi</th>
+                <th>Tedarikçi</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ihale in Model)
+            {
+                <tr>
+                    <td>@ihale.UrunAdi</td>
+                    <td>@ihale.HedefMiktar</td>
+                    <td>@ihale.PiyasaFiyati ₺</td>
+                    <td>@ihale.UrunIhaleFiyati ₺</td>
+                    <td>@ihale.BaslangicTarihi.ToShortDateString()</td>
+                    <td>@ihale.BitisTarihi.ToShortDateString()</td>
+                    <td>@ihale.TedarikciAdi</td>
+                    <td>
+                        <form asp-action="IhaleyeKatil" asp-controller="EczaneController" asp-area="Eczane" method="post">
+                            <input type="hidden" name="ihaleId" value="@ihale.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">Katıl</button>
+                        </form>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        Şu anda katılabileceğiniz ihale bulunmamaktadır.
+    </div>
+}

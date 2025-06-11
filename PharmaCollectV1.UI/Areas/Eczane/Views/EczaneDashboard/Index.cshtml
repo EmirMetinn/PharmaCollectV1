@@ -1,0 +1,47 @@
+﻿@model PharmaCollectV1.UI.Models.ViewModels.EczaneDashboardViewModel
+
+@{
+    ViewData["Title"] = "Eczane Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Eczane Paneli</h2>
+
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-primary">
+                <div class="card-body text-primary">
+                    <h5 class="card-title">Katılabileceği İhale</h5>
+                    <p class="card-text fs-4">@Model.KatilabilecegiIhaleSayisi</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-warning">
+                <div class="card-body text-warning">
+                    <h5 class="card-title">Toplam Ticket</h5>
+                    <p class="card-text fs-4">@Model.TicketAdet</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-success">
+                <div class="card-body text-success">
+                    <h5 class="card-title">Bakiye</h5>
+                    <p class="card-text fs-4">@($"{Model.Bakiye} ₺")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-dark">
+                <div class="card-body text-dark">
+                    <h5 class="card-title">Eczane</h5>
+                    <p class="card-text fs-5">@Model.EczaneAdi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

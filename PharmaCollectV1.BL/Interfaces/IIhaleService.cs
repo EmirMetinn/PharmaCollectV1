@@ -13,8 +13,6 @@ namespace PharmaCollectV1.BL.Interfaces
         Task UpdateAsync(IhaleDTO dto);
         Task DeleteAsync(IhaleDTO dto);
         Task<List<IhaleDTO>> GetSurucuyeAtanmisIhaleleriAsync(int surucuId);
-        
-        
 
     }
 } 

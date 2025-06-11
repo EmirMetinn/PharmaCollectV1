@@ -1,0 +1,62 @@
+﻿@model PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel
+
+@{
+    ViewData["Title"] = "Eczane Düzenle";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="EczaneAdi"></label>
+        <input asp-for="EczaneAdi" class="form-control" />
+        <span asp-validation-for="EczaneAdi" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SahipAdSoyad"></label>
+        <input asp-for="SahipAdSoyad" class="form-control" />
+        <span asp-validation-for="SahipAdSoyad" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Adres"></label>
+        <textarea asp-for="Adres" class="form-control"></textarea>
+        <span asp-validation-for="Adres" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Telefon"></label>
+        <input asp-for="Telefon" class="form-control" />
+        <span asp-validation-for="Telefon" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TicketAdet"></label>
+        <input asp-for="TicketAdet" class="form-control" />
+        <span asp-validation-for="TicketAdet" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Bakiye"></label>
+        <input asp-for="Bakiye" class="form-control" />
+        <span asp-validation-for="Bakiye" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IlceId"></label>
+        <select asp-for="IlceId" class="form-control" asp-items="Model.Ilceler"></select>
+        <span asp-validation-for="IlceId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Güncelle</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

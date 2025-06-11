@@ -1,0 +1,51 @@
+﻿@model PharmaCollectV1.UI.Models.ViewModels.KarHesaplamaViewModel
+
+@{
+    ViewData["Title"] = "Kar Hesaplama";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Kar Hesaplama Aracı</h2>
+
+    <form asp-action="Index" method="post">
+        <div class="mb-3">
+            <label asp-for="UrunAdi" class="form-label"></label>
+            <input asp-for="UrunAdi" class="form-control" />
+            <span asp-validation-for="UrunAdi" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Adet" class="form-label"></label>
+            <input asp-for="Adet" class="form-control" />
+            <span asp-validation-for="Adet" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IhaleFiyati" class="form-label"></label>
+            <input asp-for="IhaleFiyati" class="form-control" />
+            <span asp-validation-for="IhaleFiyati" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PiyasaFiyati" class="form-label"></label>
+            <input asp-for="PiyasaFiyati" class="form-control" />
+            <span asp-validation-for="PiyasaFiyati" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kar Hesapla</button>
+    </form>
+
+    @if (Model.ToplamKar.HasValue)
+    {
+        <div class="alert alert-success mt-4">
+            Toplam Kar: <strong>@Model.ToplamKar.Value.ToString("C2")</strong>
+        </div>
+    }
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

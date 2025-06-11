@@ -1,0 +1,28 @@
+﻿@model PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel
+
+@{
+    ViewData["Title"] = "Eczane Sil";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h4>Silmek istediğinizden emin misiniz?</h4>
+
+<div class="border p-3 mt-3">
+    <dl class="row">
+        <dt class="col-sm-3">Eczane Adı</dt>
+        <dd class="col-sm-9">@Model.EczaneAdi</dd>
+
+        <dt class="col-sm-3">Eczane Sahibi</dt>
+        <dd class="col-sm-9">@Model.SahipAdSoyad</dd>
+
+        <dt class="col-sm-3">Telefon</dt>
+        <dd class="col-sm-9">@Model.Telefon</dd>
+    </dl>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Sil</button>
+        <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

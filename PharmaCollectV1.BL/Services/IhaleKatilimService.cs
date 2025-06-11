@@ -4,6 +4,10 @@ using PharmaCollectV1.BL.Interfaces;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -12,6 +16,7 @@ namespace PharmaCollectV1.BL.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IRepository<IhaleKatilim> _ihaleKatilimRepository;
+
         public IhaleKatilimService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
@@ -33,17 +38,17 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<IhaleKatilimDTO>> GetByIhaleIdAsync(int ihaleId)
         {
-            var entities = await _ihaleKatilimRepository.GetById(ihaleId);
-            return _mapper.Map<List<IhaleKatilimDTO>>(entities);
+            var query = await _ihaleKatilimRepository.GetAll();
+            var filtered = query.Where(x => x.IhaleId == ihaleId).ToList();
+            return _mapper.Map<List<IhaleKatilimDTO>>(filtered);
         }
 
         public async Task<List<IhaleKatilimDTO>> GetByEczaneIdAsync(int eczaneId)
         {
-            var entities = await _ihaleKatilimRepository.GetById(eczaneId);
-            return _mapper.Map<List<IhaleKatilimDTO>>(entities);
+            var query = await _ihaleKatilimRepository.GetAll();
+            var filtered = query.Where(x => x.EczaneId == eczaneId).ToList();
+            return _mapper.Map<List<IhaleKatilimDTO>>(filtered);
         }
-
-
 
         public async Task AddAsync(IhaleKatilimDTO dto)
         {
@@ -55,7 +60,6 @@ namespace PharmaCollectV1.BL.Services
         public async Task UpdateAsync(IhaleKatilimDTO dto)
         {
             var entity = _mapper.Map<IhaleKatilim>(dto);
-
             if (entity == null)
                 throw new Exception("İhale Katılımı bulunamadı");
 
@@ -70,6 +74,17 @@ namespace PharmaCollectV1.BL.Services
             await _unitOfWork.SaveAsync();
         }
 
+        // ✅ Yeni metod: Eczane ihaleye katılır
+        public async Task IhaleyeKatilAsync(int eczaneId, int ihaleId)
+        {
+            var yeniKatilim = new IhaleKatilim
+            {
+                EczaneId = eczaneId,
+                IhaleId = ihaleId
+            };
 
+            _ihaleKatilimRepository.Add(yeniKatilim);
+            await _unitOfWork.SaveAsync();
+        }
     }
-} 
+}

@@ -1,0 +1,36 @@
+﻿@model List<PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel>
+
+@{
+    ViewData["Title"] = "Eczaneler";
+}
+
+<h2>Eczaneler</h2>
+
+<a asp-action="Create" class="btn btn-primary">Yeni Eczane Ekle</a>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Eczane Adı</th>
+            <th>Sahibi</th>
+            <th>Adres</th>
+            <th>Telefon</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EczaneAdi</td>
+                <td>@item.SahipAdSoyad</td>
+                <td>@item.Adres</td>
+                <td>@item.Telefon</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

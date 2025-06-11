@@ -45,10 +45,16 @@ namespace PharmaCollectV1.UI
                 name: "areas",
                 pattern: "{area:exists}/{controller=AnaSayfa}/{action=AnaSayfa/Index}/{id?}");
 
+
             // Default routing
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+
 
             // Web uygulamasını başlat
             app.Run();

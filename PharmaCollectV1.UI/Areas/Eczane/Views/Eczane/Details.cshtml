@@ -1,0 +1,35 @@
+﻿@model PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel
+
+@{
+    ViewData["Title"] = "Eczane Detayları";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="border p-3 mt-3">
+    <dl class="row">
+        <dt class="col-sm-3">Eczane Adı</dt>
+        <dd class="col-sm-9">@Model.EczaneAdi</dd>
+
+        <dt class="col-sm-3">Sahibi</dt>
+        <dd class="col-sm-9">@Model.SahipAdSoyad</dd>
+
+        <dt class="col-sm-3">Adres</dt>
+        <dd class="col-sm-9">@Model.Adres</dd>
+
+        <dt class="col-sm-3">Telefon</dt>
+        <dd class="col-sm-9">@Model.Telefon</dd>
+
+        <dt class="col-sm-3">Ticket Adedi</dt>
+        <dd class="col-sm-9">@Model.TicketAdet</dd>
+
+        <dt class="col-sm-3">Bakiye</dt>
+        <dd class="col-sm-9">@Model.Bakiye ₺</dd>
+
+        <dt class="col-sm-3">İlçe</dt>
+        <dd class="col-sm-9">@Model.IlceId</dd>
+    </dl>
+
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+    <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+</div>

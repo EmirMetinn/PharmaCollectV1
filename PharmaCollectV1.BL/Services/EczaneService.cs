@@ -61,5 +61,41 @@ namespace PharmaCollectV1.BL.Services
             await _unitOfWork.SaveAsync();
 
         }
+        public async Task<int> GetAktifIhaleSayisiAsync(int eczaneId)
+        {
+            var repo = _unitOfWork.GetRepository<IhaleKatilim>();
+            var query = await repo.GetAll(); // IQueryable<IhaleKatilim>
+
+            return query
+                .Where(x => x.EczaneId == eczaneId && x.Ihale.BitisTarihi > DateTime.Now)
+                .Count();
+        }
+
+
+        public async Task<int> GetBekleyenKatilimSayisiAsync(int eczaneId)
+        {
+            var repo = _unitOfWork.GetRepository<IhaleKatilim>();
+            var query = await repo.GetAll();
+
+            return query
+                .Where(x => x.EczaneId == eczaneId && x.Ihale.BitisTarihi > DateTime.Now && !x.Teslimatlar.Any())
+                .Count();
+        }
+
+
+        public async Task<int> GetTicketSayisiAsync(int eczaneId)
+        {
+            var eczane = await _eczaneRepository.GetById(eczaneId);
+            return eczane?.TicketAdet ?? 0;
+        }
+
+        public async Task<decimal> GetToplamKazancAsync(int eczaneId)
+        {
+            var bakiyeRepo = _unitOfWork.GetRepository<BakiyeIslem>();
+            var liste = await bakiyeRepo.GetAll();
+            var filtered = liste.Where(x => x.EczaneId == eczaneId).ToList();
+            return filtered.Sum(x => x.Tutar);
+        }
+
     }
 }

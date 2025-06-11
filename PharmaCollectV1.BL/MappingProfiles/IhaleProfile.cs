@@ -14,7 +14,8 @@ namespace PharmaCollectV1.BL.MappingProfiles
                 .ForMember(dest => dest.UrunAdi, opt => opt.MapFrom(src => src.Urun.Ad))
                 .ForMember(dest => dest.TedarikciAdi, opt => opt.MapFrom(src => src.Tedarikci.Ad))
                 .ForMember(dest => dest.KatilimciEczaneler, opt => opt.MapFrom(src => src.Katilimlar.Select(k => k.Eczane.EczaneAdi).ToList()))
-                .ForMember(dest => dest.IhaleIlceler, opt => opt.MapFrom(src => src.IhaleIlceler.Select(i => i.Ilce.Ad).ToList()));
+                .ForMember(dest => dest.IlceIdList, opt => opt.MapFrom(src => src.IhaleIlceler.Select(ii => ii.IlceId).ToList()));
+
         }
     }
 } 

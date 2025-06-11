@@ -11,6 +11,7 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -22,6 +23,8 @@
 	<ItemGroup>
 		<Folder Include="Areas\Admin\Controllers\" />
 		<Folder Include="Areas\Admin\Views\" />
+		<Folder Include="Areas\Eczane\Data\" />
+		<Folder Include="Areas\Eczane\Models\" />
 		<Folder Include="wwwroot\assets\img\" />
 	</ItemGroup>
 
