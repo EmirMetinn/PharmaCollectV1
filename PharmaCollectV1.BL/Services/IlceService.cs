@@ -7,6 +7,7 @@ using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -46,7 +47,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<Ilce>(dto);
 
             if (entity == null)
-                throw new Exception("Ýlçe bulunamadý");
+                throw new Exception("ï¿½lï¿½e bulunamadï¿½");
 
             _ilceRepository.Update(entity);
             await _unitOfWork.SaveAsync();
@@ -65,6 +66,11 @@ namespace PharmaCollectV1.BL.Services
             return _mapper.Map<List<IlceDTO>>(list);
         }
 
-
+        public async Task<IlceDTO> GetByNameAndIlIdAsync(string ilceAdi, int ilId)
+        {
+            var entity = (await _ilceRepository.GetAll())
+                .FirstOrDefault(x => x.Ad.ToLower().Trim() == ilceAdi.ToLower().Trim() && x.IlId == ilId);
+            return _mapper.Map<IlceDTO>(entity);
+        }
     }
 } 

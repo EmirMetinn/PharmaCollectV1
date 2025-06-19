@@ -1,0 +1,22 @@
+﻿@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Erişim Engellendi";
+}
+
+<section class="d-flex align-items-center justify-content-center" style="min-height: 70vh; background: #f6fcfe;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-shield-lock display-1 text-danger mb-4"></i>
+                        <h1 class="h2 mb-3 text-danger">Erişim Engellendi</h1>
+                        <p class="mb-4">Bu sayfaya erişim yetkiniz bulunmamaktadır.<br>Yetkili olduğunuz bir hesapla giriş yapmayı deneyin veya ana sayfaya dönün.</p>
+                        <a href="/" class="btn btn-primary"><i class="bi bi-house-door"></i> Ana Sayfa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

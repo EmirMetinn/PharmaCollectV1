@@ -10,6 +10,8 @@ using PharmaCollectV1.DAL.Repositories;
 using PharmaCollectV1.DAL.Context;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.UnitOfWork;
+using Microsoft.AspNetCore.Identity;
+using AutoMapper;
 
 namespace PharmaCollectV1.BL
 {
@@ -30,7 +32,13 @@ namespace PharmaCollectV1.BL
             services.AddScoped<ISistemLogService, SistemLogService>();
             services.AddScoped<IIhaleIlceService, IhaleIlceService>();
             services.AddScoped<IOdemeGecmisiService, OdemeGecmisiService>();
-            services.AddScoped<ISurucuService, SurucuService>();
+            services.AddScoped<ISurucuService, SurucuService>(provider =>
+            {
+                var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
+                var mapper = provider.GetRequiredService<IMapper>();
+                var userManager = provider.GetRequiredService<UserManager<IdentityUser>>();
+                return new SurucuService(unitOfWork, mapper, userManager);
+            });
             services.AddScoped<IIhaleKatilimService, IhaleKatilimService>();
             services.AddScoped<IKategoriService, KategoriService>();
             services.AddScoped<IMarkaService, MarkaService>();

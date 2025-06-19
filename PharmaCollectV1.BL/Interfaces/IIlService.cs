@@ -11,6 +11,7 @@ namespace PharmaCollectV1.BL.Interfaces
         Task AddAsync(IlDTO dto);
         Task UpdateAsync(IlDTO dto);
         Task DeleteAsync(IlDTO dto);
+        Task<IlDTO> GetByNameAsync(string ilAdi);
         
         
 

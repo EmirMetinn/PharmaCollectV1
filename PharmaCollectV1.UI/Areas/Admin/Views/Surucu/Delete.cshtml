@@ -1,0 +1,14 @@
+@model PharmaCollectV1.BL.DTOs.SurucuDTO
+@{
+    ViewData["Title"] = "Sürücü Sil";
+}
+<h2>Sürücüyü Sil</h2>
+<div class="alert alert-warning">
+    <strong>@Model.AdSoyad</strong> adlı sürücüyü silmek istediğinize emin misiniz?<br />
+    Telefon: @Model.Telefon
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">İptal</a>
+</form> 

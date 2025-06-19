@@ -13,7 +13,8 @@ namespace PharmaCollectV1.BL.MappingProfiles
             CreateMap<EczaneDTO, Eczane>()
                 .ReverseMap()
                 .ForMember(dest => dest.IlceAdi, opt => opt.MapFrom(src => src.Ilce.Ad))
-                .ForMember(dest => dest.IlAdi, opt => opt.MapFrom(src => src.Ilce.Il.Ad));
+                .ForMember(dest => dest.IlAdi, opt => opt.MapFrom(src => src.Ilce.Il.Ad))
+                .ForMember(dest => dest.KullaniciId, opt => opt.MapFrom(src => src.KullaniciId));
                 
         }
     }

@@ -11,7 +11,7 @@ namespace PharmaCollectV1.BL.Interfaces
         Task<SurucuDTO> GetByIdAsync(int id);
         Task AddAsync(SurucuDTO dto);
         Task UpdateAsync(SurucuDTO dto);
-        Task DeleteAsync(SurucuDTO dto);
+        Task DeleteAsync(int id);
         
       
         

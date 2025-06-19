@@ -8,6 +8,7 @@ using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -60,6 +61,38 @@ namespace PharmaCollectV1.BL.Services
             _eczaneRepository.Delete(entity);
             await _unitOfWork.SaveAsync();
 
+        }
+
+        public async Task<EczaneDTO> GetByKullaniciIdAsync(string kullaniciId)
+        {
+            var entity = (await _eczaneRepository.GetAll()).FirstOrDefault(x => x.KullaniciId == kullaniciId);
+            if (entity == null)
+                return null;
+            return _mapper.Map<EczaneDTO>(entity);
+        }
+
+        public async Task<List<EczaneDTO>> GetPendingBasvurularAsync()
+        {
+            var list = await _eczaneRepository.GetAll();
+            var pending = list.Where(e => !e.OnaylandiMi).ToList();
+            return _mapper.Map<List<EczaneDTO>>(pending);
+        }
+
+        public async Task OnaylaAsync(int id)
+        {
+            var entity = await _eczaneRepository.GetById(id);
+            if (entity == null) throw new System.Exception("Eczane bulunamadı");
+            entity.OnaylandiMi = true;
+            _eczaneRepository.Update(entity);
+            await _unitOfWork.SaveAsync();
+        }
+
+        public async Task ReddetAsync(int id)
+        {
+            var entity = await _eczaneRepository.GetById(id);
+            if (entity == null) throw new System.Exception("Eczane bulunamadı");
+            _eczaneRepository.Delete(entity);
+            await _unitOfWork.SaveAsync();
         }
     }
 }

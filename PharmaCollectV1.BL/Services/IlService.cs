@@ -48,7 +48,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<Il>(dto);
 
             if (entity == null)
-                throw new Exception("Ýl bulunamadý");
+                throw new Exception("ï¿½l bulunamadï¿½");
 
             _ilRepository.Update(entity);
             await _unitOfWork.SaveAsync();
@@ -61,6 +61,10 @@ namespace PharmaCollectV1.BL.Services
             await _unitOfWork.SaveAsync();
         }
 
-
+        public async Task<IlDTO> GetByNameAsync(string ilAdi)
+        {
+            var entity = (await _ilRepository.GetAll()).FirstOrDefault(x => x.Ad == ilAdi);
+            return _mapper.Map<IlDTO>(entity);
+        }
     }
 } 

@@ -9,7 +9,7 @@ namespace PharmaCollectV1.BL.DTOs
         public string Telefon { get; set; }
         
         // Foreign Key
-        public int KullaniciId { get; set; }
+        public string KullaniciId { get; set; }
         
         // Sadece düz metin navigation adları
         public string EPosta { get; set; }

@@ -7,6 +7,7 @@ using PharmaCollectV1.DAL.Repositories;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.BL;
 using PharmaCollectV1.Infrastructure;
+using Microsoft.AspNetCore.Identity;
 
 namespace PharmaCollectV1.UI
 {
@@ -23,6 +24,17 @@ namespace PharmaCollectV1.UI
             builder.Services.AddBusinessLayer(builder.Configuration);
             builder.Services.AddInfrastructureServices(builder.Configuration);
 
+            // Identity servislerini ekle
+            builder.Services.AddDbContext<PharmaCollectDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+            {
+                options.SignIn.RequireConfirmedAccount = false;
+                options.User.RequireUniqueEmail = true;
+            })
+            .AddRoles<IdentityRole>()
+            .AddEntityFrameworkStores<PharmaCollectDbContext>();
+
             var app = builder.Build();
 
             // Hata yönetimi
@@ -37,6 +49,7 @@ namespace PharmaCollectV1.UI
 
             app.UseRouting();
 
+            app.UseAuthentication(); // Identity için gerekli
             app.UseAuthorization();
 
             // Alan adı (Area) yapılandırması
@@ -49,7 +62,29 @@ namespace PharmaCollectV1.UI
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllers();
+                endpoints.MapRazorPages(); // Razor Pages erişimi için gerekli
+            });
+
+            await CreateRolesAsync(app);
             await app.RunAsync();
+        }
+
+        // Roller otomatik oluşturulsun
+        private static async Task CreateRolesAsync(IHost appHost)
+        {
+            using var scope = appHost.Services.CreateScope();
+            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            string[] roles = { "Admin", "Eczane", "Sürücü" };
+            foreach (var role in roles)
+            {
+                if (!await roleManager.RoleExistsAsync(role))
+                {
+                    await roleManager.CreateAsync(new IdentityRole(role));
+                }
+            }
         }
     }
 }
