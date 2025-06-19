@@ -1,0 +1,161 @@
+@model PharmaCollectV1.UI.Models.ViewModels.AdminBildirimViewModel
+
+@{
+    ViewData["Title"] = "Bildirim Gönder";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>
+                    <i class="fas fa-bell"></i> Eczanelere Bildirim Gönder
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-paper-plane"></i> Yeni Bildirim
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="BildirimGonder" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Baslik" class="form-label"></label>
+                            <input asp-for="Baslik" class="form-control" placeholder="Bildirim başlığını giriniz..." />
+                            <span asp-validation-for="Baslik" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Icerik" class="form-label"></label>
+                            <textarea asp-for="Icerik" class="form-control" rows="5" 
+                                      placeholder="Bildirim içeriğini giriniz..."></textarea>
+                            <span asp-validation-for="Icerik" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="card border-info">
+                                <div class="card-header bg-light">
+                                    <h6 class="mb-0">Alıcı Seçimi</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-check mb-3">
+                                        <input asp-for="TumEczaneler" class="form-check-input" type="checkbox" id="tumEczaneler">
+                                        <label asp-for="TumEczaneler" class="form-check-label" for="tumEczaneler">
+                                            <strong>Tüm Eczanelere Gönder</strong>
+                                        </label>
+                                    </div>
+
+                                    <div id="eczaneSecimi" style="display: none;">
+                                        <label asp-for="SeciliEczaneId" class="form-label"></label>
+                                        <select asp-for="SeciliEczaneId" asp-items="Model.Eczaneler" class="form-select">
+                                            <option value="">-- Eczane Seçiniz --</option>
+                                        </select>
+                                        <span asp-validation-for="SeciliEczaneId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>Bilgi:</strong> Gönderdiğiniz bildirim eczanelere anlık (canlı) olarak ulaşacak ve bildirim panellerinde görünecektir.
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Bildirimi Gönder
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            // Auto-hide alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+
+            // Checkbox durumuna göre eczane seçimi göster/gizle
+            $('#tumEczaneler').change(function() {
+                if ($(this).is(':checked')) {
+                    $('#eczaneSecimi').slideUp();
+                    $('#SeciliEczaneId').val('');
+                } else {
+                    $('#eczaneSecimi').slideDown();
+                }
+            });
+
+            // Sayfa yüklendiğinde durumu kontrol et
+            if ($('#tumEczaneler').is(':checked')) {
+                $('#eczaneSecimi').hide();
+            } else {
+                $('#eczaneSecimi').show();
+            }
+
+            // Form validation
+            $('form').on('submit', function(e) {
+                var isValid = true;
+                
+                // Başlık kontrolü
+                if ($('#Baslik').val().trim() === '') {
+                    isValid = false;
+                    $('#Baslik').addClass('is-invalid');
+                } else {
+                    $('#Baslik').removeClass('is-invalid');
+                }
+                
+                // İçerik kontrolü
+                if ($('#Icerik').val().trim() === '') {
+                    isValid = false;
+                    $('#Icerik').addClass('is-invalid');
+                } else {
+                    $('#Icerik').removeClass('is-invalid');
+                }
+
+                // Alıcı kontrolü
+                if (!$('#tumEczaneler').is(':checked') && !$('#SeciliEczaneId').val()) {
+                    isValid = false;
+                    $('#SeciliEczaneId').addClass('is-invalid');
+                    $('.alert-danger').remove();
+                    $('.card-body').prepend('<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> Lütfen bir eczane seçin veya tüm eczanelere gönder seçeneğini işaretleyin.</div>');
+                } else {
+                    $('#SeciliEczaneId').removeClass('is-invalid');
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+} 

@@ -75,12 +75,13 @@ namespace PharmaCollectV1.BL.Services
         }
 
         // ✅ Yeni metod: Eczane ihaleye katılır
-        public async Task IhaleyeKatilAsync(int eczaneId, int ihaleId)
+        public async Task IhaleyeKatilAsync(int eczaneId, int ihaleId, int talepMiktar)
         {
             var yeniKatilim = new IhaleKatilim
             {
                 EczaneId = eczaneId,
-                IhaleId = ihaleId
+                IhaleId = ihaleId,
+                TalepMiktar = talepMiktar
             };
 
             _ihaleKatilimRepository.Add(yeniKatilim);

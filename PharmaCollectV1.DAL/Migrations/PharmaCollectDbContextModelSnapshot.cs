@@ -72,6 +72,50 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.ToTable("BakiyeIslem");
                 });
 
+            modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Bildirim", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Baslik")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EczaneId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Icerik")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("OkunduMu")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Tarih")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EczaneId");
+
+                    b.ToTable("Bildirimler");
+                });
+
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Eczane", b =>
                 {
                     b.Property<int>("Id")
@@ -100,6 +144,12 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<int>("IlceId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("PremiumBaslangic")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("PremiumBitis")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("SahipAdSoyad")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -117,11 +167,86 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("UyelikTipi")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IlceId");
 
                     b.ToTable("Eczane");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Adres = "Kadıköy Merkez",
+                            Bakiye = 1500.00m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Şifa Eczanesi",
+                            IlceId = 1,
+                            SahipAdSoyad = "Ahmet Yılmaz",
+                            Status = 1,
+                            Telefon = "0216-555-1001",
+                            TicketAdet = 50,
+                            UyelikTipi = "Standart"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Adres = "Beşiktaş Merkez",
+                            Bakiye = 2300.00m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Sağlık Eczanesi",
+                            IlceId = 2,
+                            SahipAdSoyad = "Fatma Kaya",
+                            Status = 1,
+                            Telefon = "0212-555-1002",
+                            TicketAdet = 75,
+                            UyelikTipi = "Standart"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Adres = "Çankaya Merkez",
+                            Bakiye = 980.00m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Hayat Eczanesi",
+                            IlceId = 4,
+                            SahipAdSoyad = "Mehmet Demir",
+                            Status = 1,
+                            Telefon = "0312-555-1003",
+                            TicketAdet = 30,
+                            UyelikTipi = "Standart"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Adres = "Konak Merkez",
+                            Bakiye = 1750.00m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Merkez Eczanesi",
+                            IlceId = 6,
+                            SahipAdSoyad = "Ayşe Öztürk",
+                            Status = 1,
+                            Telefon = "0232-555-1004",
+                            TicketAdet = 60,
+                            UyelikTipi = "Standart"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Adres = "Şişli Merkez",
+                            Bakiye = 1200.00m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Yeni Eczane",
+                            IlceId = 3,
+                            SahipAdSoyad = "Ali Çelik",
+                            Status = 1,
+                            Telefon = "0212-555-1005",
+                            TicketAdet = 40,
+                            UyelikTipi = "Standart"
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.EczaneTalep", b =>
@@ -260,6 +385,72 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("UrunId");
 
                     b.ToTable("Ihale");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BaslangicTarihi = new DateTime(2024, 6, 13, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            BitisTarihi = new DateTime(2024, 7, 3, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            HedefMiktar = 1000,
+                            KapanisTarihi = new DateTime(2024, 6, 28, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaksimumMiktar = 200,
+                            MinimumKatilim = 5,
+                            PiyasaFiyati = 45.50m,
+                            Status = 1,
+                            TedarikciId = 1,
+                            UrunId = 1,
+                            UrunIhaleFiyati = 40.00m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BaslangicTarihi = new DateTime(2024, 6, 14, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            BitisTarihi = new DateTime(2024, 7, 5, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            HedefMiktar = 2000,
+                            KapanisTarihi = new DateTime(2024, 6, 30, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaksimumMiktar = 300,
+                            MinimumKatilim = 10,
+                            PiyasaFiyati = 12.75m,
+                            Status = 1,
+                            TedarikciId = 2,
+                            UrunId = 2,
+                            UrunIhaleFiyati = 10.50m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BaslangicTarihi = new DateTime(2024, 6, 15, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            BitisTarihi = new DateTime(2024, 7, 6, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            HedefMiktar = 500,
+                            KapanisTarihi = new DateTime(2024, 7, 1, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaksimumMiktar = 100,
+                            MinimumKatilim = 3,
+                            PiyasaFiyati = 67.20m,
+                            Status = 1,
+                            TedarikciId = 1,
+                            UrunId = 3,
+                            UrunIhaleFiyati = 60.00m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            BaslangicTarihi = new DateTime(2024, 6, 11, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            BitisTarihi = new DateTime(2024, 7, 2, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            HedefMiktar = 1500,
+                            KapanisTarihi = new DateTime(2024, 6, 27, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaksimumMiktar = 250,
+                            MinimumKatilim = 8,
+                            PiyasaFiyati = 8.90m,
+                            Status = 1,
+                            TedarikciId = 3,
+                            UrunId = 4,
+                            UrunIhaleFiyati = 7.50m
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.IhaleIlce", b =>
@@ -295,6 +486,80 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("IlceId");
 
                     b.ToTable("IhaleIlce");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 1,
+                            IlceId = 1,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 1,
+                            IlceId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 1,
+                            IlceId = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 2,
+                            IlceId = 4,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 2,
+                            IlceId = 5,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 3,
+                            IlceId = 6,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 3,
+                            IlceId = 7,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 4,
+                            IlceId = 1,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IhaleId = 4,
+                            IlceId = 4,
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.IhaleKatilim", b =>
@@ -333,6 +598,71 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("IhaleId");
 
                     b.ToTable("IhaleKatilim");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 1,
+                            IhaleId = 1,
+                            Status = 1,
+                            TalepMiktar = 50
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 2,
+                            IhaleId = 1,
+                            Status = 1,
+                            TalepMiktar = 75
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 5,
+                            IhaleId = 1,
+                            Status = 1,
+                            TalepMiktar = 40
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 3,
+                            IhaleId = 2,
+                            Status = 1,
+                            TalepMiktar = 100
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 4,
+                            IhaleId = 3,
+                            Status = 1,
+                            TalepMiktar = 30
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 1,
+                            IhaleId = 4,
+                            Status = 1,
+                            TalepMiktar = 80
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 3,
+                            IhaleId = 4,
+                            Status = 1,
+                            TalepMiktar = 60
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Il", b =>
@@ -362,6 +692,29 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Il");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "İstanbul",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Ankara",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "İzmir",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Ilce", b =>
@@ -396,6 +749,64 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("IlId");
 
                     b.ToTable("Ilce");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Kadıköy",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 1,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Beşiktaş",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 1,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Şişli",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 1,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "Çankaya",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Ad = "Keçiören",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Ad = "Konak",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Ad = "Karşıyaka",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 3,
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.IslemTuru", b =>
@@ -454,6 +865,36 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Kategori");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Antibiyotik",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Ağrı Kesici",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Vitamin",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "Soğuk Algınlığı",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Marka", b =>
@@ -483,6 +924,43 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Marka");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Pfizer",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Bayer",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Novartis",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "Roche",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Ad = "Eczacıbaşı",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.OdemeGecmisi", b =>
@@ -580,6 +1058,10 @@ namespace PharmaCollectV1.DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal>("BirimFiyat")
                         .HasColumnType("decimal(18,2)");
 
@@ -617,6 +1099,73 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("UrunId");
 
                     b.ToTable("SatisIlan");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Aciklama = "Yeni parti, son kullanma tarihi uzun. Toplu alımlarda indirim yapılabilir.",
+                            BirimFiyat = 50.00m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 1,
+                            Miktar = 20,
+                            SonKullanmaTarihi = new DateTime(2025, 6, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            UrunId = 1,
+                            YayinAcilisTarihi = new DateTime(2024, 6, 13, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Aciklama = "Stok fazlası, uygun fiyat. Hızlı teslimat.",
+                            BirimFiyat = 15.75m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 2,
+                            Miktar = 50,
+                            SonKullanmaTarihi = new DateTime(2025, 2, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            UrunId = 2,
+                            YayinAcilisTarihi = new DateTime(2024, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Aciklama = "Premium vitamin kompleksi, yeni formül.",
+                            BirimFiyat = 70.00m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 3,
+                            Miktar = 15,
+                            SonKullanmaTarihi = new DateTime(2025, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            UrunId = 3,
+                            YayinAcilisTarihi = new DateTime(2024, 6, 17, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Aciklama = "Ağrı kesici, büyük stok miktarı mevcut.",
+                            BirimFiyat = 9.50m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 1,
+                            Miktar = 100,
+                            SonKullanmaTarihi = new DateTime(2025, 9, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            UrunId = 4,
+                            YayinAcilisTarihi = new DateTime(2024, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Aciklama = "Soğuk algınlığı için etkili çözüm.",
+                            BirimFiyat = 25.25m,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 4,
+                            Miktar = 30,
+                            SonKullanmaTarihi = new DateTime(2024, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            UrunId = 5,
+                            YayinAcilisTarihi = new DateTime(2024, 6, 18, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.SistemAyar", b =>
@@ -728,6 +1277,40 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Surucu");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AdSoyad = "Murat Kaya",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Telefon = "0532-111-2233"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AdSoyad = "Hasan Demir",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Telefon = "0533-222-3344"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AdSoyad = "Osman Çelik",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Telefon = "0534-333-4455"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AdSoyad = "Kemal Yıldız",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            Telefon = "0535-444-5566"
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.SurucuBolgeAtama", b =>
@@ -804,6 +1387,38 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tedarikci");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Medikal Tedarik A.Ş.",
+                            Adres = "İstanbul Merkez",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EPosta = "info@medikaltedarik.com",
+                            Status = 1,
+                            Telefon = "0212-555-0101"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Pharma Dağıtım Ltd.",
+                            Adres = "Ankara Çankaya",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EPosta = "satış@pharmadagitim.com",
+                            Status = 1,
+                            Telefon = "0312-555-0202"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Sağlık Tedarik San. Tic.",
+                            Adres = "İzmir Konak",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            EPosta = "bilgi@sagliktedarik.com",
+                            Status = 1,
+                            Telefon = "0232-555-0303"
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Teslimat", b =>
@@ -851,6 +1466,92 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("SurucuId");
 
                     b.ToTable("Teslimat");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
+                            IhaleKatilimId = 1,
+                            OlusturulmaTarihi = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            SurucuId = 1,
+                            TeslimEdildiMi = false,
+                            TeslimatTarihi = new DateTime(2024, 6, 19, 14, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 3,
+                            IhaleKatilimId = 6,
+                            OlusturulmaTarihi = new DateTime(2024, 6, 15, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            SurucuId = 2,
+                            TeslimEdildiMi = true,
+                            TeslimatTarihi = new DateTime(2024, 6, 17, 14, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 1,
+                            IhaleKatilimId = 2,
+                            OlusturulmaTarihi = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            SurucuId = 1,
+                            TeslimEdildiMi = false,
+                            TeslimatTarihi = new DateTime(2024, 6, 20, 14, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
+                            IhaleKatilimId = 4,
+                            OlusturulmaTarihi = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            SurucuId = 3,
+                            TeslimEdildiMi = false,
+                            TeslimatTarihi = new DateTime(2024, 6, 21, 14, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 1,
+                            IhaleKatilimId = 7,
+                            OlusturulmaTarihi = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            SurucuId = 4,
+                            TeslimEdildiMi = false,
+                            TeslimatTarihi = new DateTime(2024, 6, 22, 14, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
+                            IhaleKatilimId = 5,
+                            OlusturulmaTarihi = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            SurucuId = 2,
+                            TeslimEdildiMi = false,
+                            TeslimatTarihi = new DateTime(2024, 6, 20, 14, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 3,
+                            IhaleKatilimId = 3,
+                            OlusturulmaTarihi = new DateTime(2024, 6, 16, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = 1,
+                            SurucuId = 3,
+                            TeslimEdildiMi = true,
+                            TeslimatTarihi = new DateTime(2024, 6, 18, 14, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Urun", b =>
@@ -897,6 +1598,63 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("MarkaId");
 
                     b.ToTable("Urun");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Augmentin 625mg",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            KategoriId = 1,
+                            MarkaId = 1,
+                            PiyasaFiyati = 45.50m,
+                            Status = 1,
+                            UrunResim = "augmentin.jpg"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Aspirin 100mg",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            KategoriId = 2,
+                            MarkaId = 2,
+                            PiyasaFiyati = 12.75m,
+                            Status = 1,
+                            UrunResim = "aspirin.jpg"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Supradyn Tablet",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            KategoriId = 3,
+                            MarkaId = 2,
+                            PiyasaFiyati = 67.20m,
+                            Status = 1,
+                            UrunResim = "supradyn.jpg"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "Parol 500mg",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            KategoriId = 2,
+                            MarkaId = 5,
+                            PiyasaFiyati = 8.90m,
+                            Status = 1,
+                            UrunResim = "parol.jpg"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Ad = "Tylol Hot",
+                            CreatedDate = new DateTime(2024, 6, 18, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            KategoriId = 4,
+                            MarkaId = 3,
+                            PiyasaFiyati = 23.40m,
+                            Status = 1,
+                            UrunResim = "tylol.jpg"
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.YakinIlce", b =>
@@ -955,6 +1713,17 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Navigation("IslemTuru");
 
                     b.Navigation("OdemeGecmisi");
+                });
+
+            modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Bildirim", b =>
+                {
+                    b.HasOne("PharmaCollectV1.Core.Entities.Concrete.Eczane", "Eczane")
+                        .WithMany()
+                        .HasForeignKey("EczaneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Eczane");
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Eczane", b =>

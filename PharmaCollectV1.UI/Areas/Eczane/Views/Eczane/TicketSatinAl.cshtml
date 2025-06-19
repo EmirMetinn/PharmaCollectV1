@@ -1,0 +1,337 @@
+@model PharmaCollectV1.UI.Models.ViewModels.TicketSatinAlViewModel
+
+@{
+    ViewData["Title"] = "Ticket Satın Al";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="text-primary">
+                    <i class="fas fa-ticket-alt"></i> Ticket Satın Al
+                </h3>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-action="Profile">Profil</a>
+                        </li>
+                        <li class="breadcrumb-item active">Ticket Satın Al</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Mevcut Durum Kartı -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle"></i> @Model.EczaneAdi - Mevcut Durum
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h6 class="text-muted">Mevcut Ticket</h6>
+                            <h3 class="text-primary">
+                                <i class="fas fa-ticket-alt"></i> @Model.MevcutTicketSayisi
+                            </h3>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="text-muted">Satın Alınacak</h6>
+                            <h3 class="text-warning" id="satinAlinacakTicket">
+                                <i class="fas fa-plus"></i> @Model.TicketSayisi
+                            </h3>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="text-muted">Toplam Ticket</h6>
+                            <h3 class="text-success" id="toplamTicket">
+                                <i class="fas fa-equals"></i> @Model.IslemSonrasiTicketSayisi
+                            </h3>
+                        </div>
+                        <div class="col-md-3">
+                            <h6 class="text-muted">Mevcut Bakiye</h6>
+                            <h3 class="text-info">
+                                <i class="fas fa-wallet"></i> @Model.MevcutBakiye.ToString("N2") ₺
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticket Satın Alma Formu -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shopping-cart"></i> Ticket Satın Alma Formu
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="TicketSatinAl" method="post" id="ticketForm">
+                        @Html.HiddenFor(m => m.EczaneId)
+                        @Html.HiddenFor(m => m.EczaneAdi)
+                        @Html.HiddenFor(m => m.MevcutBakiye)
+                        @Html.HiddenFor(m => m.MevcutTicketSayisi)
+                        @Html.HiddenFor(m => m.TicketFiyati)
+
+                        <!-- Fiyat Bilgisi -->
+                        <div class="alert alert-info mb-4">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <i class="fas fa-tag fa-2x text-info"></i>
+                                </div>
+                                <div class="col">
+                                    <h6 class="mb-1">
+                                        <i class="fas fa-ticket-alt"></i> Ticket Fiyatı
+                                    </h6>
+                                    <h4 class="mb-0 text-success">
+                                        1 Ticket = @Model.TicketFiyati.ToString("C2")
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hızlı Ticket Paket Seçimi -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Hızlı Paket Seçimi</label>
+                            <div class="row g-2">
+                                @foreach (var paket in Model.HizliTicketPaketleri)
+                                {
+                                    <div class="col-6 col-md-4 col-lg-2">
+                                        <button type="button" 
+                                                class="btn btn-outline-primary w-100 quick-ticket-btn" 
+                                                data-ticket="@paket">
+                                            @paket Ticket
+                                            <small class="d-block">@((paket * Model.TicketFiyati).ToString("C0"))</small>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Manuel Ticket Sayısı Girişi -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TicketSayisi" class="form-label fw-bold"></label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-ticket-alt"></i>
+                                        </span>
+                                        <input asp-for="TicketSayisi" 
+                                               class="form-control text-center" 
+                                               type="number" 
+                                               min="1" 
+                                               max="100"
+                                               id="ticketSayisiInput" />
+                                        <span class="input-group-text">adet</span>
+                                    </div>
+                                    <span asp-validation-for="TicketSayisi" class="text-danger"></span>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Minimum: 1, Maksimum: 100 ticket
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Toplam Tutar</label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-lira-sign"></i>
+                                        </span>
+                                        <input type="text" 
+                                               class="form-control text-end bg-light" 
+                                               id="toplamTutarInput" 
+                                               value="@Model.ToplamTutar.ToString("N2")" 
+                                               readonly />
+                                        <span class="input-group-text">₺</span>
+                                    </div>
+                                    <div class="form-text" id="bakiyeDurumu">
+                                        <i class="fas fa-wallet"></i> 
+                                        İşlem sonrası bakiye: <span id="islemSonrasiBakiye">@Model.IslemSonrasiBakiye.ToString("N2")</span> ₺
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bakiye Uyarısı -->
+                        <div class="alert alert-warning d-none" id="bakiyeUyarisi">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Yetersiz Bakiye!</strong> 
+                            <span id="bakiyeUyarisiMetni"></span>
+                            <br>
+                            <a asp-action="BakiyeYukle" class="btn btn-sm btn-warning mt-2">
+                                <i class="fas fa-credit-card"></i> Bakiye Yükle
+                            </a>
+                        </div>
+
+                        <!-- İşlem Butonları -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Profile" class="btn btn-outline-secondary me-md-2">
+                                <i class="fas fa-arrow-left"></i> Geri Dön
+                            </a>
+                            <button type="button" class="btn btn-warning me-md-2" onclick="clearForm()">
+                                <i class="fas fa-eraser"></i> Temizle
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg" id="submitBtn">
+                                <i class="fas fa-shopping-cart"></i> Ticket Satın Al
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Ticket Avantajları -->
+            <div class="card shadow-sm mt-4 border-info">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0 text-info">
+                        <i class="fas fa-star"></i> Ticket Avantajları
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @foreach (var avantaj in Model.TicketAvantajlari)
+                        {
+                            <div class="col-md-6 mb-3">
+                                <h6 class="text-primary">
+                                    <i class="fas fa-check-circle"></i> @avantaj.Key
+                                </h6>
+                                <p class="text-muted small mb-0">@avantaj.Value</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            const ticketFiyati = @Model.TicketFiyati;
+            const mevcutBakiye = @Model.MevcutBakiye;
+            const mevcutTicketSayisi = @Model.MevcutTicketSayisi;
+
+            // Auto-hide alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+
+            // Quick ticket buttons
+            $('.quick-ticket-btn').on('click', function() {
+                const ticketSayisi = $(this).data('ticket');
+                $('#ticketSayisiInput').val(ticketSayisi);
+                updateCalculations();
+                
+                // Visual feedback
+                $('.quick-ticket-btn').removeClass('btn-primary').addClass('btn-outline-primary');
+                $(this).removeClass('btn-outline-primary').addClass('btn-primary');
+            });
+
+            // Real-time calculation update
+            $('#ticketSayisiInput').on('input', function() {
+                updateCalculations();
+                // Reset quick buttons
+                $('.quick-ticket-btn').removeClass('btn-primary').addClass('btn-outline-primary');
+            });
+
+            // Update calculations
+            function updateCalculations() {
+                const ticketSayisi = parseInt($('#ticketSayisiInput').val()) || 0;
+                const toplamTutar = ticketSayisi * ticketFiyati;
+                const islemSonrasiBakiye = mevcutBakiye - toplamTutar;
+                const toplamTicketSayisi = mevcutTicketSayisi + ticketSayisi;
+
+                // Update display values
+                $('#satinAlinacakTicket').html('<i class="fas fa-plus"></i> ' + ticketSayisi);
+                $('#toplamTicket').html('<i class="fas fa-equals"></i> ' + toplamTicketSayisi);
+                $('#toplamTutarInput').val(toplamTutar.toLocaleString('tr-TR', {minimumFractionDigits: 2}));
+                $('#islemSonrasiBakiye').text(islemSonrasiBakiye.toLocaleString('tr-TR', {minimumFractionDigits: 2}));
+
+                // Bakiye kontrolü
+                const bakiyeYeterli = mevcutBakiye >= toplamTutar;
+                
+                if (!bakiyeYeterli && ticketSayisi > 0) {
+                    const eksikTutar = toplamTutar - mevcutBakiye;
+                    $('#bakiyeUyarisiMetni').text(`Gerekli tutar: ${toplamTutar.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺. Eksik tutar: ${eksikTutar.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`);
+                    $('#bakiyeUyarisi').removeClass('d-none');
+                    $('#bakiyeDurumu').addClass('text-danger');
+                    $('#submitBtn').prop('disabled', true);
+                } else {
+                    $('#bakiyeUyarisi').addClass('d-none');
+                    $('#bakiyeDurumu').removeClass('text-danger');
+                    $('#submitBtn').prop('disabled', ticketSayisi < 1);
+                }
+
+                // Update bakiye display color
+                if (islemSonrasiBakiye < 0) {
+                    $('#islemSonrasiBakiye').addClass('text-danger');
+                } else {
+                    $('#islemSonrasiBakiye').removeClass('text-danger');
+                }
+            }
+
+            // Clear form function
+            window.clearForm = function() {
+                $('#ticketSayisiInput').val(1);
+                $('.quick-ticket-btn').removeClass('btn-primary').addClass('btn-outline-primary');
+                updateCalculations();
+            };
+
+            // Form submission validation
+            $('#ticketForm').on('submit', function(e) {
+                const ticketSayisi = parseInt($('#ticketSayisiInput').val());
+                const toplamTutar = ticketSayisi * ticketFiyati;
+                
+                if (isNaN(ticketSayisi) || ticketSayisi < 1 || ticketSayisi > 100) {
+                    e.preventDefault();
+                    alert('Lütfen geçerli bir ticket sayısı giriniz (1-100 arası)');
+                    return false;
+                }
+
+                if (mevcutBakiye < toplamTutar) {
+                    e.preventDefault();
+                    const eksikTutar = toplamTutar - mevcutBakiye;
+                    alert(`Yetersiz bakiye! Gerekli tutar: ${toplamTutar.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺. Eksik tutar: ${eksikTutar.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`);
+                    return false;
+                }
+
+                // Show loading state
+                $('#submitBtn').html('<i class="fas fa-spinner fa-spin"></i> İşleniyor...').prop('disabled', true);
+                
+                // Confirm dialog
+                if (!confirm(`${ticketSayisi} adet ticket satın almak istediğinizden emin misiniz? Toplam tutar: ${toplamTutar.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺`)) {
+                    e.preventDefault();
+                    $('#submitBtn').html('<i class="fas fa-shopping-cart"></i> Ticket Satın Al').prop('disabled', false);
+                    return false;
+                }
+            });
+
+            // Initialize calculations
+            updateCalculations();
+        });
+    </script>
+} 

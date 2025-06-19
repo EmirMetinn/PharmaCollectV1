@@ -1,62 +1,73 @@
 ﻿@model PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel
-
 @{
-    ViewData["Title"] = "Eczane Düzenle";
+    ViewData["Title"] = "Eczane Güncelle";
 }
 
-<h2>@ViewData["Title"]</h2>
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4 text-primary"><i class="bi bi-pencil-square"></i> Eczane Güncelle</h3>
 
-<form asp-action="Edit" method="post">
-    <input type="hidden" asp-for="Id" />
+        <form asp-action="Edit" method="post">
+            @Html.HiddenFor(x => x.Id)
 
-    <div class="form-group">
-        <label asp-for="EczaneAdi"></label>
-        <input asp-for="EczaneAdi" class="form-control" />
-        <span asp-validation-for="EczaneAdi" class="text-danger"></span>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EczaneAdi" class="form-label"></label>
+                    <input asp-for="EczaneAdi" class="form-control" />
+                    <span asp-validation-for="EczaneAdi" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="SahipAdSoyad" class="form-label"></label>
+                    <input asp-for="SahipAdSoyad" class="form-control" />
+                    <span asp-validation-for="SahipAdSoyad" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label asp-for="Adres" class="form-label"></label>
+                    <textarea asp-for="Adres" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Adres" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Telefon" class="form-label"></label>
+                    <input asp-for="Telefon" class="form-control" />
+                    <span asp-validation-for="Telefon" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label asp-for="TicketAdet" class="form-label"></label>
+                    <input asp-for="TicketAdet" class="form-control" />
+                    <span asp-validation-for="TicketAdet" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label asp-for="Bakiye" class="form-label"></label>
+                    <input asp-for="Bakiye" class="form-control" />
+                    <span asp-validation-for="Bakiye" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="IlceId" class="form-label"></label>
+                    <select asp-for="IlceId" asp-items="Model.Ilceler" class="form-select">
+                        <option value="">İlçe Seçin</option>
+                    </select>
+                    <span asp-validation-for="IlceId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-3">
+                <a asp-action="Index" class="btn btn-outline-secondary me-2">
+                    <i class="bi bi-arrow-left"></i> Geri Dön
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Kaydet
+                </button>
+            </div>
+        </form>
     </div>
-
-    <div class="form-group">
-        <label asp-for="SahipAdSoyad"></label>
-        <input asp-for="SahipAdSoyad" class="form-control" />
-        <span asp-validation-for="SahipAdSoyad" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Adres"></label>
-        <textarea asp-for="Adres" class="form-control"></textarea>
-        <span asp-validation-for="Adres" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Telefon"></label>
-        <input asp-for="Telefon" class="form-control" />
-        <span asp-validation-for="Telefon" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="TicketAdet"></label>
-        <input asp-for="TicketAdet" class="form-control" />
-        <span asp-validation-for="TicketAdet" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Bakiye"></label>
-        <input asp-for="Bakiye" class="form-control" />
-        <span asp-validation-for="Bakiye" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="IlceId"></label>
-        <select asp-for="IlceId" class="form-control" asp-items="Model.Ilceler"></select>
-        <span asp-validation-for="IlceId" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-success">Güncelle</button>
-    <a asp-action="Index" class="btn btn-secondary">İptal</a>
-</form>
+</div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    <partial name="_ValidationScriptsPartial" />
 }

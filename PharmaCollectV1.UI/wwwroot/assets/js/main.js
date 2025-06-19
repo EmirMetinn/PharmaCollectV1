@@ -11,7 +11,9 @@
 
   /**
    * Apply .scrolled class to the body as the page is scrolled down
+   * DEAKTIF EDİLDİ - Navbar sabit kalması için
    */
+  /*
   function toggleScrolled() {
     const selectBody = document.querySelector('body');
     const selectHeader = document.querySelector('#header');
@@ -21,6 +23,7 @@
 
   document.addEventListener('scroll', toggleScrolled);
   window.addEventListener('load', toggleScrolled);
+  */
 
   /**
    * Mobile nav toggle

@@ -1,0 +1,5 @@
+﻿@model List<PharmaCollectV1.BL.DTOs.BildirimDTO>
+
+<div id="bildirimListesi">
+    @{await Html.RenderPartialAsync("_BildirimListesiPartial", Model);}
+</div>

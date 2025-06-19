@@ -1,60 +1,88 @@
 ﻿@model PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel
-
 @{
-    ViewData["Title"] = "Eczane Ekle";
 }
 
-<h2>@ViewData["Title"]</h2>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-light p-2 rounded">
+        <li class="breadcrumb-item"><a href="/Eczane/Eczane/Index">Eczaneler</a></li>
+        <li class="breadcrumb-item active text-primary" aria-current="page">Eczane Ekle</li>
+    </ol>
+</nav>
 
-<form asp-action="Create" method="post">
-    <div class="form-group">
-        <label asp-for="EczaneAdi"></label>
-        <input asp-for="EczaneAdi" class="form-control" />
-        <span asp-validation-for="EczaneAdi" class="text-danger"></span>
+<div class="container mt-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-white border-0">
+            <h3 class="text-primary mb-0"><i class="bi bi-hospital"></i> Eczane Ekle</h3>
+        </div>
+        <div class="card-body">
+            <form asp-area="Eczane" asp-controller="Eczane" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="EczaneAdi" class="form-label fw-semibold">Eczane Adı</label>
+                        <input asp-for="EczaneAdi" class="form-control" placeholder="Örn: Yıldız Eczanesi" />
+                        <span asp-validation-for="EczaneAdi" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="SahipAdSoyad" class="form-label fw-semibold">Eczane Sahibi</label>
+                        <input asp-for="SahipAdSoyad" class="form-control" placeholder="Ad Soyad" />
+                        <span asp-validation-for="SahipAdSoyad" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label asp-for="Adres" class="form-label fw-semibold">Adres</label>
+                        <textarea asp-for="Adres" rows="3" class="form-control" placeholder="Açık adres..."></textarea>
+                        <span asp-validation-for="Adres" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Telefon" class="form-label fw-semibold">Telefon</label>
+                        <input asp-for="Telefon" class="form-control" placeholder="05xx xxx xx xx" />
+                        <span asp-validation-for="Telefon" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="TicketAdet" class="form-label fw-semibold">Ticket Adedi</label>
+                        <input asp-for="TicketAdet" class="form-control" placeholder="0" />
+                        <span asp-validation-for="TicketAdet" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="Bakiye" class="form-label fw-semibold">Bakiye</label>
+                        <input asp-for="Bakiye" class="form-control" placeholder="₺" />
+                        <span asp-validation-for="Bakiye" class="text-danger"></span>
+                    </div>
+
+                    @*  <div class="col-md-4">
+                        <label asp-for="IlceId" class="form-label fw-semibold">İlçe</label>
+                        <select asp-for="IlceId" asp-items="@Model.Ilceler" class="form-select">
+                            <option value="">İlçe Seçin</option>
+                        </select>
+                        <span asp-validation-for="IlceId" class="text-danger"></span>
+                    </div>  *@
+                     <div class="col-md-4">
+                        <label class="form-check" asp-for="IlceId">İlçe Seçiniz:</label>
+                        <select class="form-control" asp-for="IlceId" asp-items="@(new SelectList(ViewBag.Ilceler,"Id","Ad"))">
+                        </select>
+                        <hr />
+                    </div> 
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary me-2">
+                        <i class="bi bi-x-circle"></i> İptal
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <div class="form-group">
-        <label asp-for="SahipAdSoyad"></label>
-        <input asp-for="SahipAdSoyad" class="form-control" />
-        <span asp-validation-for="SahipAdSoyad" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Adres"></label>
-        <textarea asp-for="Adres" class="form-control"></textarea>
-        <span asp-validation-for="Adres" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Telefon"></label>
-        <input asp-for="Telefon" class="form-control" />
-        <span asp-validation-for="Telefon" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="TicketAdet"></label>
-        <input asp-for="TicketAdet" class="form-control" />
-        <span asp-validation-for="TicketAdet" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Bakiye"></label>
-        <input asp-for="Bakiye" class="form-control" />
-        <span asp-validation-for="Bakiye" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="IlceId"></label>
-        <select asp-for="IlceId" class="form-control" asp-items="Model.Ilceler"></select>
-        <span asp-validation-for="IlceId" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Kaydet</button>
-    <a asp-action="Index" class="btn btn-secondary">İptal</a>
-</form>
+</div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    <partial name="_ValidationScriptsPartial" />
 }

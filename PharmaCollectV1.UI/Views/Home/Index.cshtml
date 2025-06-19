@@ -19,53 +19,146 @@
     margin-left: auto;
     margin-right: auto;
   }
-  .animated-logo {
-    display: block;
-    margin: 0 auto 32px auto;
-    height: 48px;
-    animation: logoFadeIn 1.2s ease;
+  
+  /* Navbar stilleri */
+  .header {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1) !important;
   }
-  .keyframes logoFadeIn {
-    from { opacity: 0; transform: scale(0.7) translateY(-40px); }
-    to   { opacity: 1; transform: scale(1) translateY(0); }
+  
+  /* Hero Section Modern Tasarım */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 0 !important;
+    padding: 0 !important;
   }
-  .logo-large {
-    height: 280px !important;
-    width: auto !important;
-    max-width: 600px !important;
-    object-fit: contain !important;
-    display: block !important;
-    margin-right: 15px !important;
-    margin-top: -70px !important;
-    margin-bottom: -70px !important;
-    z-index: 1000 !important;
-    position: relative !important;
+  
+  .hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
   }
-  .logo-header {
-    background: #fff;
-    padding: 20px 0;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-bottom: 1px solid #eee;
+  
+  .hero-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
-  .logo-header img {
-    height: 120px;
-    width: auto;
-    max-width: 350px;
-    object-fit: contain;
+  
+  .hero .container-fluid {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+  }
+
+    .hero-content-box {
+        background: rgba(11, 31, 54, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 60px 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        max-width: 600px;
+        margin: 0 auto; /* ✅ Ortaya alır */
+    }
+
+  .hero-title {
+    color: white;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .hero-description {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  
+  .btn-hero-primary {
+    background: linear-gradient(135deg, #56b8e6, #4a9fd9);
+    color: white;
+    padding: 18px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(86, 184, 230, 0.3);
+    border: none;
+  }
+  
+  .btn-hero-primary:hover {
+    background: linear-gradient(135deg, #4a9fd9, #3d8bc4);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(86, 184, 230, 0.4);
+    color: white;
+    text-decoration: none;
+  }
+  
+  .btn-hero-video {
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 10px 0;
+  }
+  
+  .btn-hero-video i {
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+  }
+  
+  .btn-hero-video:hover {
+    color: #56b8e6;
+    text-decoration: none;
+    transform: translateX(5px);
+  }
+  
+  .btn-hero-video:hover i {
+    color: #56b8e6;
+    transform: scale(1.1);
   }
 </style>
 
-<header id="header" class="header d-flex align-items-center fixed-top">
+<header id="header" class="header d-flex align-items-center fixed-top" style="background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px);">
   <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
     <a href="~" class="logo d-flex align-items-center">
-      <img src="~/images/logo.png" alt="PharmaCollect Logo" style="transform: scale(2.3); transform-origin: left center; z-index: 9999; position: relative; margin-right: 100px;">
+      <img src="~/images/logo.png" alt="PharmaCollect Logo" style="transform: scale(2.3); transform-origin: left center; z-index: 100; position: relative; margin-right: 100px;">
     </a>
     <nav id="navmenu" class="navmenu">
       <ul>
-        <li><a href="~" class="active">Giriş</a></li>
-        <li><a href="#about">Hakkımızda</a></li>
-        <li><a href="#apply">Başvuru</a></li>
-        <li><a href="#contact">İletişim</a></li>
+        <li><a href="~" class="active" style="color: #1b2f45 !important;">Giriş</a></li>
+        <li><a href="#about" style="color: #1b2f45 !important;">Hakkımızda</a></li>
+        <li><a href="#apply" style="color: #1b2f45 !important;">Başvuru</a></li>
+        <li><a href="#contact" style="color: #1b2f45 !important;">İletişim</a></li>
       </ul>
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
     </nav>
@@ -73,22 +166,35 @@
 </header>
 
 <main class="main">
-  <!-- Hero Section (Türkçeleştirilmiş) -->
-  <section id="hero" class="hero section dark-background">
-    <img src="~/assets/img/homeindex/Homeindex.png" alt="Hero PharmaCollect" data-aos="fade-in">
-    <div class="container">
-      <div class="row">
-        <div class="col-xl-4">
-          <h1 data-aos="fade-up">Önemli Olanlara Odaklanın</h1>
-          <blockquote data-aos="fade-up" data-aos-delay="100">
-            <p>PharmaCollect ile ilaç toplama ve yönetim süreçlerinde dijital dönüşüm! Güvenli, yenilikçi ve topluma faydalı çözümlerle geleceğe birlikte yürüyoruz.</p>
-          </blockquote>
-          <div class="d-flex" data-aos="fade-up" data-aos-delay="200">
-            <a href="#about" class="btn-get-started">Hemen Başla</a>
-            <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Tanıtım Videosu</span></a>
-          </div>
+  <!-- Hero Section (Modern Yarı Saydam Tasarım) -->
+  <section id="hero" class="hero section">
+    <div class="hero-background">
+      <img src="~/assets/img/homeindex/Homeindex.png" alt="Hero PharmaCollect" class="hero-bg-image">
+    </div>
+    <div class="container-fluid h-100">
+      <div class="row h-100 align-items-center">
+        <div class="col-lg-6 col-xl-5">
+          <div class="hero-content-box" data-aos="fade-right">
+            <h1 class="hero-title" data-aos="fade-up">Önemli Olanlara Odaklanın</h1>
+            <p class="hero-description" data-aos="fade-up" data-aos-delay="100">
+              PharmaCollect ile ilaç toplama ve yönetim süreçlerinde dijital dönüşüm! Güvenli, yenilikçi ve topluma faydalı çözümlerle geleceğe birlikte yürüyoruz.
+            </p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="200">
+              <a href="@Url.Action("Index", "Login")" class="btn-hero-primary">
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                Eczane Girişi
+              </a>
+              <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-hero-video">
+                <i class="bi bi-play-circle-fill"></i>
+                <span>Tanıtım Videosu</span>
+              </a>
             </div>
+          </div>
         </div>
+        <div class="col-lg-6 col-xl-7">
+          <!-- Sağ taraf boş bırakıldı, arka plan görseli görünecek -->
+        </div>
+      </div>
     </div>
   </section>
   <!-- /Hero Section -->
@@ -411,3 +517,105 @@
 </footer>
 <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 <div id="preloader"></div>
+
+@section Scripts {
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+  <script>
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/bildirimHub")
+        .build();
+
+    connection.start().then(function () {
+        console.log("✅ SignalR Bildirim bağlantısı kuruldu - Home/Index");
+        console.log("🔧 SignalR Connection State:", connection.state);
+        console.log("🔧 SignalR Connection ID:", connection.connectionId);
+    }).catch(function (err) {
+        console.error("❌ SignalR Bağlantı Hatası:", err.toString());
+        console.error("❌ SignalR Error Details:", err);
+        return console.error(err.toString());
+    });
+
+    connection.on("BildirimAl", function (mesaj) {
+        console.log("📢 Yeni bildirim alındı:", mesaj);
+        
+        // Modern bildirim kutusu oluştur
+        showModernNotification("📢 Yeni Bildirim", mesaj);
+        
+        // Fallback olarak alert da göster
+        alert("📢 Yeni Bildirim: " + mesaj);
+    });
+
+    // Modern bildirim fonksiyonu
+    function showModernNotification(title, message) {
+        // Bildirim container'ı oluştur
+        let notificationContainer = document.getElementById('notification-container');
+        if (!notificationContainer) {
+            notificationContainer = document.createElement('div');
+            notificationContainer.id = 'notification-container';
+            notificationContainer.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                z-index: 999999;
+                max-width: 400px;
+                pointer-events: none;
+            `;
+            document.body.appendChild(notificationContainer);
+        }
+
+        // Bildirim elementi oluştur
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            background: linear-gradient(135deg, #17283b, #56b8e6);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            pointer-events: auto;
+            z-index: 1000000;
+        `;
+
+        notification.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="font-size: 24px;">📢</div>
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 4px;">${title}</div>
+                    <div style="opacity: 0.9; font-size: 14px;">${message}</div>
+                </div>
+                <button onclick="this.parentElement.parentElement.remove()" 
+                        style="background: none; border: none; color: white; font-size: 18px; cursor: pointer; margin-left: auto;">×</button>
+            </div>
+        `;
+
+        notificationContainer.appendChild(notification);
+
+        // Animasyon
+        setTimeout(() => {
+            notification.style.transform = 'translateX(0)';
+        }, 100);
+
+        // 5 saniye sonra otomatik kaldır
+        setTimeout(() => {
+            notification.style.transform = 'translateX(100%)';
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 300);
+        }, 5000);
+    }
+
+    // Test butonu ekle (geliştirme amaçlı)
+    console.log("🔧 Test için: testBildirim() fonksiyonunu çalıştırabilirsiniz");
+    window.testBildirim = function() {
+        showModernNotification("Test Bildirimi", "Bu bir test bildirimidir!");
+    };
+  </script>
+}

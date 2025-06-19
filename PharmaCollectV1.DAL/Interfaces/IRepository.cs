@@ -52,7 +52,7 @@ public interface IRepository<T> where T : class
     /// hepsini getirme
     /// </summary>
     /// <returns></returns>
-    public Task<IQueryable<T>> GetAll();
+    public Task<IEnumerable<T>> GetAll();
 
     /// <summary>
     /// Silinenlerin hepsini getir 
@@ -82,4 +82,6 @@ public interface IRepository<T> where T : class
     /// </summary>
     /// <param name="entity"></param>
     public void RecoverDeleted(T entity);
-} 
+    public IQueryable<T> GetQueryable();
+
+}

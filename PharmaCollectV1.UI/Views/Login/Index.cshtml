@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm mt-5">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4><i class="fas fa-sign-in-alt"></i> Eczane Girişi</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+                        </div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+                        </div>
+                    }
+                    @if (TempData["InfoMessage"] != null)
+                    {
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> @TempData["InfoMessage"]
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="eczaneAdi" class="form-label">Eczane Adı</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-clinic-medical"></i></span>
+                                <input type="text" class="form-control" id="eczaneAdi" name="eczaneAdi" 
+                                       placeholder="Eczane adınızı giriniz..." required>
+                            </div>
+                            <div class="form-text">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle"></i> 
+                                    Demo için: "Sağlık", "Merkez", "Doğa" veya "Yaşam" yazabilirsiniz.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center text-muted">
+                    <small>
+                        <i class="fas fa-shield-alt"></i> 
+                        Bu bir demo uygulamasıdır.
+                    </small>
+                </div>
+            </div>
+
+            <!-- Demo Bilgileri -->
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0"><i class="fas fa-info-circle"></i> Demo Bilgileri</h6>
+                </div>
+                <div class="card-body">
+                    <p class="small mb-2"><strong>Test için kullanabileceğiniz eczane adları:</strong></p>
+                    <ul class="small">
+                        <li><strong>Sağlık</strong> - Bakiye: 500₺</li>
+                        <li><strong>Merkez</strong> - Bakiye: 1000₺</li>
+                        <li><strong>Doğa</strong> - Bakiye: 50₺ (Yetersiz bakiye testi için)</li>
+                        <li><strong>Yaşam</strong> - Bakiye: 2000₺</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Auto-hide alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+
+            // Focus on input
+            $('#eczaneAdi').focus();
+        });
+    </script>
+} 

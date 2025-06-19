@@ -27,8 +27,8 @@ namespace PharmaCollectV1.BL.Services
         public async Task<List<OdemeGecmisiDTO>> GetAllAsync()
         {
             var query = await _odemeGecmisiRepository.GetAll();
-            var list = await query.ToListAsync();
-            return _mapper.Map<List<OdemeGecmisiDTO>>(list);
+            //var list = await query.ToListAsync();
+            return _mapper.Map<List<OdemeGecmisiDTO>>(query);
         }
 
         public async Task<OdemeGecmisiDTO> GetByIdAsync(int id)

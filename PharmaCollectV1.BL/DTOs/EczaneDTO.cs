@@ -12,6 +12,11 @@ namespace PharmaCollectV1.BL.DTOs
         public int TicketAdet { get; set; }
         public decimal Bakiye { get; set; }
         
+        // Premium Üyelik Alanları
+        public string? UyelikTipi { get; set; } = "Standart";
+        public DateTime? PremiumBaslangic { get; set; }
+        public DateTime? PremiumBitis { get; set; }
+        
         // Foreign Keys
         public int IlceId { get; set; }
         public int KullaniciId { get; set; }

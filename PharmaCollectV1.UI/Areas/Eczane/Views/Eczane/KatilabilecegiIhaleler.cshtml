@@ -1,61 +1,314 @@
-﻿@model List<PharmaCollectV1.BL.DTOs.IhaleDTO>
+@model List<PharmaCollectV1.BL.DTOs.IhaleDTO>
 
 @{
-    ViewData["Title"] = "Katılabileceği İhaleler";
+    ViewData["Title"] = "Katılabileceğim İhaleler";
 }
 
-<h2 class="mb-4">Katılabileceğiniz İhaleler</h2>
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="text-primary">
+                    <i class="bi bi-trophy"></i> Katılabileceğim İhaleler
+                </h3>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-area="Eczane" asp-controller="EczaneDashboard" asp-action="Index">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active">Katılabileceğim İhaleler</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
-}
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
-}
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
 
-@if (Model.Any())
-{
-    <table class="table table-bordered table-hover">
-        <thead class="table-dark">
-            <tr>
-                <th>Ürün</th>
-                <th>Hedef Miktar</th>
-                <th>Piyasa Fiyatı</th>
-                <th>İhale Fiyatı</th>
-                <th>Başlangıç Tarihi</th>
-                <th>Bitiş Tarihi</th>
-                <th>Tedarikçi</th>
-                <th>İşlem</th>
-            </tr>
-        </thead>
-        <tbody>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-warning">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-info-circle display-1 text-warning mb-3"></i>
+                        <h4 class="text-muted">Katılabileceğiniz İhale Bulunamadı</h4>
+                        <p class="text-muted mb-4">
+                            Şu anda bölgenizde açık olan herhangi bir ihale bulunmamaktadır.
+                        </p>
+                        <a asp-area="Eczane" asp-controller="EczaneDashboard" asp-action="Index" class="btn btn-primary">
+                            <i class="bi bi-arrow-left"></i> Dashboard'a Dön
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
             @foreach (var ihale in Model)
             {
-                <tr>
-                    <td>@ihale.UrunAdi</td>
-                    <td>@ihale.HedefMiktar</td>
-                    <td>@ihale.PiyasaFiyati ₺</td>
-                    <td>@ihale.UrunIhaleFiyati ₺</td>
-                    <td>@ihale.BaslangicTarihi.ToShortDateString()</td>
-                    <td>@ihale.BitisTarihi.ToShortDateString()</td>
-                    <td>@ihale.TedarikciAdi</td>
-                    <td>
-                        <form asp-action="IhaleyeKatil" asp-controller="EczaneController" asp-area="Eczane" method="post">
-                            <input type="hidden" name="ihaleId" value="@ihale.Id" />
-                            <button type="submit" class="btn btn-sm btn-success">Katıl</button>
-                        </form>
-                    </td>
+                var karOrani = ihale.UrunIhaleFiyati > 0 ? ((ihale.PiyasaFiyati - ihale.UrunIhaleFiyati) / ihale.UrunIhaleFiyati) * 100 : 0;
+                var kalanGun = (ihale.BitisTarihi - DateTime.Now).Days;
+                var ihaleDurumu = DateTime.Now < ihale.BaslangicTarihi ? "Henüz Başlamadı" : 
+                                 DateTime.Now > ihale.BitisTarihi ? "Sona Erdi" : "Devam Ediyor";
+                var cardBorderClass = DateTime.Now > ihale.BitisTarihi ? "border-secondary" : 
+                                     kalanGun <= 1 ? "border-danger" : 
+                                     kalanGun <= 3 ? "border-warning" : "border-success";
 
-                </tr>
+                <div class="col-xl-4 col-lg-6 col-md-6 mb-4">
+                    <div class="card shadow-sm h-100 @cardBorderClass">
+                        <div class="card-header @(DateTime.Now > ihale.BitisTarihi ? "bg-secondary" : karOrani > 30 ? "bg-success" : karOrani > 15 ? "bg-warning" : "bg-info") text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-box"></i> @ihale.UrunAdi
+                                </h6>
+                                <span class="badge @(DateTime.Now > ihale.BitisTarihi ? "bg-light text-dark" : "bg-white text-dark")">
+                                    @ihaleDurumu
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">Tedarikçi</small>
+                                    <div class="fw-bold">@ihale.TedarikciAdi</div>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Hedef Miktar</small>
+                                    <div class="fw-bold">@ihale.HedefMiktar.ToString("N0") adet</div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">İhale Fiyatı</small>
+                                    <div class="fw-bold text-primary">@ihale.UrunIhaleFiyati.ToString("C2")</div>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Piyasa Fiyatı</small>
+                                    <div class="fw-bold">@ihale.PiyasaFiyati.ToString("C2")</div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <small class="text-muted">Kar Oranı</small>
+                                    <div class="fw-bold @(karOrani > 20 ? "text-success" : karOrani > 10 ? "text-warning" : "text-danger")">
+                                        <i class="bi @(karOrani > 20 ? "bi-arrow-up" : karOrani > 10 ? "bi-dash" : "bi-arrow-down")"></i>
+                                        %@karOrani.ToString("F1")
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <small class="text-muted">Başlangıç</small>
+                                    <div class="small">@ihale.BaslangicTarihi.ToString("dd.MM.yyyy")</div>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Bitiş</small>
+                                    <div class="small @(kalanGun <= 1 ? "text-danger fw-bold" : "")">
+                                        @ihale.BitisTarihi.ToString("dd.MM.yyyy")
+                                        @if (kalanGun > 0 && DateTime.Now <= ihale.BitisTarihi)
+                                        {
+                                            <br><span class="badge bg-info">@kalanGun gün kaldı</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-light">
+                            <div class="d-grid gap-2 d-md-flex">
+                                <a asp-action="IhaleDetay" asp-route-id="@ihale.Id" class="btn btn-outline-info btn-sm flex-fill">
+                                    <i class="bi bi-eye"></i> Detaylar
+                                </a>
+                                @if (DateTime.Now >= ihale.BaslangicTarihi && DateTime.Now <= ihale.BitisTarihi)
+                                {
+                                    <button type="button" class="btn btn-success btn-sm flex-fill" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#katilimModal" 
+                                            data-ihale-id="@ihale.Id"
+                                            data-ihale-adi="@ihale.UrunAdi"
+                                            data-ihale-fiyat="@ihale.UrunIhaleFiyati.ToString("C2")"
+                                            data-minimum-katilim="@ihale.MinimumKatilim"
+                                            data-maksimum-miktar="@ihale.MaksimumMiktar">
+                                        <i class="bi bi-plus-circle"></i> Katıl
+                                    </button>
+                                }
+                                else if (DateTime.Now < ihale.BaslangicTarihi)
+                                {
+                                    <button class="btn btn-secondary btn-sm flex-fill" disabled>
+                                        <i class="bi bi-clock"></i> Henüz Başlamadı
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-outline-secondary btn-sm flex-fill" disabled>
+                                        <i class="bi bi-x-circle"></i> Süresi Doldu
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
             }
-        </tbody>
-    </table>
-}
-else
-{
-    <div class="alert alert-info">
-        Şu anda katılabileceğiniz ihale bulunmamaktadır.
+        </div>
+
+        <!-- Özet Bilgi Kartı -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="border-end">
+                                    <h5 class="text-primary">@Model.Count</h5>
+                                    <small class="text-muted">Toplam İhale</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="border-end">
+                                    <h5 class="text-success">@Model.Count(x => DateTime.Now >= x.BaslangicTarihi && DateTime.Now <= x.BitisTarihi)</h5>
+                                    <small class="text-muted">Aktif İhale</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="border-end">
+                                    <h5 class="text-warning">@Model.Count(x => (x.BitisTarihi - DateTime.Now).Days <= 3 && DateTime.Now <= x.BitisTarihi)</h5>
+                                    <small class="text-muted">Son 3 Gün</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <h5 class="text-info">%@(Model.Any() ? Model.Where(x => x.UrunIhaleFiyati > 0).Average(x => ((x.PiyasaFiyati - x.UrunIhaleFiyati) / x.UrunIhaleFiyati) * 100).ToString("F1") : "0")</h5>
+                                <small class="text-muted">Ortalama Kar</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- İhaleye Katılım Modal -->
+<div class="modal fade" id="katilimModal" tabindex="-1" aria-labelledby="katilimModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="IhaleyeKatil" method="post">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="katilimModalLabel">
+                        <i class="bi bi-trophy"></i> İhaleye Katıl
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="modalIhaleId" name="ihaleId" />
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">İhale Bilgileri</label>
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-muted">Ürün</small>
+                                        <div id="modalIhaleAdi" class="fw-bold"></div>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-muted">İhale Fiyatı</small>
+                                        <div id="modalIhaleFiyat" class="fw-bold text-success"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="talepMiktar" class="form-label">Talep Miktarı (adet)</label>
+                        <input type="number" 
+                               class="form-control" 
+                               id="talepMiktar" 
+                               name="talepMiktar" 
+                               min="1" 
+                               required 
+                               placeholder="Kaç adet talep ediyorsunuz?" />
+                        <div class="form-text">
+                            <small id="minimumMiktarText"></small>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Bilgi:</strong> İhaleye katılmak için 1 ticket harcanacaktır.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x"></i> İptal
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check"></i> İhaleye Katıl
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
-}
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Auto-hide alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+
+            // Modal verileri doldurma
+            $('#katilimModal').on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget);
+                var ihaleId = button.data('ihale-id');
+                var ihaleAdi = button.data('ihale-adi');
+                var ihaleFiyat = button.data('ihale-fiyat');
+                var minimumKatilim = button.data('minimum-katilim');
+                var maksimumMiktar = button.data('maksimum-miktar');
+
+                var modal = $(this);
+                modal.find('#modalIhaleId').val(ihaleId);
+                modal.find('#modalIhaleAdi').text(ihaleAdi);
+                modal.find('#modalIhaleFiyat').text(ihaleFiyat);
+                modal.find('#talepMiktar').attr('min', minimumKatilim);
+                modal.find('#talepMiktar').attr('max', maksimumMiktar);
+                modal.find('#minimumMiktarText').text('Minimum: ' + minimumKatilim + ' adet, Maksimum: ' + maksimumMiktar + ' adet');
+            });
+
+            // Form validation
+            $('form').on('submit', function(e) {
+                var talepMiktar = parseInt($('#talepMiktar').val());
+                var minimum = parseInt($('#talepMiktar').attr('min'));
+                var maksimum = parseInt($('#talepMiktar').attr('max'));
+
+                if (isNaN(talepMiktar) || talepMiktar < minimum || talepMiktar > maksimum) {
+                    e.preventDefault();
+                    alert('Lütfen geçerli bir miktar giriniz (Min: ' + minimum + ', Max: ' + maksimum + ')');
+                    return false;
+                }
+            });
+        });
+    </script>
+} 

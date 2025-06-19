@@ -27,7 +27,7 @@ namespace PharmaCollectV1.BL.Services
             return _mapper.Map<List<UrunDTO>>(entities);
         }
 
-        public async Task<UrunDTO?> GetByIdAsync(int id)
+        public async Task<UrunDTO> GetByIdAsync(int id)
         {
             var entity = await _urunRepository.GetById(id);
             return _mapper.Map<UrunDTO>(entity);

@@ -1,0 +1,271 @@
+@model PharmaCollectV1.UI.Models.ViewModels.IhaleDetayViewModel
+
+@{
+    ViewData["Title"] = "İhale Detayı";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>İhale Detayı</h2>
+                <a href="@Url.Action("KatilabilecegiIhaleler")" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="row">
+        <!-- İhale Bilgileri -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-gavel"></i> @Model.Ihale.UrunAdi İhalesi
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Ürün:</strong></td>
+                                    <td>@Model.Ihale.UrunAdi</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tedarikçi:</strong></td>
+                                    <td>@Model.Ihale.TedarikciAdi</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hedef Miktar:</strong></td>
+                                    <td><span class="badge bg-info">@Model.Ihale.HedefMiktar adet</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Min. Katılım:</strong></td>
+                                    <td><span class="badge bg-warning text-dark">@Model.Ihale.MinimumKatilim adet</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Maks. Miktar:</strong></td>
+                                    <td><span class="badge bg-warning text-dark">@Model.Ihale.MaksimumMiktar adet</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Piyasa Fiyatı:</strong></td>
+                                    <td><span class="text-danger fw-bold">@Model.Ihale.PiyasaFiyati.ToString("C")</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>İhale Fiyatı:</strong></td>
+                                    <td><span class="text-success fw-bold">@Model.Ihale.UrunIhaleFiyati.ToString("C")</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Başlangıç:</strong></td>
+                                    <td>@Model.Ihale.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bitiş:</strong></td>
+                                    <td>@Model.Ihale.BitisTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Durum:</strong></td>
+                                    <td>
+                                        @if (Model.IhaleDurumu == "Devam Ediyor")
+                                        {
+                                            <span class="badge bg-success">@Model.IhaleDurumu</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@Model.IhaleDurumu</span>
+                                        }
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    @if (Model.KarOrani.HasValue)
+                    {
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-chart-line"></i> Kar Analizi</h6>
+                            <p class="mb-0">
+                                Bu ihalede 
+                                @if (Model.KarOrani.Value > 0)
+                                {
+                                    <span class="text-success fw-bold">+@Model.KarOrani.Value.ToString("F1")% kar</span>
+                                }
+                                else if (Model.KarOrani.Value < 0)
+                                {
+                                    <span class="text-danger fw-bold">@Model.KarOrani.Value.ToString("F1")% zarar</span>
+                                }
+                                else
+                                {
+                                    <span class="text-warning fw-bold">0% kar/zarar yok</span>
+                                }
+                                elde edebilirsiniz.
+                            </p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Katılım Durumu -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-check"></i> Katılım Durumunuz
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.KatildiMi)
+                    {
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> Bu ihaleye katıldınız!
+                        </div>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Talep Miktarınız:</strong></td>
+                                <td><span class="badge bg-primary">@Model.KullaniciKatilimi.TalepMiktar adet</span></td>
+                            </tr>
+                            @if (Model.KarOrani.HasValue)
+                            {
+                                <tr>
+                                    <td><strong>Beklenen Kar:</strong></td>
+                                    <td>
+                                        @if (Model.KarOrani.Value > 0)
+                                        {
+                                            <span class="badge bg-success">+@Model.KarOrani.Value.ToString("F1")%</span>
+                                        }
+                                        else if (Model.KarOrani.Value < 0)
+                                        {
+                                            <span class="badge bg-danger">@Model.KarOrani.Value.ToString("F1")%</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">0%</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    }
+                    else
+                    {
+                        @if (Model.IhaleDurumu == "Devam Ediyor")
+                        {
+                            @if (Model.TicketYeterliMi)
+                            {
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle"></i> Henüz bu ihaleye katılmadınız.
+                                </div>
+                                <form asp-action="IhaleyeKatil" method="post" class="mt-3">
+                                    <input type="hidden" name="ihaleId" value="@Model.Ihale.Id" />
+                                    <div class="mb-3">
+                                        <label for="talepMiktar" class="form-label">Talep Miktarı</label>
+                                        <input type="number" 
+                                               class="form-control" 
+                                               id="talepMiktar" 
+                                               name="talepMiktar" 
+                                               min="@Model.Ihale.MinimumKatilim" 
+                                               max="@Model.Ihale.MaksimumMiktar" 
+                                               value="@Model.Ihale.MinimumKatilim" 
+                                               required>
+                                        <div class="form-text">
+                                            Min: @Model.Ihale.MinimumKatilim - Maks: @Model.Ihale.MaksimumMiktar adet
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100">
+                                        <i class="fas fa-plus"></i> İhaleye Katıl
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <div class="alert alert-danger">
+                                    <i class="fas fa-times-circle"></i> İhaleye katılmak için yeterli ticket'ınız yok.
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="alert alert-secondary">
+                                <i class="fas fa-clock"></i> Bu ihale sona ermiştir.
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <!-- Ticket Durumu -->
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-ticket-alt"></i> Ticket Durumunuz
+                    </h6>
+                </div>
+                <div class="card-body">
+                    @if (Model.TicketYeterliMi)
+                    {
+                        <span class="badge bg-success">Yeterli Ticket</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Yetersiz Ticket</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Katılımcı Eczaneler -->
+    @if (Model.Katilimlar.Any())
+    {
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-users"></i> Katılımcı Eczaneler (@Model.Katilimlar.Count)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Eczane</th>
+                                        <th>Talep Miktarı</th>
+                                        <th>Katılım Durumu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var katilim in Model.Katilimlar)
+                                    {
+                                        <tr>
+                                            <td>@katilim.EczaneAdi</td>
+                                            <td><span class="badge bg-primary">@katilim.TalepMiktar adet</span></td>
+                                            <td><span class="badge bg-success">Katıldı</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div> 

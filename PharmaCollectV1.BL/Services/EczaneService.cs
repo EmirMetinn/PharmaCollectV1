@@ -32,9 +32,15 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<EczaneDTO> GetByIdAsync(int id)
         {
-            var entity = _eczaneRepository.GetById(id);
+            var entity = await _eczaneRepository
+                .GetQueryable()
+                .Include(x => x.Ilce)
+                .ThenInclude(i => i.Il)
+                .FirstOrDefaultAsync(x => x.Id == id);
+
             return _mapper.Map<EczaneDTO>(entity);
         }
+
 
         public async Task AddAsync(EczaneDTO dto)
         {

@@ -24,8 +24,8 @@ namespace PharmaCollectV1.BL.Services
         public async Task<List<SistemAyarDTO>> GetAllAsync()
         {
             var query = await _sistemAyarRepository.GetAll();
-            var list = await query.ToListAsync();
-            return _mapper.Map<List<SistemAyarDTO>>(list);
+            //var list = await query.ToListAsync();
+            return _mapper.Map<List<SistemAyarDTO>>(query);
         }
 
         public async Task<SistemAyarDTO?> GetByIdAsync(int id)

@@ -1,0 +1,96 @@
+﻿@model List<PharmaCollectV1.UI.Models.ViewModels.KatildigiIhaleViewModel>
+
+@{
+    ViewData["Title"] = "Katıldığınız İhaleler";
+}
+
+<h2 class="mb-4">Katıldığınız İhaleler</h2>
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Ürün</th>
+                <th>Hedef Miktar</th>
+                <th>Talep Miktarı</th>
+                <th>Piyasa Fiyatı</th>
+                <th>İhale Fiyatı</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>Tedarikçi</th>
+                <th>İhale Sonucu</th>
+                <th>Kar Durumu</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.UrunAdi</td>
+                    <td>@item.HedefMiktar</td>
+                    <td><strong>@item.TalepMiktar</strong></td>
+                    <td>@item.PiyasaFiyati ₺</td>
+                    <td>@item.UrunIhaleFiyati ₺</td>
+                    <td>@item.BaslangicTarihi.ToShortDateString()</td>
+                    <td>@item.BitisTarihi.ToShortDateString()</td>
+                    <td>@item.TedarikciAdi</td>
+                    <td>
+                        @if (item.IhaleSonucu == "Kazandı")
+                        {
+                            <span class="badge bg-success">@item.IhaleSonucu</span>
+                        }
+                        else if (item.IhaleSonucu == "Kaybetti")
+                        {
+                            <span class="badge bg-danger">@item.IhaleSonucu</span>
+                        }
+                        else if (item.IhaleSonucu == "Devam Ediyor")
+                        {
+                            <span class="badge bg-primary">@item.IhaleSonucu</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@item.IhaleSonucu</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.KarOrani.HasValue)
+                        {
+                            @if (item.KarOrani.Value > 0)
+                            {
+                                <span class="badge bg-success">+@item.KarOrani.Value.ToString("F1")%</span>
+                            }
+                            else if (item.KarOrani.Value < 0)
+                            {
+                                <span class="badge bg-danger">@item.KarOrani.Value.ToString("F1")%</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">0%</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.IhaleDurumu == "Devam Ediyor")
+                        {
+                            <span class="badge bg-success">@item.IhaleDurumu</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@item.IhaleDurumu</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">Henüz hiçbir ihaleye katılmadınız.</div>
+}

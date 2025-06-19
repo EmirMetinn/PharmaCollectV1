@@ -21,21 +21,21 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         _dbSet = _context.Set<T>();
     }
 
-    public async void Add(T entity)
+    public void Add(T entity)
     {
         entity.CreatedDate = DateTime.Now;
         entity.Status = DataStatus.Created;
         _dbSet.Add(entity);
     }
 
-    public async void Update(T entity)
+    public void Update(T entity)
     {
         entity.UpdatedDate = DateTime.Now;
         entity.Status = DataStatus.Updated;
         _dbSet.Update(entity);
     }
 
-    public async void Delete(T entity) // Soft delete
+    public void Delete(T entity) // Soft delete
     {
         entity.DeletedDate = DateTime.Now;
         entity.Status = DataStatus.Deleted;
@@ -57,10 +57,15 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         return  _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status == DataStatus.Deleted);
     }
 
-    public  Task<IQueryable<T>> GetAll()
+    public  async Task<IEnumerable<T>> GetAll()
     {
-        return (Task<IQueryable<T>>)_dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
+        return await _dbSet.Where(x => x.Status != DataStatus.Deleted).ToListAsync();
     }
+    public IQueryable<T> GetQueryable()
+    {
+        return _dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
+    }
+
 
     public Task<IQueryable<T>> GetAllDeleted()
     {
@@ -93,6 +98,8 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         entity.Status = DataStatus.Updated;
         Update(entity);
     }
+    
+
 
 }
 

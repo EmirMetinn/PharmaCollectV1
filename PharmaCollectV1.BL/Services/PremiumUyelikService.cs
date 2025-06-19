@@ -27,8 +27,8 @@ namespace PharmaCollectV1.BL.Services
         public async Task<List<PremiumUyelikDTO>> GetAllAsync()
         {
             var query = await _premiumUyelikRepository.GetAll();
-            var list = await query.ToListAsync();
-            return _mapper.Map<List<PremiumUyelikDTO>>(list);
+            //var list = await query.ToListAsync();
+            return _mapper.Map<List<PremiumUyelikDTO>>(query);
         }
 
         public async Task<PremiumUyelikDTO> GetByIdAsync(int id)

@@ -7,6 +7,14 @@
 <div class="container mt-4">
     <h2 class="mb-4">Eczane Paneli</h2>
 
+    <!-- Bildirimler Bölümü -->
+    <div class="row mb-4">
+        <div class="col-12">
+            @await Component.InvokeAsync("Bildirim")
+        </div>
+    </div>
+
+    <!-- İstatistik Kartları -->
     <div class="row">
         <div class="col-md-3 mb-3">
             <div class="card shadow-sm border-primary">

@@ -40,6 +40,8 @@ namespace PharmaCollectV1.BL
             services.AddScoped<ISurucuBolgeAtamaService, SurucuBolgeAtamaService>();
             services.AddScoped<ITedarikciService, TedarikciService>();
             services.AddScoped<IIPGirisTakibiService, IPGirisTakibiService>();
+            services.AddScoped<IBildirimService, BildirimService>();
+            services.AddScoped<IUrunService, UrunService>(); // ✅ Eksik servis eklendi
             
             // Gemini AI ve Rota Optimizasyon Servisleri
             services.AddScoped<RotaOptimizasyonService>();
@@ -81,12 +83,14 @@ namespace PharmaCollectV1.BL
             services.AddScoped<IRepository<SurucuBolgeAtama>, GenericRepository<SurucuBolgeAtama>>();
             services.AddScoped<IRepository<Urun>, GenericRepository<Urun>>();
             services.AddScoped<IRepository<Tedarikci>, GenericRepository<Tedarikci>>();
+            services.AddScoped<IRepository<Bildirim>, GenericRepository<Bildirim>>();
 
             // DbContext
             services.AddDbContext<PharmaCollectDbContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+
 
             return services;
         }

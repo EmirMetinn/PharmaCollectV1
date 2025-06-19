@@ -9,5 +9,8 @@ namespace PharmaCollectV1.UI.Models.ViewModels
         public bool TicketYeterliMi { get; set; }
         public bool KatildiMi { get; set; }
         public decimal BeklenenKar { get; set; }
+        public IhaleKatilimDTO? KullaniciKatilimi { get; set; }
+        public decimal? KarOrani { get; set; }
+        public string IhaleDurumu { get; set; }
     }
 }
