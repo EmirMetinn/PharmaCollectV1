@@ -10,7 +10,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
+public class GenericRepository<T> : IRepository<T> where T : BaseEntity
 {
     protected readonly PharmaCollectDbContext _context;
     protected readonly DbSet<T> _dbSet;
@@ -57,6 +57,7 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         return _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status == DataStatus.Deleted);
     }
 
+
     public async Task<List<T>> GetAll()
     {
         return await _dbSet.Where(x => x.Status != DataStatus.Deleted).ToListAsync();
@@ -74,15 +75,21 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
 
     public async Task<List<T>> GetAllWithIncludes()
     {
-        var query = _dbSet.AsQueryable();
-        var navigations = _context.Model.FindEntityType(typeof(T))?
-            .GetNavigations().Select(n => n.Name);
-
-        if (navigations != null)
+        // Önce silinmemiş kayıtları filtrele
+        var query = _dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
+        
+        // Tüm navigasyon özelliklerini otomatik olarak dahil et
+        var entityType = _context.Model.FindEntityType(typeof(T));
+        if (entityType != null)
         {
-            foreach (var nav in navigations)
-                query = query.Include(nav);
+            var navigations = entityType.GetNavigations();
+            foreach (var navigation in navigations)
+            {
+                query = query.Include(navigation.Name);
+            }
         }
+
+
 
         return await query.ToListAsync();
     }
@@ -93,6 +100,5 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         entity.Status = DataStatus.Updated;
         Update(entity);
     }
-
 }
 

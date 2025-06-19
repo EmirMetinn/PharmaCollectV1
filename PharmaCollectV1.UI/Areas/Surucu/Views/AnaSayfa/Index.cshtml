@@ -6,8 +6,13 @@
     
     // İstatistik hesaplamaları
     var aktifGorevSayisi = Model.Ihaleler?.Count(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif) ?? 0;
+    var tamamlananGorevSayisi = Model.Ihaleler?.Count(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Tamamlandi) ?? 0;
     var bekleyenGorevSayisi = 0;
     var toplamEczaneSayisi = Model.Teslimatlar?.Count ?? 0;
+    
+    // İhaleleri aktif ve tamamlanmış olarak ayır
+    var aktifIhaleler = Model.Ihaleler?.Where(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif).ToList() ?? new List<PharmaCollectV1.BL.DTOs.IhaleDTO>();
+    var tamamlananIhaleler = Model.Ihaleler?.Where(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Tamamlandi).ToList() ?? new List<PharmaCollectV1.BL.DTOs.IhaleDTO>();
 }
 
 <div class="container-fluid mt-4">
@@ -66,75 +71,74 @@
             <div class="card panel-karti bg-info text-white">
                 <div class="card-body text-center">
                     <i class="bi bi-truck fs-1 mb-2"></i>
-                    <h5>Kazanç</h5>
-                    <h3>₺0</h3>
+                    <h5>Tamamlanan</h5>
+                    <h3>@tamamlananGorevSayisi</h3>
                 </div>
             </div>
         </div>
     </div>
 
-    @if (Model.Ihaleler != null && Model.Ihaleler.Any())
-    {
-        <!-- Atanmış İhaleler -->
-        <div class="row">
-            <div class="col-12">
-                <h3 class="mb-4">
-                    <i class="bi bi-list-task me-2"></i>
-                    Atanmış İhaleler
+    <!-- Teslimat Bekleyen İhaleler Bölümü -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="mb-0">
+                    <i class="bi bi-hourglass-split me-2"></i>
+                    Teslimat Bekleyen İhaleler
                 </h3>
+                <div class="btn-group">
+                    <a href="@Url.Action("Gecmis", "Teslimat")" class="btn btn-outline-secondary">
+                        <i class="bi bi-clock-history me-1"></i>Teslimat Geçmişi
+                    </a>
+                </div>
             </div>
         </div>
+    </div>
 
+    @if (aktifIhaleler.Any())
+    {
         <div class="row">
-            @foreach (var ihale in Model.Ihaleler)
+            @foreach (var ihale in aktifIhaleler)
             {
-                <div class="col-lg-6 mb-4">
-                    <div class="card panel-karti shadow-sm">
+                <div class="col-md-6 mb-4">
+                    <div class="card ihale-karti shadow-sm h-100">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">@ihale.UrunAdi</h5>
-                            @if (ihale.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif)
-                            {
-                                <span class="durum-rozeti bg-success">Aktif</span>
-                            }
-                            else if (ihale.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Tamamlandi)
-                            {
-                                <span class="durum-rozeti bg-secondary">Tamamlandı</span>
-                            }
-                            else
-                            {
-                                <span class="durum-rozeti bg-secondary">@ihale.Durum</span>
-                            }
+                            <h5 class="mb-0">İhale #@ihale.Id: @ihale.UrunAdi</h5>
+                            <span class="badge bg-success">Aktif</span>
                         </div>
                         <div class="card-body">
                             <div class="row mb-3">
-                                <div class="col-6">
-                                    <small class="text-muted">Tedarikçi</small>
-                                    <p class="mb-0 fw-bold">@ihale.TedarikciAdi</p>
+                                <div class="col-md-6">
+                                    <p><strong>Tedarikçi:</strong> @ihale.TedarikciAdi</p>
+                                    <p><strong>Başlangıç:</strong> @ihale.BaslangicTarihi.ToString("dd/MM/yyyy")</p>
                                 </div>
-                                <div class="col-6">
-                                    <small class="text-muted">İlçeler</small>
-                                    <p class="mb-0 fw-bold">@(string.Join(", ", ihale.IhaleIlceler ?? new List<string>()))</p>
+                                <div class="col-md-6">
+                                    <p><strong>İlçeler:</strong> @(string.Join(", ", ihale.IhaleIlceler ?? new List<string>()))</p>
+                                    <p>
+                                        <strong>Teslim Tarihi:</strong> 
+                                        <span class="badge bg-danger text-white p-2">
+                                            <i class="bi bi-calendar-event me-1"></i>
+                                            @ihale.BitisTarihi.ToString("dd/MM/yyyy")
+                                        </span>
+                                    </p>
                                 </div>
                             </div>
-
-                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                                @if (ihale.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif)
-                                {
-                                    <a href="@Url.Action("Detaylar", "Teslimat", new { ihaleId = ihale.Id })" 
-                                       class="btn btn-primary btn-sm">
-                                        <i class="bi bi-eye me-1"></i>Detay Görüntüle
-                                    </a>
-                                    <a href="@Url.Action("Rota", "Teslimat", new { ihaleId = ihale.Id })" 
-                                       class="btn btn-success btn-sm">
-                                        <i class="bi bi-geo-alt me-1"></i>Rotayı Gör
-                                    </a>
-                                }
-                                else
-                                {
-                                    <button class="btn btn-secondary btn-sm" disabled>
-                                        <i class="bi bi-clock me-1"></i>Tamamlandı
-                                    </button>
-                                }
+                            
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 0%;" 
+                                     aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                            </div>
+                            
+                            <a href="@Url.Action("Detaylar", "Teslimat", new { ihaleId = ihale.Id })" 
+                               class="btn btn-primary btn-lg w-100 mb-2">
+                                <i class="bi bi-box-arrow-right me-2"></i>Teslimat Detaylarını Görüntüle
+                            </a>
+                            
+                            <div class="d-flex justify-content-between mt-2">
+                                <a href="@Url.Action("Rota", "Teslimat", new { ihaleId = ihale.Id })" 
+                                   class="btn btn-outline-success flex-grow-1">
+                                    <i class="bi bi-geo-alt me-1"></i>Rota Oluştur
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -148,56 +152,119 @@
         <div class="row">
             <div class="col-12">
                 <div class="card panel-karti">
-                    <div class="card-body text-center py-5">
-                        <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
-                        <h4 class="text-muted mt-3">Henüz Atanmış İhale Bulunmuyor</h4>
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                        <h4 class="text-muted mt-3">Bekleyen İhale Bulunmuyor</h4>
                         <p class="text-muted">
-                            Size henüz bir ihale atanmamış. Yeni ihaleler atandığında burada görüntülenecektir.
+                            Şu anda teslimat bekleyen aktif bir ihale bulunmuyor.
                         </p>
-                        @if (!string.IsNullOrEmpty(ViewBag.HataMesaji as string))
-                        {
-                            <small class="text-danger">
-                                <i class="bi bi-exclamation-triangle me-1"></i>
-                                Veriler yüklenemedi. Sayfayı yenilemeyi deneyin.
-                            </small>
-                        }
                     </div>
                 </div>
             </div>
         </div>
     }
+    
+    <!-- Teslimat Geçmişi Bölümü -->
+    <div class="row mt-5 mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="mb-0">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Tamamlanan İhaleler
+                </h3>
+                <a href="@Url.Action("Gecmis", "Teslimat")" class="btn btn-outline-primary">
+                    <i class="bi bi-list-ul me-1"></i>Tüm Geçmişi Görüntüle
+                </a>
+            </div>
+        </div>
+    </div>
 
-    <h2>@Model.Surucu?.AdSoyad</h2>
-
-    <h3>Teslimatlar</h3>
-    <ul>
-    @foreach(var teslimat in Model.Teslimatlar)
+    @if (tamamlananIhaleler.Any())
     {
-        <li>@teslimat.Id - @teslimat.TeslimatTarihi - @teslimat.Durum</li>
+        <div class="row">
+            @foreach (var ihale in tamamlananIhaleler.Take(2)) // Sadece son 2 tamamlanan ihaleyi göster
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card ihale-karti shadow-sm h-100 border-secondary">
+                        <div class="card-header d-flex justify-content-between align-items-center bg-light">
+                            <h5 class="mb-0">İhale #@ihale.Id: @ihale.UrunAdi</h5>
+                            <span class="badge bg-secondary">Tamamlandı</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <p><strong>Tedarikçi:</strong> @ihale.TedarikciAdi</p>
+                                    <p><strong>Başlangıç:</strong> @ihale.BaslangicTarihi.ToString("dd/MM/yyyy")</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>İlçeler:</strong> @(string.Join(", ", ihale.IhaleIlceler ?? new List<string>()))</p>
+                                    <p>
+                                        <strong>Teslim Edildi:</strong> 
+                                        <span class="badge bg-success text-white p-2">
+                                            <i class="bi bi-calendar-check me-1"></i>
+                                            @ihale.BitisTarihi.ToString("dd/MM/yyyy")
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 100%;" 
+                                     aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">100%</div>
+                            </div>
+                            
+                            <a href="@Url.Action("Detaylar", "Teslimat", new { ihaleId = ihale.Id })" 
+                               class="btn btn-secondary btn-lg w-100">
+                                <i class="bi bi-eye me-2"></i>Detayları Görüntüle
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        
+        @if(tamamlananIhaleler.Count > 2)
+        {
+            <div class="text-center mt-2 mb-4">
+                <a href="@Url.Action("Gecmis", "Teslimat")" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-right me-1"></i>Tüm Tamamlanan İhaleleri Görüntüle (@tamamlananIhaleler.Count)
+                </a>
+            </div>
+        }
     }
-    </ul>
-
-    <h3>İhaleler</h3>
-    <ul>
-    @foreach(var ihale in Model.Ihaleler)
+    else
     {
-        <li>@ihale.Id - @ihale.BaslangicTarihi</li>
+        <!-- Veri yoksa gösterilecek mesaj -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card panel-karti">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                        <h4 class="text-muted mt-3">Tamamlanan İhale Bulunmuyor</h4>
+                        <p class="text-muted">
+                            Henüz tamamladığınız bir ihale bulunmuyor.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
     }
-    </ul>
 </div>
 
 @section Scripts {
     <script>
         // Panel kartlarına hover efekti ekle
         document.addEventListener('DOMContentLoaded', function() {
-            const kartlar = document.querySelectorAll('.panel-karti');
+            const kartlar = document.querySelectorAll('.panel-karti, .ihale-karti');
             kartlar.forEach((kart) => {
                 kart.addEventListener('mouseenter', function() {
                     this.style.transform = 'translateY(-5px)';
                     this.style.transition = 'transform 0.3s ease';
+                    this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
                 });
                 kart.addEventListener('mouseleave', function() {
                     this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '';
                 });
             });
         });
