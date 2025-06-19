@@ -51,5 +51,27 @@ namespace PharmaCollectV1.UI.Areas.Surucu.Controllers
                 });
             }
         }
+
+        public async Task<IActionResult> Profil()
+        {
+            try
+            {
+                var surucuId = 1; // Geçici olarak ID=1
+                var surucu = await _surucuService.GetByIdAsync(surucuId);
+                
+                if (surucu == null)
+                {
+                    ViewBag.HataMesaji = "Sürücü bilgileri bulunamadı.";
+                    return View(new SurucuDTO());
+                }
+                
+                return View(surucu);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.HataMesaji = "Profil bilgileri yüklenirken bir hata oluştu.";
+                return View(new SurucuDTO());
+            }
+        }
     }
 } 

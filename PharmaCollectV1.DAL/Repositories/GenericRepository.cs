@@ -10,7 +10,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
+public class GenericRepository<T> : IRepository<T> where T : BaseEntity
 {
     protected readonly PharmaCollectDbContext _context;
     protected readonly DbSet<T> _dbSet;
@@ -52,39 +52,43 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         return await _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status != DataStatus.Deleted);
     }
 
-    public  Task<T> GetDeletedById(int id)
+    public Task<T> GetDeletedById(int id)
     {
-        return  _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status == DataStatus.Deleted);
+        return _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status == DataStatus.Deleted);
     }
 
-    public  Task<IQueryable<T>> GetAll()
+    public async Task<IQueryable<T>> GetAll()
     {
-        return (Task<IQueryable<T>>)_dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
+        return _dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
     }
 
-    public Task<IQueryable<T>> GetAllDeleted()
+    public async Task<IQueryable<T>> GetAllDeleted()
     {
-        return (Task<IQueryable<T>>)_dbSet.Where(x => x.Status == DataStatus.Deleted).AsQueryable();
+        return _dbSet.Where(x => x.Status == DataStatus.Deleted).AsQueryable();
     }
 
-    public Task<IQueryable<T>> Search(Expression<Func<T, bool>> predicate)
+    public async Task<IQueryable<T>> Search(Expression<Func<T, bool>> predicate)
     {
-        return (Task<IQueryable<T>>)_dbSet.Where(predicate);
+        return _dbSet.Where(predicate);
     }
 
-    public Task<IQueryable<T>> GetAllWithIncludes()
+    public async Task<IQueryable<T>> GetAllWithIncludes()
     {
-        var query = _dbSet.AsQueryable();
-        var navigations = _context.Model.FindEntityType(typeof(T))?
-            .GetNavigations().Select(n => n.Name);
-
-        if (navigations != null)
+        // Önce silinmemiş kayıtları filtrele
+        var query = _dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
+        
+        // Tüm navigasyon özelliklerini otomatik olarak dahil et
+        var entityType = _context.Model.FindEntityType(typeof(T));
+        if (entityType != null)
         {
-            foreach (var nav in navigations)
-                query = query.Include(nav);
+            var navigations = entityType.GetNavigations();
+            foreach (var navigation in navigations)
+            {
+                query = query.Include(navigation.Name);
+            }
         }
-
-        return (Task<IQueryable<T>>)query;
+        
+        return query;
     }
 
     public async void RecoverDeleted(T entity)
@@ -93,6 +97,5 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         entity.Status = DataStatus.Updated;
         Update(entity);
     }
-
 }
 

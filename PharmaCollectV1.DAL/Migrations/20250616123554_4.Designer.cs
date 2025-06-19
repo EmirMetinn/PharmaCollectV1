@@ -12,8 +12,8 @@ using PharmaCollectV1.DAL.Context;
 namespace PharmaCollectV1.DAL.Migrations
 {
     [DbContext(typeof(PharmaCollectDbContext))]
-    [Migration("20250604134706_v4")]
-    partial class v4
+    [Migration("20250616123554_4")]
+    partial class _4
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -293,6 +293,9 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Durum")
+                        .HasColumnType("int");
+
                     b.Property<int>("HedefMiktar")
                         .HasColumnType("int");
 
@@ -338,6 +341,7 @@ namespace PharmaCollectV1.DAL.Migrations
                             BaslangicTarihi = new DateTime(2023, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             BitisTarihi = new DateTime(2023, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
                             HedefMiktar = 1000,
                             KapanisTarihi = new DateTime(2023, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MaksimumMiktar = 200,
@@ -354,6 +358,7 @@ namespace PharmaCollectV1.DAL.Migrations
                             BaslangicTarihi = new DateTime(2023, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             BitisTarihi = new DateTime(2023, 1, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 1,
                             HedefMiktar = 500,
                             KapanisTarihi = new DateTime(2023, 1, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MaksimumMiktar = 150,
@@ -370,6 +375,7 @@ namespace PharmaCollectV1.DAL.Migrations
                             BaslangicTarihi = new DateTime(2023, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             BitisTarihi = new DateTime(2023, 1, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
                             HedefMiktar = 800,
                             KapanisTarihi = new DateTime(2023, 1, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MaksimumMiktar = 180,
@@ -489,6 +495,9 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Durum")
+                        .HasColumnType("int");
+
                     b.Property<int>("EczaneId")
                         .HasColumnType("int");
 
@@ -517,6 +526,7 @@ namespace PharmaCollectV1.DAL.Migrations
                         {
                             Id = 1,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
                             EczaneId = 1,
                             IhaleId = 1,
                             Status = 1,
@@ -526,6 +536,7 @@ namespace PharmaCollectV1.DAL.Migrations
                         {
                             Id = 2,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
                             EczaneId = 2,
                             IhaleId = 1,
                             Status = 1,
@@ -535,6 +546,7 @@ namespace PharmaCollectV1.DAL.Migrations
                         {
                             Id = 3,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
                             EczaneId = 1,
                             IhaleId = 3,
                             Status = 1,
@@ -544,6 +556,7 @@ namespace PharmaCollectV1.DAL.Migrations
                         {
                             Id = 4,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Durum = 2,
                             EczaneId = 5,
                             IhaleId = 3,
                             Status = 1,

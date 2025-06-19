@@ -5,7 +5,7 @@
 namespace PharmaCollectV1.DAL.Migrations
 {
     /// <inheritdoc />
-    public partial class v6 : Migration
+    public partial class _4 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

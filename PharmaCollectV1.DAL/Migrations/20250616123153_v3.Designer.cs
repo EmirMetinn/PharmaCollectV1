@@ -12,8 +12,8 @@ using PharmaCollectV1.DAL.Context;
 namespace PharmaCollectV1.DAL.Migrations
 {
     [DbContext(typeof(PharmaCollectDbContext))]
-    [Migration("20250604141014_v5")]
-    partial class v5
+    [Migration("20250616123153_v3")]
+    partial class v3
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
