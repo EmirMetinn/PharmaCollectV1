@@ -1,0 +1,239 @@
+@model PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel
+
+@{
+    ViewData["Title"] = "Eczane Detayları";
+    Layout = "~/Areas/Eczane/Views/Shared/_Layout.cshtml";
+}
+
+@section PageHeader {
+    <div class="page-header bg-gradient-primary text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="page-title mb-2">
+                        <i class="bi bi-building me-2"></i>@Model.EczaneAdi
+                    </h1>
+                    <p class="page-subtitle mb-0">
+                        <i class="bi bi-info-circle me-1"></i>Eczane Detay Bilgileri
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="page-actions">
+                        <a asp-area="Eczane" asp-controller="Eczane" asp-action="Edit" asp-route-id="@Model.Id" 
+                           class="btn btn-light me-2">
+                            <i class="bi bi-pencil-square me-1"></i>Düzenle
+                        </a>
+                        <a asp-area="Eczane" asp-controller="Eczane" asp-action="Index" 
+                           class="btn btn-outline-light">
+                            <i class="bi bi-arrow-left me-1"></i>Geri
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container mt-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-light p-3 rounded">
+            <li class="breadcrumb-item">
+                <a asp-area="Eczane" asp-controller="Eczane" asp-action="Index">
+                    <i class="bi bi-capsule me-1"></i>Eczaneler
+                </a>
+            </li>
+            <li class="breadcrumb-item active text-primary" aria-current="page">
+                <i class="bi bi-info-circle me-1"></i>Detaylar
+            </li>
+        </ol>
+    </nav>
+
+    <!-- Ana Kart -->
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-gradient-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">
+                    <i class="bi bi-building me-2"></i>@Model.EczaneAdi
+                </h4>
+                <div class="btn-group">
+                    <a asp-area="Eczane" asp-controller="Eczane" asp-action="Edit" asp-route-id="@Model.Id" 
+                       class="btn btn-light btn-sm">
+                        <i class="bi bi-pencil-square me-1"></i>Düzenle
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <!-- Sol Kolon - Temel Bilgiler -->
+                <div class="col-lg-8">
+                    <h5 class="text-primary mb-3">
+                        <i class="bi bi-info-circle me-2"></i>Temel Bilgiler
+                    </h5>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="form-label fw-bold text-muted">
+                                    <i class="bi bi-building me-1"></i>Eczane Adı
+                                </label>
+                                <p class="form-control-plaintext bg-light p-2 rounded">@Model.EczaneAdi</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="form-label fw-bold text-muted">
+                                    <i class="bi bi-person me-1"></i>Eczane Sahibi
+                                </label>
+                                <p class="form-control-plaintext bg-light p-2 rounded">@Model.SahipAdSoyad</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="form-label fw-bold text-muted">
+                                    <i class="bi bi-telephone me-1"></i>Telefon
+                                </label>
+                                <p class="form-control-plaintext bg-light p-2 rounded">
+                                    <a href="tel:@Model.Telefon" class="text-decoration-none">@Model.Telefon</a>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="form-label fw-bold text-muted">
+                                    <i class="bi bi-geo-alt me-1"></i>İlçe
+                                </label>
+                                <p class="form-control-plaintext bg-light p-2 rounded">@Model.IlceAdi</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="info-item">
+                                <label class="form-label fw-bold text-muted">
+                                    <i class="bi bi-map me-1"></i>Adres
+                                </label>
+                                <p class="form-control-plaintext bg-light p-2 rounded">@Model.Adres</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sağ Kolon - Finansal Bilgiler -->
+                <div class="col-lg-4">
+                    <h5 class="text-success mb-3">
+                        <i class="bi bi-cash-coin me-2"></i>Finansal Durum
+                    </h5>
+                    
+                    <!-- Bakiye Kartı -->
+                    <div class="card border-success mb-3">
+                        <div class="card-body text-center">
+                            <div class="display-6 text-success mb-2">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                            <h6 class="card-title text-muted">Mevcut Bakiye</h6>
+                            <h4 class="card-text text-success fw-bold">₺@Model.Bakiye.ToString("N2")</h4>
+                        </div>
+                    </div>
+                    
+                    <!-- Ticket Kartı -->
+                    <div class="card border-info mb-3">
+                        <div class="card-body text-center">
+                            <div class="display-6 text-info mb-2">
+                                <i class="bi bi-ticket-perforated"></i>
+                            </div>
+                            <h6 class="card-title text-muted">Ticket Sayısı</h6>
+                            <h4 class="card-text text-info fw-bold">@Model.TicketAdet</h4>
+                        </div>
+                    </div>
+                    
+                    <!-- Hızlı İşlemler -->
+                    <div class="card border-warning">
+                        <div class="card-header bg-warning text-dark">
+                            <h6 class="mb-0">
+                                <i class="bi bi-lightning me-1"></i>Hızlı İşlemler
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a asp-area="Eczane" asp-controller="Eczane" asp-action="BakiyeYukle" 
+                                   class="btn btn-outline-success btn-sm">
+                                    <i class="bi bi-plus-circle me-1"></i>Bakiye Yükle
+                                </a>
+                                <a asp-area="Eczane" asp-controller="Eczane" asp-action="TicketSatinAl" 
+                                   class="btn btn-outline-info btn-sm">
+                                    <i class="bi bi-ticket me-1"></i>Ticket Satın Al
+                                </a>
+                                <a asp-area="Eczane" asp-controller="Eczane" asp-action="KatilabilecegiIhaleler" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-hammer me-1"></i>İhaleleri Gör
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kart Alt Kısmı - Butonlar -->
+        <div class="card-footer bg-light">
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">
+                    <i class="bi bi-clock me-1"></i>Son güncelleme: @DateTime.Now.ToString("dd.MM.yyyy HH:mm")
+                </small>
+                <div class="btn-group">
+                    <a asp-area="Eczane" asp-controller="Eczane" asp-action="Edit" asp-route-id="@Model.Id" 
+                       class="btn btn-primary">
+                        <i class="bi bi-pencil-square me-1"></i>Düzenle
+                    </a>
+                    <a asp-area="Eczane" asp-controller="Eczane" asp-action="Index" 
+                       class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Listeye Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.info-item {
+    margin-bottom: 1rem;
+}
+
+.info-item label {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.info-item p {
+    font-size: 1rem;
+    margin-bottom: 0;
+    border: 1px solid #e9ecef;
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.btn-group .btn {
+    transition: all 0.2s ease;
+}
+
+.btn-group .btn:hover {
+    transform: translateY(-1px);
+}
+</style> 

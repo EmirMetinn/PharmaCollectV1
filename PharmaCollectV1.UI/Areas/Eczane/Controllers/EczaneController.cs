@@ -185,6 +185,30 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
             return RedirectToAction("Index");
         }
 
+        public async Task<IActionResult> Detail(int id)
+        {
+            var dto = await _eczaneService.GetByIdAsync(id);
+            if (dto == null) return NotFound();
+
+            // İlçe adını al
+            var ilce = await _ilceService.GetByIdAsync(dto.IlceId);
+
+            var model = new EczaneViewModel
+            {
+                Id = dto.Id,
+                EczaneAdi = dto.EczaneAdi,
+                SahipAdSoyad = dto.SahipAdSoyad,
+                Adres = dto.Adres,
+                Telefon = dto.Telefon,
+                TicketAdet = dto.TicketAdet,
+                Bakiye = dto.Bakiye,
+                IlceId = dto.IlceId,
+                IlceAdi = ilce?.Ad ?? "Bilinmiyor"
+            };
+
+            return View(model);
+        }
+
         public async Task<IActionResult> Delete(int id)
         {
             var dto = await _eczaneService.GetByIdAsync(id);

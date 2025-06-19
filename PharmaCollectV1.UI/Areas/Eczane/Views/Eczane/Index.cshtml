@@ -1,6 +1,7 @@
 ﻿@model List<PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel>
 @{
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Areas/Eczane/Views/Shared/_Layout.cshtml";
+    ViewBag.HidePageHeader = true; // Bu sayfada PageHeader gizle
 }
 
 <div class="container mt-5">
@@ -162,8 +163,8 @@
                                     <a asp-area="Eczane" asp-controller="Eczane" asp-action="Edit" asp-route-id="@Model[i].Id" class="btn btn-sm btn-outline-primary me-1">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
-                                    <a asp-area="Eczane" asp-action="Details" asp-controller="Eczane" asp-route-id="@Model[i].Id" class="btn btn-sm btn-outline-info" title="Detaylar">
-                                        <i class="bi bi-info-circle"></i>
+                                    <a asp-area="Eczane" asp-controller="Eczane" asp-action="Detail" asp-route-id="@Model[i].Id" class="btn btn-sm btn-outline-info" title="Detaylar">
+                                        <i class="bi bi-eye"></i>
                                     </a>
 
                                     <a asp-area="Eczane" asp-action="Delete" asp-controller="Eczane" asp-route-id="@Model[i].Id" class="btn btn-sm btn-outline-danger" title="Sil">

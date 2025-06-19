@@ -90,6 +90,53 @@
         body {
             padding-top: 70px;
         }
+        
+        /* PageHeader Stilleri */
+        .page-header-section {
+            margin-bottom: 0;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #007bff, #0056b3) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        
+        .page-actions .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .page-actions .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .media (max-width: 768px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .page-actions {
+                margin-top: 1rem;
+                text-align: center !important;
+            }
+            
+            .page-actions .btn {
+                margin-bottom: 0.5rem;
+            }
+        }
     </style>
 
     <!-- jQuery (AJAX işlemleri için) -->
@@ -197,6 +244,14 @@
             });
         }
     </script>
+
+    <!-- 🌍 PageHeader Section (Conditional) -->
+    @if (ViewBag.HidePageHeader != true && IsSectionDefined("PageHeader"))
+    {
+        <div class="page-header-section">
+            @RenderSection("PageHeader", required: false)
+        </div>
+    }
 
     <!-- 🌍 Ana içerik -->
     <div class="container mt-3">
