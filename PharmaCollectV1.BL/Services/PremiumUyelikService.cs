@@ -26,8 +26,7 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<PremiumUyelikDTO>> GetAllAsync()
         {
-            var query = await _premiumUyelikRepository.GetAll();
-            var list = await query.ToListAsync();
+            var list = await _premiumUyelikRepository.GetAll();
             return _mapper.Map<List<PremiumUyelikDTO>>(list);
         }
 
@@ -49,7 +48,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<PremiumUyelik>(dto);
 
             if (entity == null)
-                throw new Exception("Premiun üyelik bulunamadý");
+                throw new Exception("Premiun ï¿½yelik bulunamadï¿½");
 
             _premiumUyelikRepository.Update(entity);
             await _unitOfWork.SaveAsync();

@@ -52,27 +52,27 @@ public interface IRepository<T> where T : class
     /// hepsini getirme
     /// </summary>
     /// <returns></returns>
-    public Task<IQueryable<T>> GetAll();
+    public Task<List<T>> GetAll();
 
     /// <summary>
     /// Silinenlerin hepsini getir 
     /// </summary>
     /// <returns></returns>
-    public Task<IQueryable<T>> GetAllDeleted();
+    public Task<List<T>> GetAllDeleted();
 
     /// <summary>
     /// Kritere göre arama
     /// </summary>
     /// <param name="predicate"></param>
     /// <returns></returns>
-    public Task<IQueryable<T>> Search(Expression<Func<T, bool>> predicate);
+    public Task<List<T>> Search(Expression<Func<T, bool>> predicate);
 
 
     /// <summary>
     /// Getirilmek istenen nesnelerin bütün navigationlarıyla beraber getirilmesi
     /// </summary>
     /// <returns></returns>
-    public  Task<IQueryable<T>> GetAllWithIncludes();
+    public Task<List<T>> GetAllWithIncludes();
 
 
 

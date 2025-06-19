@@ -26,8 +26,7 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<OdemeGecmisiDTO>> GetAllAsync()
         {
-            var query = await _odemeGecmisiRepository.GetAll();
-            var list = await query.ToListAsync();
+            var list = await _odemeGecmisiRepository.GetAll();
             return _mapper.Map<List<OdemeGecmisiDTO>>(list);
         }
 
@@ -49,7 +48,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<OdemeGecmisi>(dto);
 
             if (entity == null)
-                throw new Exception("Ödeme geçmiþi bulunamadý");
+                throw new Exception("ï¿½deme geï¿½miï¿½i bulunamadï¿½");
 
             _odemeGecmisiRepository.Update(entity);
             await _unitOfWork.SaveAsync();

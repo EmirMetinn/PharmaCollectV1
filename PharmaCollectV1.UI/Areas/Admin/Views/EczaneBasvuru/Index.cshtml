@@ -1,0 +1,37 @@
+@model IEnumerable<PharmaCollectV1.BL.DTOs.EczaneDTO>
+@{
+    ViewData["Title"] = "Eczane Başvuruları";
+}
+<h2>Eczane Başvuruları (Onay Bekleyenler)</h2>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Eczane Adı</th>
+            <th>Sahibi</th>
+            <th>E-posta</th>
+            <th>Başvuru Tarihi</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var eczane in Model)
+    {
+        <tr>
+            <td>@eczane.EczaneAdi</td>
+            <td>@eczane.SahipAdSoyad</td>
+            <td>@eczane.EPosta</td>
+            <td>@eczane.CreatedDate.ToString("dd.MM.yyyy")</td>
+            <td>
+                <form asp-action="Onayla" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@eczane.Id" />
+                    <button type="submit" class="btn btn-success btn-sm">Onayla</button>
+                </form>
+                <form asp-action="Reddet" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@eczane.Id" />
+                    <button type="submit" class="btn btn-danger btn-sm">Reddet</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table> 

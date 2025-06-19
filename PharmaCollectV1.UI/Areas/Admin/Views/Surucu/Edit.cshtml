@@ -1,0 +1,28 @@
+@model PharmaCollectV1.BL.DTOs.SurucuDTO
+@{
+    ViewData["Title"] = "Sürücü Düzenle";
+}
+<h2>Sürücü Düzenle</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <input type="hidden" name="KullaniciId" value="@Model.KullaniciId" />
+    <div class="mb-3">
+        <label for="adSoyad" class="form-label">Ad Soyad</label>
+        <input type="text" class="form-control" id="adSoyad" name="AdSoyad" value="@Model.AdSoyad" required />
+    </div>
+    <div class="mb-3">
+        <label for="telefon" class="form-label">Telefon</label>
+        <input type="text" class="form-control" id="telefon" name="Telefon" value="@Model.Telefon" />
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">İptal</a>
+</form>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger mt-3">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+} 

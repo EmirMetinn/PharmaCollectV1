@@ -18,5 +18,7 @@ namespace PharmaCollectV1.Core.Entities.Concrete
         public ICollection<OdemeGecmisi> OdemeGecmisleri { get; set; }
         public ICollection<BakiyeIslem> BakiyeIslemleri { get; set; }
         public ICollection<PremiumUyelik> PremiumUyelikler { get; set; }
+        public string? KullaniciId { get; set; }
+        public bool OnaylandiMi { get; set; } = false;
     }
 } 

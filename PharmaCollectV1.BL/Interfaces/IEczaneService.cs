@@ -11,5 +11,9 @@ namespace PharmaCollectV1.BL.Interfaces
         Task AddAsync(EczaneDTO dto);
         Task UpdateAsync(EczaneDTO dto);
         Task DeleteAsync(EczaneDTO dto);
+        Task<EczaneDTO> GetByKullaniciIdAsync(string kullaniciId);
+        Task<List<EczaneDTO>> GetPendingBasvurularAsync();
+        Task OnaylaAsync(int id);
+        Task ReddetAsync(int id);
     }
 }

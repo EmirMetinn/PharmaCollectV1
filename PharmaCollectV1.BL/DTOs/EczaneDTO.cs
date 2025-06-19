@@ -11,10 +11,12 @@ namespace PharmaCollectV1.BL.DTOs
         public string Telefon { get; set; }
         public int TicketAdet { get; set; }
         public decimal Bakiye { get; set; }
+        public bool OnaylandiMi { get; set; }
+        public DateTime CreatedDate { get; set; }
         
         // Foreign Keys
         public int IlceId { get; set; }
-        public int KullaniciId { get; set; }
+        public string KullaniciId { get; set; }
         
         // Sadece düz metin navigation adları
         public string IlceAdi { get; set; }

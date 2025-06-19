@@ -21,28 +21,28 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         _dbSet = _context.Set<T>();
     }
 
-    public async void Add(T entity)
+    public void Add(T entity)
     {
         entity.CreatedDate = DateTime.Now;
         entity.Status = DataStatus.Created;
         _dbSet.Add(entity);
     }
 
-    public async void Update(T entity)
+    public void Update(T entity)
     {
         entity.UpdatedDate = DateTime.Now;
         entity.Status = DataStatus.Updated;
         _dbSet.Update(entity);
     }
 
-    public async void Delete(T entity) // Soft delete
+    public void Delete(T entity) // Soft delete
     {
         entity.DeletedDate = DateTime.Now;
         entity.Status = DataStatus.Deleted;
         _dbSet.Update(entity);
     }
 
-    public async void Remove(T entity) // Hard delete
+    public void Remove(T entity) // Hard delete
     {
         _dbSet.Remove(entity);
     }
@@ -52,27 +52,27 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
         return await _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status != DataStatus.Deleted);
     }
 
-    public  Task<T> GetDeletedById(int id)
+    public Task<T> GetDeletedById(int id)
     {
-        return  _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status == DataStatus.Deleted);
+        return _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status == DataStatus.Deleted);
     }
 
-    public  Task<IQueryable<T>> GetAll()
+    public async Task<List<T>> GetAll()
     {
-        return (Task<IQueryable<T>>)_dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
+        return await _dbSet.Where(x => x.Status != DataStatus.Deleted).ToListAsync();
     }
 
-    public Task<IQueryable<T>> GetAllDeleted()
+    public async Task<List<T>> GetAllDeleted()
     {
-        return (Task<IQueryable<T>>)_dbSet.Where(x => x.Status == DataStatus.Deleted).AsQueryable();
+        return await _dbSet.Where(x => x.Status == DataStatus.Deleted).ToListAsync();
     }
 
-    public Task<IQueryable<T>> Search(Expression<Func<T, bool>> predicate)
+    public async Task<List<T>> Search(Expression<Func<T, bool>> predicate)
     {
-        return (Task<IQueryable<T>>)_dbSet.Where(predicate);
+        return await _dbSet.Where(predicate).ToListAsync();
     }
 
-    public Task<IQueryable<T>> GetAllWithIncludes()
+    public async Task<List<T>> GetAllWithIncludes()
     {
         var query = _dbSet.AsQueryable();
         var navigations = _context.Model.FindEntityType(typeof(T))?
@@ -84,10 +84,10 @@ public  class GenericRepository<T> : IRepository<T> where T : BaseEntity
                 query = query.Include(nav);
         }
 
-        return (Task<IQueryable<T>>)query;
+        return await query.ToListAsync();
     }
 
-    public async void RecoverDeleted(T entity)
+    public void RecoverDeleted(T entity)
     {
         entity.DeletedDate = null;
         entity.Status = DataStatus.Updated;

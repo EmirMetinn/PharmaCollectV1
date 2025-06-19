@@ -3,10 +3,12 @@ using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.Core.Entities.Enums;
 using System;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace PharmaCollectV1.DAL.Context
 {
-    public class PharmaCollectDbContext : DbContext
+    public class PharmaCollectDbContext : IdentityDbContext<IdentityUser,IdentityRole,string>
     {
         public PharmaCollectDbContext(DbContextOptions<PharmaCollectDbContext> options) : base(options) { }
 
@@ -47,6 +49,10 @@ namespace PharmaCollectV1.DAL.Context
                 
             // Seed Data
             SeedData(modelBuilder);
+
+            modelBuilder.Entity<Eczane>()
+                .Property(e => e.OnaylandiMi)
+                .HasDefaultValue(false);
         }
         
         private void SeedData(ModelBuilder modelBuilder)

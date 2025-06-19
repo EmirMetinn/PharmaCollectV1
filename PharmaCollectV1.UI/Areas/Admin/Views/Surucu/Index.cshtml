@@ -1,0 +1,32 @@
+@model IEnumerable<PharmaCollectV1.BL.DTOs.SurucuDTO>
+@{
+    ViewData["Title"] = "Sürücüler";
+}
+<h2>Sürücüler</h2>
+<a class="btn btn-success mb-3" href="@Url.Action("Create")">Yeni Sürücü Ekle</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Telefon</th>
+            <th>E-posta</th>
+            <th>Kullanıcı Id</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var surucu in Model)
+    {
+        <tr>
+            <td>@surucu.AdSoyad</td>
+            <td>@surucu.Telefon</td>
+            <td>@surucu.EPosta</td>
+            <td>@surucu.KullaniciId</td>
+            <td>
+                <a class="btn btn-primary btn-sm" href="@Url.Action("Edit", new { id = surucu.Id })">Düzenle</a>
+                <a class="btn btn-danger btn-sm" href="@Url.Action("Delete", new { id = surucu.Id })">Sil</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table> 

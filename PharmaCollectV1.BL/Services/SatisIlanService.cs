@@ -25,8 +25,7 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<SatisIlanDTO>> GetAllAsync()
         {
-            var query = await _satisIlanRepository.GetAll();
-            var list = await query.ToListAsync();
+            var list = await _satisIlanRepository.GetAll();
             return _mapper.Map<List<SatisIlanDTO>>(list);
         }
 
@@ -48,7 +47,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<SatisIlan>(dto);
 
             if (entity == null)
-                throw new Exception("Satýþ ilaný bulunamadý");
+                throw new Exception("Sat ilan bulunamad");
 
             _satisIlanRepository.Update(entity);
             await _unitOfWork.SaveAsync();
