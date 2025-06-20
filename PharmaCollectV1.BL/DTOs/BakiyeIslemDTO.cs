@@ -9,7 +9,6 @@ namespace PharmaCollectV1.BL.DTOs
         public decimal Miktar { get; set; } // Controller compatibility
         public string Aciklama { get; set; }
         public DateTime IslemTarihi { get; set; }
-        public string IslemTuru { get; set; } = "";
         
         // Foreign Keys
         public int? OdemeGecmisiId { get; set; }

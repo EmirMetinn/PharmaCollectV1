@@ -60,7 +60,7 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
                 {
                     EczaneId = eczaneId,
                     Miktar = model.YuklenecekMiktar,
-                    IslemTuru = "Bakiye Yükleme",
+                    IslemTuru = new IslemTuruDTO { IslemAdi="Bakiye Yükleme"},
                     IslemTarihi = DateTime.Now,
                     Aciklama = model.Aciklama ?? "Bakiye yükleme işlemi"
                 };
@@ -85,7 +85,7 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
             {
                 int eczaneId = 1; // Giriş yapan eczane (dinamik olacak)
                 
-                var odemeGecmisi = await _odemeGecmisiService.GetByEczaneIdAsync(eczaneId);
+                var odemeGecmisi = await _odemeGecmisiService.GetByEczaneIdAsync(eczaneId); 
                 var model = new SatinAlimGecmisiViewModel
                 {
                     EczaneId = eczaneId,
