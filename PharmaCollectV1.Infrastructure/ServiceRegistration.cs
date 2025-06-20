@@ -13,10 +13,17 @@ namespace PharmaCollectV1.Infrastructure
         {
             // HTTP Client'ları kaydet
             services.AddHttpClient<IGeminiAIService, GeminiAIService>();
+            services.AddHttpClient<IGeocodingService, GeocodingService>();
+            services.AddHttpClient<ITrafficService, TrafficService>();
 
             // External Services
             services.AddScoped<IGeminiAIService, GeminiAIService>();
+
             services.AddTransient<IEmailSender, EmailSender>();
+
+            services.AddScoped<IGeocodingService, GeocodingService>();
+            services.AddScoped<ITrafficService, TrafficService>();
+
 
             return services;
         }

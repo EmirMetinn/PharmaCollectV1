@@ -50,6 +50,7 @@ namespace PharmaCollectV1.BL
             services.AddScoped<IIhaleKatilimService, IhaleKatilimService>();
             services.AddScoped<IKategoriService, KategoriService>();
             services.AddScoped<IMarkaService, MarkaService>();
+            services.AddScoped<IUrunService, UrunService>();
             services.AddScoped<IIslemTuruService, IslemTuruService>();
             services.AddScoped<IYakinIlceService, YakinIlceService>();
             services.AddScoped<ISistemAyarService, SistemAyarService>();

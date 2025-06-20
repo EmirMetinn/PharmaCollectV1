@@ -13,7 +13,7 @@ namespace PharmaCollectV1.UI.Models.ViewModels
         [Display(Name = "Kategori Adı")]
         public string Ad { get; set; }
         
-        // Dropdown listeler
-        public List<SelectListItem> Urunler { get; set; }
+        // Dropdown listeler (sadece form için)
+        public List<SelectListItem>? Urunler { get; set; }
     }
 } 

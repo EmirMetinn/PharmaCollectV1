@@ -1,0 +1,243 @@
+@model TedarikciViewModel
+
+@{
+    ViewData["Title"] = "Yeni Tedarikçi Ekle";
+}
+
+<div class="container-fluid">
+    <!-- Başlık -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-gradient mb-2">
+                <i class="fas fa-plus-circle me-3"></i>Yeni Tedarikçi Ekle
+            </h1>
+            <p class="text-muted mb-0">Sisteme yeni tedarikçi ekleyin</p>
+            <div class="divider"></div>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-secondary glass-btn">
+                <i class="fas fa-arrow-left me-2"></i>Listeye Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-truck me-2"></i>Tedarikçi Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" novalidate>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="Ad" class="form-label">
+                                        <i class="fas fa-building me-2 text-primary"></i>@Html.DisplayNameFor(model => model.Ad)
+                                    </label>
+                                    <input asp-for="Ad" class="form-control glass-input" placeholder="Tedarikçi adını giriniz">
+                                    <span asp-validation-for="Ad" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="Telefon" class="form-label">
+                                        <i class="fas fa-phone me-2 text-success"></i>@Html.DisplayNameFor(model => model.Telefon)
+                                    </label>
+                                    <input asp-for="Telefon" class="form-control glass-input" placeholder="0555 123 45 67">
+                                    <span asp-validation-for="Telefon" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="EPosta" class="form-label">
+                                        <i class="fas fa-envelope me-2 text-info"></i>@Html.DisplayNameFor(model => model.EPosta)
+                                    </label>
+                                    <input asp-for="EPosta" class="form-control glass-input" placeholder="tedarikci@example.com">
+                                    <span asp-validation-for="EPosta" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="Adres" class="form-label">
+                                        <i class="fas fa-map-marker-alt me-2 text-warning"></i>@Html.DisplayNameFor(model => model.Adres)
+                                    </label>
+                                    <textarea asp-for="Adres" class="form-control glass-input" rows="3" placeholder="Detaylı adres bilgisini giriniz"></textarea>
+                                    <span asp-validation-for="Adres" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-success btn-lg glass-btn me-3">
+                                        <i class="fas fa-save me-2"></i>Tedarikçi Ekle
+                                    </button>
+                                    <a asp-action="Index" class="btn btn-secondary btn-lg glass-btn">
+                                        <i class="fas fa-times me-2"></i>İptal
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>Yardım
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="help-content">
+                        <div class="help-item">
+                            <div class="help-icon">
+                                <i class="fas fa-building text-primary"></i>
+                            </div>
+                            <div class="help-text">
+                                <strong>Tedarikçi Adı:</strong><br>
+                                <small class="text-muted">Resmi şirket adını giriniz</small>
+                            </div>
+                        </div>
+                        
+                        <div class="help-item">
+                            <div class="help-icon">
+                                <i class="fas fa-phone text-success"></i>
+                            </div>
+                            <div class="help-text">
+                                <strong>İletişim:</strong><br>
+                                <small class="text-muted">Doğru telefon ve e-posta bilgisi önemlidir</small>
+                            </div>
+                        </div>
+                        
+                        <div class="help-item">
+                            <div class="help-icon">
+                                <i class="fas fa-map-marker-alt text-warning"></i>
+                            </div>
+                            <div class="help-text">
+                                <strong>Adres:</strong><br>
+                                <small class="text-muted">Teslimat için detaylı adres gereklidir</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card mt-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2 text-info"></i>Örnek Bilgiler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="example-data">
+                        <div class="example-item">
+                            <strong>Firma Adı:</strong><br>
+                            <span class="text-muted">ABC İlaç Tedarik A.Ş.</span>
+                        </div>
+                        
+                        <div class="example-item">
+                            <strong>Telefon:</strong><br>
+                            <span class="text-muted">0212 555 01 23</span>
+                        </div>
+                        
+                        <div class="example-item">
+                            <strong>E-posta:</strong><br>
+                            <span class="text-muted">info@abctedarik.com</span>
+                        </div>
+                        
+                        <div class="example-item">
+                            <strong>Adres:</strong><br>
+                            <span class="text-muted">Merkez Mah. Sanayi Cad. No:123<br>Pendik/İstanbul</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .help-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .help-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        border-left: 3px solid var(--primary-color);
+    }
+    
+    .help-icon {
+        font-size: 18px;
+        margin-top: 2px;
+    }
+    
+    .help-text strong {
+        color: var(--primary-color);
+        font-size: 14px;
+    }
+    
+    .help-text small {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.4;
+    }
+    
+    .example-data {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .example-item {
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 6px;
+    }
+    
+    .example-item strong {
+        color: var(--info-color);
+        font-size: 13px;
+    }
+    
+    .example-item .text-muted {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px 0;
+    }
+    
+    :root {
+        --primary-color: #007bff;
+        --success-color: #28a745;
+        --info-color: #17a2b8;
+        --warning-color: #ffc107;
+        --danger-color: #dc3545;
+    }
+</style>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+} 

@@ -19,7 +19,7 @@ namespace PharmaCollectV1.UI.Models.ViewModels
         public decimal PiyasaFiyati { get; set; }
 
         [Display(Name = "Ürün Resmi")]
-        public string UrunResim { get; set; }
+        public string? UrunResim { get; set; }
 
         [Required(ErrorMessage = "Marka seçimi zorunludur")]
         [Display(Name = "Marka")]
@@ -29,15 +29,15 @@ namespace PharmaCollectV1.UI.Models.ViewModels
         [Display(Name = "Kategori")]
         public int KategoriId { get; set; }
         
-        // İlişkili marka ve kategori bilgileri
-        public string MarkaAdi { get; set; }
-        public string KategoriAdi { get; set; }
+        // İlişkili marka ve kategori bilgileri (sadece görüntüleme için)
+        public string? MarkaAdi { get; set; }
+        public string? KategoriAdi { get; set; }
         public int StokMiktari { get; set; }
         public int SatisIlanSayisi { get; set; }
         public int IhaleSayisi { get; set; }
         
-        // Dropdown listeler
-        public List<SelectListItem> Markalar { get; set; }
-        public List<SelectListItem> Kategoriler { get; set; }
+        // Dropdown listeler (sadece form için)
+        public List<SelectListItem>? Markalar { get; set; }
+        public List<SelectListItem>? Kategoriler { get; set; }
     }
 } 

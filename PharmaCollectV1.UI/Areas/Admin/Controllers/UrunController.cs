@@ -75,24 +75,34 @@ namespace PharmaCollectV1.UI.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(UrunViewModel viewModel)
         {
-            if (!ModelState.IsValid)
+            try
             {
+                if (!ModelState.IsValid)
+                {
+                    TempData["ErrorMessage"] = "Validation hatası: " + string.Join(", ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+                    await PopulateDropdownLists(viewModel);
+                    return View(viewModel);
+                }
+
+                var urunDto = new UrunDTO
+                {
+                    Ad = viewModel.Ad,
+                    PiyasaFiyati = viewModel.PiyasaFiyati,
+                    UrunResim = viewModel.UrunResim,
+                    MarkaId = viewModel.MarkaId,
+                    KategoriId = viewModel.KategoriId
+                };
+
+                await _urunService.AddAsync(urunDto);
+                TempData["SuccessMessage"] = "Ürün başarıyla eklendi.";
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Hata oluştu: {ex.Message}. Inner: {ex.InnerException?.Message}";
                 await PopulateDropdownLists(viewModel);
                 return View(viewModel);
             }
-
-            var urunDto = new UrunDTO
-            {
-                Ad = viewModel.Ad,
-                PiyasaFiyati = viewModel.PiyasaFiyati,
-                UrunResim = viewModel.UrunResim,
-                MarkaId = viewModel.MarkaId,
-                KategoriId = viewModel.KategoriId
-            };
-
-            await _urunService.AddAsync(urunDto);
-            TempData["SuccessMessage"] = "Ürün başarıyla eklendi.";
-            return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Edit(int id)

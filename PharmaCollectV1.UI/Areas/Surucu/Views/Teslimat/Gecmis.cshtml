@@ -1,0 +1,216 @@
+@model List<PharmaCollectV1.BL.DTOs.TeslimatDTO>
+@{
+    ViewData["Title"] = "Teslimat Geçmişi";
+    Layout = "~/Areas/Surucu/Views/Shared/_Layout.cshtml";
+    
+    // Teslimatları ihale bazında grupla
+    var teslimatlarByIhale = Model?.GroupBy(t => t.IhaleId).ToDictionary(g => g.Key, g => g.ToList()) ?? new Dictionary<int, List<PharmaCollectV1.BL.DTOs.TeslimatDTO>>();
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card panel-karti">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="mb-2">
+                                <i class="bi bi-clock-history me-2"></i>
+                                Teslimat Geçmişi
+                            </h2>
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Tamamlanmış tüm teslimatlarınızın kaydı
+                            </p>
+                        </div>
+                        <a href="@Url.Action("Index", "AnaSayfa")" class="btn btn-outline-primary">
+                            <i class="bi bi-house-door me-1"></i>Ana Sayfaya Dön
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    @if (ViewBag.HataMesaji != null)
+    {
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            @ViewBag.HataMesaji
+        </div>
+    }
+    
+    @if (Model != null && Model.Any())
+    {
+        <!-- İhale bazlı teslimat geçmişi -->
+        @foreach (var ihaleGroup in teslimatlarByIhale)
+        {
+            var ihaleId = ihaleGroup.Key;
+            var teslimatlar = ihaleGroup.Value;
+            var ilkTeslimat = teslimatlar.FirstOrDefault();
+            var ihaleAdi = ViewBag.IhaleAdlari != null && ViewBag.IhaleAdlari.ContainsKey(ihaleId) ? ViewBag.IhaleAdlari[ihaleId] : $"İhale #{ihaleId}";
+            var tedarikci = ViewBag.Tedarikciler != null && ViewBag.Tedarikciler.ContainsKey(ihaleId) ? ViewBag.Tedarikciler[ihaleId] : "Bilinmeyen Tedarikçi";
+            var teslimTarihi = ilkTeslimat?.TeslimatTarihi.Date ?? DateTime.Now;
+            var tamamlandiMi = teslimatlar.All(t => t.Durum.ToString() == "TeslimEdildi");
+            
+            <div class="card panel-karti mb-4">
+                <div class="card-header bg-light">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <i class="bi bi-box-seam me-2"></i>
+                            İhale #@ihaleId: @ihaleAdi
+                        </h4>
+                        <span class="badge @(tamamlandiMi ? "bg-success" : "bg-warning text-dark") p-2">
+                            @(tamamlandiMi ? "Tamamlandı" : "Devam Ediyor")
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><strong>Tedarikçi:</strong> @tedarikci</p>
+                            <p>
+                                <strong>Teslim Tarihi:</strong> 
+                                <span class="badge bg-info text-white p-2">
+                                    <i class="bi bi-calendar-event me-1"></i>
+                                    @teslimTarihi.ToString("dd.MM.yyyy")
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Toplam Teslimat:</strong> @teslimatlar.Count</p>
+                            <p>
+                                <strong>Durum:</strong>
+                                <span class="badge @(tamamlandiMi ? "bg-success" : "bg-warning text-dark")">
+                                    @(tamamlandiMi ? "Tüm Teslimatlar Tamamlandı" : "Teslimatlar Devam Ediyor")
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Eczane</th>
+                                    <th>Adres</th>
+                                    <th>Teslimat Tarihi</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @for (int i = 0; i < teslimatlar.Count; i++)
+                            {
+                                var teslimat = teslimatlar[i];
+                                <tr>
+                                    <td>@(i+1)</td>
+                                    <td>@(teslimat.EczaneAdi ?? "Bilinmeyen Eczane")</td>
+                                    <td>@(teslimat.EczaneAdres ?? "Adres bilgisi yok")</td>
+                                    <td>
+                                        <span class="badge bg-light text-dark p-2">
+                                            <i class="bi bi-calendar-date me-1"></i>
+                                            @teslimat.TeslimatTarihi.ToString("dd.MM.yyyy HH:mm")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @{
+                                            string badgeClass = "bg-secondary";
+                                            string icon = "bi-question-circle";
+                                            
+                                            if (teslimat.Durum.ToString() == "Hazirlaniyor")
+                                            {
+                                                badgeClass = "bg-warning text-dark";
+                                                icon = "bi-gear";
+                                            }
+                                            else if (teslimat.Durum.ToString() == "Yolda")
+                                            {
+                                                badgeClass = "bg-info";
+                                                icon = "bi-truck";
+                                            }
+                                            else if (teslimat.Durum.ToString() == "TeslimEdildi")
+                                            {
+                                                badgeClass = "bg-success";
+                                                icon = "bi-check-circle";
+                                            }
+                                            else if (teslimat.Durum.ToString() == "Iptal")
+                                            {
+                                                badgeClass = "bg-danger";
+                                                icon = "bi-x-circle";
+                                            }
+                                        }
+                                        <span class="badge @badgeClass">
+                                            <i class="bi @icon me-1"></i>
+                                            @teslimat.Durum
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        
+        <!-- Özet Bilgiler -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card panel-karti bg-success text-white">
+                    <div class="card-body text-center">
+                        <i class="bi bi-check-circle fs-1 mb-2"></i>
+                        <h5>Tamamlanan Teslimatlar</h5>
+                        <h3>@Model.Count(t => t.Durum.ToString() == "TeslimEdildi")</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card panel-karti bg-info text-white">
+                    <div class="card-body text-center">
+                        <i class="bi bi-box-seam fs-1 mb-2"></i>
+                        <h5>Toplam İhale</h5>
+                        <h3>@teslimatlarByIhale.Count</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card panel-karti bg-primary text-white">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shop fs-1 mb-2"></i>
+                        <h5>Toplam Eczane</h5>
+                        <h3>@Model.Select(t => t.EczaneAdi).Distinct().Count()</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card panel-karti">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+                <h4 class="text-muted mt-3">Teslimat Geçmişi Bulunamadı</h4>
+                <p class="text-muted">
+                    Henüz bir teslimat kaydınız bulunmuyor veya kayıtlar yüklenemedi.
+                </p>
+                <a href="@Url.Action("Index", "AnaSayfa")" class="btn btn-primary mt-3">
+                    <i class="bi bi-house-door me-1"></i>Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Styles {
+    <style>
+        .panel-karti {
+            transition: all 0.3s ease;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .panel-karti:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+} 

@@ -33,13 +33,14 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<EczaneDTO>> GetAllAsync()
         {
-            var list = await _eczaneRepository.GetAll();
+            var list = await _eczaneRepository.GetAllWithIncludes();
             return _mapper.Map<List<EczaneDTO>>(list);
         }
 
         public async Task<EczaneDTO> GetByIdAsync(int id)
         {
-            var entity = _eczaneRepository.GetById(id);
+            var list = await _eczaneRepository.GetAllWithIncludes();
+            var entity = list.FirstOrDefault(x => x.Id == id);
             return _mapper.Map<EczaneDTO>(entity);
         }
 
@@ -71,7 +72,7 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<EczaneDTO> GetByKullaniciIdAsync(string kullaniciId)
         {
-            var entity = (await _eczaneRepository.GetAll()).FirstOrDefault(x => x.KullaniciId == kullaniciId);
+            var entity = (await _eczaneRepository.GetAllWithIncludes()).FirstOrDefault(x => x.KullaniciId == kullaniciId);
             if (entity == null)
                 return null;
             return _mapper.Map<EczaneDTO>(entity);
@@ -79,14 +80,15 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<EczaneDTO>> GetPendingBasvurularAsync()
         {
-            var list = await _eczaneRepository.GetAll();
+            var list = await _eczaneRepository.GetAllWithIncludes();
             var pending = list.Where(e => !e.OnaylandiMi).ToList();
             return _mapper.Map<List<EczaneDTO>>(pending);
         }
 
         public async Task OnaylaAsync(int id)
         {
-            var entity = await _eczaneRepository.GetById(id);
+            var list = await _eczaneRepository.GetAllWithIncludes();
+            var entity = list.FirstOrDefault(x => x.Id == id);
             if (entity == null) throw new System.Exception("Eczane bulunamadı");
             entity.OnaylandiMi = true;
             _eczaneRepository.Update(entity);
@@ -109,7 +111,8 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task ReddetAsync(int id)
         {
-            var entity = await _eczaneRepository.GetById(id);
+            var list = await _eczaneRepository.GetAllWithIncludes();
+            var entity = list.FirstOrDefault(x => x.Id == id);
             if (entity == null) throw new System.Exception("Eczane bulunamadı");
             _eczaneRepository.Delete(entity);
             await _unitOfWork.SaveAsync();

@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaCollectV1.BL.Interfaces;
+using PharmaCollectV1.UI.Models.ViewModels;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace PharmaCollectV1.UI.Areas.Admin.Controllers
 {
@@ -16,19 +18,41 @@ namespace PharmaCollectV1.UI.Areas.Admin.Controllers
             _eczaneService = eczaneService;
         }
 
-        // Onay bekleyen eczaneleri listele
+        // Sadece bekleyen eczane başvurularını listele (OnaylandiMi = false)
         public async Task<IActionResult> Index()
         {
-            var pending = await _eczaneService.GetPendingBasvurularAsync(); // OnaylandiMi == false
-            return View(pending);
+            try
+            {
+                var pendingDTOs = await _eczaneService.GetPendingBasvurularAsync(); 
+                
+                // EczaneDTO'ları EczaneDetayViewModel'e çevir
+                var viewModels = pendingDTOs.Select(dto => new EczaneDetayViewModel
+                {
+                    Eczane = dto
+                }).ToList();
+                
+                return View(viewModels);
+            }
+            catch (System.Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Başvurular yüklenirken hata: {ex.Message}";
+                return View(new List<EczaneDetayViewModel>());
+            }
         }
 
         // Eczane başvurusunu onayla
         [HttpPost]
         public async Task<IActionResult> Onayla(int id)
         {
-            await _eczaneService.OnaylaAsync(id);
-            TempData["SuccessMessage"] = "Eczane başvurusu onaylandı.";
+            try
+            {
+                await _eczaneService.OnaylaAsync(id);
+                TempData["SuccessMessage"] = "Eczane başvurusu onaylandı.";
+            }
+            catch (System.Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Onay işlemi başarısız: {ex.Message}";
+            }
             return RedirectToAction("Index");
         }
 
@@ -36,8 +60,15 @@ namespace PharmaCollectV1.UI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> Reddet(int id)
         {
-            await _eczaneService.ReddetAsync(id);
-            TempData["SuccessMessage"] = "Eczane başvurusu reddedildi.";
+            try
+            {
+                await _eczaneService.ReddetAsync(id);
+                TempData["SuccessMessage"] = "Eczane başvurusu reddedildi.";
+            }
+            catch (System.Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Reddetme işlemi başarısız: {ex.Message}";
+            }
             return RedirectToAction("Index");
         }
     }

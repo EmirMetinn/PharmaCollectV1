@@ -23,5 +23,6 @@ namespace PharmaCollectV1.BL.DTOs
         public int SiraNo { get; set; }
         public string SurucuAdSoyad { get; set; }
         public EczaneDTO Eczane { get; set; }
+        public int EczaneId { get; set; }
     }
 } 

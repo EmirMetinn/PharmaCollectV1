@@ -1,0 +1,626 @@
+@model AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <!-- Başlık -->
+            <div class="text-center mb-5 fade-in">
+                <h1 class="display-5 fw-bold mb-3 text-gradient">
+                    <i class="fas fa-tachometer-alt me-2"></i>
+                    Admin Dashboard
+                </h1>
+                <p class="lead text-muted">Sistem genel durumu ve yönetim paneli</p>
+                <div class="divider mx-auto"></div>
+            </div>
+
+            @if (ViewBag.HataMesaji != null)
+            {
+                <div class="alert custom-alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    @ViewBag.HataMesaji
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Tab Navigation -->
+            <div class="glass-card mb-4 fade-in">
+                <ul class="nav nav-pills justify-content-center p-3" id="dashboardTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active custom-nav-pill" id="genel-tab" data-bs-toggle="tab" data-bs-target="#genel" type="button" role="tab">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Genel Bilgiler
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link custom-nav-pill" id="eczane-tab" data-bs-toggle="tab" data-bs-target="#eczane" type="button" role="tab">
+                            <i class="fas fa-hospital me-2"></i>
+                            Eczane Yönetimi
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link custom-nav-pill" id="surucu-tab" data-bs-toggle="tab" data-bs-target="#surucu" type="button" role="tab">
+                            <i class="fas fa-truck me-2"></i>
+                            Sürücü Yönetimi
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link custom-nav-pill" id="urun-tab" data-bs-toggle="tab" data-bs-target="#urun" type="button" role="tab">
+                            <i class="fas fa-box me-2"></i>
+                            Ürün Yönetimi
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link custom-nav-pill" id="ihale-tab" data-bs-toggle="tab" data-bs-target="#ihale" type="button" role="tab">
+                            <i class="fas fa-gavel me-2"></i>
+                            İhale Yönetimi
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content fade-in" id="dashboardTabContent">
+                
+                <!-- Genel Bilgiler Tab -->
+                <div class="tab-pane fade show active" id="genel" role="tabpanel">
+                    <div class="row mb-4">
+                        <!-- Genel İstatistik Kartları -->
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="glass-card stats-card stats-primary h-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="stats-icon bg-primary me-3">
+                                            <i class="fas fa-hospital"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="stats-label">Toplam Eczane</div>
+                                            <div class="stats-value">@Model.ToplamEczane</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="glass-card stats-card stats-warning h-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="stats-icon bg-warning me-3">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="stats-label">Onay Bekleyen</div>
+                                            <div class="stats-value">@Model.OnayBekleyenEczane</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="glass-card stats-card stats-info h-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="stats-icon bg-info me-3">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="stats-label">Aktif Sürücü</div>
+                                            <div class="stats-value">@Model.AktifSurucu</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="glass-card stats-card stats-success h-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="stats-icon bg-success me-3">
+                                            <i class="fas fa-gavel"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="stats-label">Aktif İhale</div>
+                                            <div class="stats-value">@Model.AktifIhale</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+        </div>
+
+                    <!-- Hızlı Erişim Kartları -->
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="glass-card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-clipboard-check me-2 text-primary"></i>
+                                        Son Eczane Başvuruları
+                                    </h5>
+                                </div>
+                    <div class="card-body">
+                        @if (Model.SonEczaneBasvurulari.Any())
+                        {
+                            @foreach (var basvuru in Model.SonEczaneBasvurulari)
+                            {
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="me-3">
+                                        <i class="bi bi-building text-primary"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold">@basvuru.EczaneAdi</div>
+                                        <small class="text-muted">@basvuru.SahipAdSoyad</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <small class="text-muted">@basvuru.CreatedDate.ToString("dd.MM.yyyy")</small>
+                                    </div>
+                                </div>
+                            }
+                            <div class="text-center">
+                                <a asp-area="Admin" asp-controller="EczaneBasvuru" asp-action="Index" class="btn btn-primary btn-sm">
+                                    Tümünü Gör
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted text-center">Bekleyen başvuru bulunmamaktadır.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+                        <div class="col-lg-6 mb-4">
+                            <div class="glass-card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-bullhorn me-2 text-info"></i>
+                                        Son Satış İlanları
+                                    </h5>
+                                </div>
+                    <div class="card-body">
+                        @if (Model.SonSatisIlanlari.Any())
+                        {
+                            @foreach (var ilan in Model.SonSatisIlanlari)
+                            {
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="me-3">
+                                        <i class="fas fa-bullhorn text-info"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold">@ilan.UrunAdi</div>
+                                        <small class="text-muted">@ilan.EczaneAdi - @ilan.BirimFiyat ₺</small>
+                                    </div>
+                                </div>
+                            }
+                            <div class="text-center">
+                                <a asp-area="Admin" asp-controller="SatisIlan" asp-action="Index" class="btn btn-info btn-sm">
+                                    Tümünü Gör
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted text-center">Henüz satış ilanı bulunmamaktadır.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Eczane Yönetimi Tab -->
+    <div class="tab-pane fade" id="eczane" role="tabpanel">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Eczane İstatistikleri</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-primary">@Model.ToplamEczane</h3>
+                                <p class="text-muted">Toplam Eczane</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-success">@Model.OnayliEczane</h3>
+                                <p class="text-muted">Onaylı Eczane</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-warning">@Model.OnayBekleyenEczane</h3>
+                                <p class="text-muted">Onay Bekleyen</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Hızlı İşlemler</h6>
+                    </div>
+                    <div class="card-body">
+                        <a asp-area="Admin" asp-controller="EczaneBasvuru" asp-action="Index" class="btn btn-warning btn-block mb-2">
+                            <i class="bi bi-clipboard-check me-2"></i>
+                            Başvuruları Onayla
+                        </a>
+                        <a asp-area="Admin" asp-controller="Eczane" asp-action="Index" class="btn btn-info btn-block mb-2">
+                            <i class="fas fa-building me-2"></i>
+                            Eczane Listesi
+                        </a>
+                        <a asp-area="Admin" asp-controller="EczaneBasvuru" asp-action="Index" class="btn btn-success btn-block">
+                            <i class="fas fa-plus-circle me-2"></i>
+                            Başvuru Bekleyenler
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sürücü Yönetimi Tab -->
+    <div class="tab-pane fade" id="surucu" role="tabpanel">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Sürücü İstatistikleri</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 text-center">
+                                <h3 class="text-primary">@Model.ToplamSurucu</h3>
+                                <p class="text-muted">Toplam Sürücü</p>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <h3 class="text-success">@Model.AktifSurucu</h3>
+                                <p class="text-muted">Aktif Sürücü</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Hızlı İşlemler</h6>
+                    </div>
+                    <div class="card-body">
+                        <a asp-area="Admin" asp-controller="Surucu" asp-action="Index" class="btn btn-primary btn-block mb-2">
+                            <i class="bi bi-truck me-2"></i>
+                            Sürücü Listesi
+                        </a>
+                        <a asp-area="Admin" asp-controller="Surucu" asp-action="Create" class="btn btn-success btn-block">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            Yeni Sürücü Ekle
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ürün Yönetimi Tab -->
+    <div class="tab-pane fade" id="urun" role="tabpanel">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Ürün İstatistikleri</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-primary">@Model.ToplamUrun</h3>
+                                <p class="text-muted">Toplam Ürün</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-info">@Model.ToplamMarka</h3>
+                                <p class="text-muted">Toplam Marka</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h3 class="text-success">@Model.ToplamKategori</h3>
+                                <p class="text-muted">Toplam Kategori</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Hızlı İşlemler</h6>
+                    </div>
+                    <div class="card-body">
+                        <a asp-area="Admin" asp-controller="Urun" asp-action="Index" class="btn btn-primary btn-block mb-2">
+                            <i class="bi bi-box me-2"></i>
+                            Ürün Listesi
+                        </a>
+                        <a asp-area="Admin" asp-controller="Kategori" asp-action="Index" class="btn btn-info btn-block mb-2">
+                            <i class="bi bi-grid me-2"></i>
+                            Kategori Yönetimi
+                        </a>
+                        <a asp-area="Admin" asp-controller="Marka" asp-action="Index" class="btn btn-success btn-block">
+                            <i class="bi bi-tag me-2"></i>
+                            Marka Yönetimi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- İhale Yönetimi Tab -->
+    <div class="tab-pane fade" id="ihale" role="tabpanel">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">İhale İstatistikleri</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 text-center">
+                                <h3 class="text-primary">@Model.AktifIhale</h3>
+                                <p class="text-muted">Aktif İhale</p>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <h3 class="text-success">@Model.TamamlananIhale</h3>
+                                <p class="text-muted">Tamamlanan İhale</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Hızlı İşlemler</h6>
+                    </div>
+                    <div class="card-body">
+                        <a href="#" class="btn btn-primary btn-block mb-2">
+                            <i class="bi bi-hammer me-2"></i>
+                            İhale Listesi
+                        </a>
+                        <a href="#" class="btn btn-success btn-block">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            Yeni İhale Oluştur
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modern CSS Stilleri -->
+<style>
+:root {
+    --primary-color: #17283b;
+    --secondary-color: #254160;
+    --accent-color: #56b8e6;
+    --gradient-start: #17283b;
+    --gradient-end: #254160;
+    --text-color: #2b2d42;
+    --light-text: #6c757d;
+    --background-color: #f8f9fa;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --success-color: #38b000;
+    --danger-color: #d90429;
+    --warning-color: #f6c23e;
+    --info-color: #36b9cc;
+}
+
+body {
+    background-color: var(--background-color);
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(23, 40, 59, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(86, 184, 230, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.divider {
+    height: 4px;
+    width: 80px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border-radius: 2px;
+    margin-top: 20px;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.custom-nav-pill {
+    border-radius: 25px !important;
+    padding: 12px 24px !important;
+    margin: 0 5px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--light-text) !important;
+}
+
+.custom-nav-pill:hover {
+    background: rgba(86, 184, 230, 0.1) !important;
+    color: var(--accent-color) !important;
+    transform: translateY(-2px) !important;
+}
+
+.custom-nav-pill.active {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color)) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(23, 40, 59, 0.3) !important;
+}
+
+.stats-card {
+    border-left: 5px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.stats-primary {
+    border-left-color: var(--primary-color);
+}
+
+.stats-warning {
+    border-left-color: var(--warning-color);
+}
+
+.stats-info {
+    border-left-color: var(--info-color);
+}
+
+.stats-success {
+    border-left-color: var(--success-color);
+}
+
+.stats-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.stats-label {
+    font-size: 0.85rem;
+    color: var(--light-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stats-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-top: 5px;
+}
+
+.card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.card-header {
+    background: rgba(86, 184, 230, 0.1);
+    border-bottom: 1px solid rgba(86, 184, 230, 0.2);
+    border-radius: 20px 20px 0 0 !important;
+    padding: 20px;
+}
+
+.btn {
+    border-radius: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border: none;
+}
+
+.btn-info {
+    background: linear-gradient(90deg, var(--info-color), #4dd0e1);
+    border: none;
+}
+
+.btn-success {
+    background: linear-gradient(90deg, var(--success-color), #4caf50);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(90deg, var(--warning-color), #ffeb3b);
+    border: none;
+    color: var(--text-color);
+}
+
+.custom-alert-danger {
+    background-color: rgba(217, 4, 41, 0.15);
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+    border-radius: 12px;
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+.keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+/* Tab content için özel stiller */
+.tab-content {
+    min-height: 400px;
+}
+
+.tab-pane {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Responsive tasarım */
+@@media (max-width: 768px) {
+    .custom-nav-pill {
+        padding: 8px 16px !important;
+        margin: 2px !important;
+        font-size: 0.9rem !important;
+    }
+    
+    .stats-value {
+        font-size: 1.5rem;
+    }
+    
+    .stats-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+</style> 

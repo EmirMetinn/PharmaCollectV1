@@ -1,0 +1,283 @@
+@model TedarikciViewModel
+@{
+    ViewData["Title"] = "Tedarikçi Detayları";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-truck me-2 text-primary"></i>@Model.Ad - Tedarikçi Detayları
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-building me-2 text-primary"></i>Şirket Adı
+                                </label>
+                                <div class="detail-value">
+                                    <strong>@Model.Ad</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-phone me-2 text-success"></i>Telefon
+                                </label>
+                                <div class="detail-value">
+                                    <span class="contact-badge phone">
+                                        <i class="fas fa-phone me-2"></i>@Model.Telefon
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-envelope me-2 text-info"></i>E-posta
+                                </label>
+                                <div class="detail-value">
+                                    <span class="contact-badge email">
+                                        <i class="fas fa-envelope me-2"></i>@Model.EPosta
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-gavel me-2 text-warning"></i>İhale Sayısı
+                                </label>
+                                <div class="detail-value">
+                                    <span class="stats-badge">
+                                        <i class="fas fa-gavel me-2"></i>@Model.IhaleSayisi İhale
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-map-marker-alt me-2 text-warning"></i>Adres
+                                </label>
+                                <div class="detail-value">
+                                    <div class="address-display">
+                                        <i class="fas fa-map-marker-alt me-2 text-warning"></i>
+                                        <span>@Model.Adres</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-cog me-2 text-primary"></i>İşlemler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning glass-btn">
+                            <i class="fas fa-edit me-2"></i>Düzenle
+                        </a>
+                        
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger glass-btn">
+                            <i class="fas fa-trash-alt me-2"></i>Sil
+                        </a>
+                        
+                        <a asp-action="Index" class="btn btn-secondary glass-btn">
+                            <i class="fas fa-list me-2"></i>Tüm Tedarikçiler
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card mt-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-chart-bar me-2 text-success"></i>İstatistikler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="stats-content">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-gavel text-warning"></i>
+                            </div>
+                            <div class="stat-text">
+                                <strong>Aktif İhaleler:</strong><br>
+                                <small class="text-muted">@Model.IhaleSayisi adet ihale</small>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock text-info"></i>
+                            </div>
+                            <div class="stat-text">
+                                <strong>Son Güncelleme:</strong><br>
+                                <small class="text-muted">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</small>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <div class="stat-text">
+                                <strong>Durum:</strong><br>
+                                <small class="text-success">Aktif</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card mt-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2 text-info"></i>Bilgi
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info-subtle border-0">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Bu tedarikçi sistemde kayıtlı durumdadır. Düzenleme yapmak için "Düzenle" butonunu kullanabilirsiniz.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .detail-item {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        border-left: 4px solid var(--primary-color);
+        transition: all 0.3s ease;
+    }
+    
+    .detail-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .detail-label {
+        font-weight: 600;
+        color: var(--primary-color);
+        font-size: 14px;
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .detail-value {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .contact-badge {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 14px;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        display: inline-block;
+    }
+    
+    .contact-badge.phone {
+        background: linear-gradient(135deg, #28a745, #20c997);
+    }
+    
+    .contact-badge.email {
+        background: linear-gradient(135deg, #17a2b8, #138496);
+        box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+    }
+    
+    .stats-badge {
+        background: linear-gradient(135deg, #ffc107, #fd7e14);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 16px;
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+        display: inline-block;
+    }
+    
+    .address-display {
+        background: rgba(255, 193, 7, 0.1);
+        border: 1px solid rgba(255, 193, 7, 0.3);
+        padding: 15px;
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.6;
+    }
+    
+    .stats-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .stat-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        border-left: 3px solid var(--success-color, #28a745);
+    }
+    
+    .stat-icon {
+        font-size: 18px;
+        margin-top: 2px;
+    }
+    
+    .stat-text strong {
+        color: var(--primary-color);
+        font-size: 14px;
+    }
+    
+    .stat-text small {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.4;
+    }
+    
+    .alert-info-subtle {
+        background-color: rgba(23, 162, 184, 0.1);
+        color: rgba(255, 255, 255, 0.8);
+        border-radius: 8px;
+        padding: 15px;
+    }
+    
+    :root {
+        --primary-color: #007bff;
+        --success-color: #28a745;
+        --warning-color: #ffc107;
+        --danger-color: #dc3545;
+        --info-color: #17a2b8;
+    }
+</style> 

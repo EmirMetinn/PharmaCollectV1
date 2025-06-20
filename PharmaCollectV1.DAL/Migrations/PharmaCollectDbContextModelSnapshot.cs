@@ -301,6 +301,12 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<string>("KullaniciId")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("float");
+
                     b.Property<bool>("OnaylandiMi")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
@@ -333,11 +339,13 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            Adres = "Bağdat Caddesi No:123, Kadıköy",
+                            Adres = "Bağdat Caddesi No:385, Selamiali Mahallesi, 34744 Kadıköy/İstanbul",
                             Bakiye = 5000m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Sağlık Eczanesi",
                             IlceId = 1,
+                            Latitude = 40.976900000000001,
+                            Longitude = 29.037500000000001,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Ahmet Yılmaz",
                             Status = 1,
@@ -347,11 +355,13 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 2,
-                            Adres = "Barbaros Bulvarı No:45, Beşiktaş",
+                            Adres = "Barbaros Bulvarı No:145, Yıldız Mahallesi, 34349 Beşiktaş/İstanbul",
                             Bakiye = 7500m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Hayat Eczanesi",
                             IlceId = 2,
+                            Latitude = 41.042200000000001,
+                            Longitude = 29.008400000000002,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Mehmet Demir",
                             Status = 1,
@@ -361,11 +371,13 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 3,
-                            Adres = "Halaskargazi Caddesi No:78, Şişli",
+                            Adres = "Halaskargazi Caddesi No:278, Harbiye Mahallesi, 34367 Şişli/İstanbul",
                             Bakiye = 3000m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Merkez Eczanesi",
                             IlceId = 3,
+                            Latitude = 41.036999999999999,
+                            Longitude = 28.985700000000001,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Ayşe Kaya",
                             Status = 1,
@@ -375,11 +387,13 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 4,
-                            Adres = "Mimar Sinan Caddesi No:12, Üsküdar",
+                            Adres = "Hakimiyeti Milliye Caddesi No:56, Doğancılar Mahallesi, 34664 Üsküdar/İstanbul",
                             Bakiye = 4500m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Şifa Eczanesi",
                             IlceId = 4,
+                            Latitude = 41.0214,
+                            Longitude = 29.0732,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Fatma Şahin",
                             Status = 1,
@@ -389,16 +403,82 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 5,
-                            Adres = "İstiklal Caddesi No:56, Beyoğlu",
+                            Adres = "İstiklal Caddesi No:212, Asmalımescit Mahallesi, 34430 Beyoğlu/İstanbul",
                             Bakiye = 6000m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "İstiklal Eczanesi",
                             IlceId = 5,
+                            Latitude = 41.036900000000003,
+                            Longitude = 28.978400000000001,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Ali Öztürk",
                             Status = 1,
                             Telefon = "02125678901",
                             TicketAdet = 12
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Adres = "Tunalı Hilmi Caddesi No:125, Kavaklıdere Mahallesi, 06700 Çankaya/Ankara",
+                            Bakiye = 4200m,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Başkent Eczanesi",
+                            IlceId = 6,
+                            Latitude = 39.9208,
+                            Longitude = 32.859699999999997,
+                            OnaylandiMi = false,
+                            SahipAdSoyad = "Zeynep Arslan",
+                            Status = 1,
+                            Telefon = "03124567890",
+                            TicketAdet = 8
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Adres = "Atatürk Bulvarı No:89, Keçiören Merkez Mahallesi, 06280 Keçiören/Ankara",
+                            Bakiye = 3800m,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Anadolu Eczanesi",
+                            IlceId = 7,
+                            Latitude = 39.950000000000003,
+                            Longitude = 32.854300000000002,
+                            OnaylandiMi = false,
+                            SahipAdSoyad = "Hasan Kılıç",
+                            Status = 1,
+                            Telefon = "03125678901",
+                            TicketAdet = 6
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Adres = "Alsancak Caddesi No:67, Alsancak Mahallesi, 35220 Konak/İzmir",
+                            Bakiye = 5500m,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Ege Eczanesi",
+                            IlceId = 9,
+                            Latitude = 38.419199999999996,
+                            Longitude = 27.128699999999998,
+                            OnaylandiMi = false,
+                            SahipAdSoyad = "Elif Çelik",
+                            Status = 1,
+                            Telefon = "02323456789",
+                            TicketAdet = 11
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Adres = "Bostanlı Caddesi No:234, Bostanlı Mahallesi, 35590 Karşıyaka/İzmir",
+                            Bakiye = 4800m,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Kordon Eczanesi",
+                            IlceId = 10,
+                            Latitude = 38.4602,
+                            Longitude = 27.156700000000001,
+                            OnaylandiMi = false,
+                            SahipAdSoyad = "Murat Özkan",
+                            Status = 1,
+                            Telefon = "02324567890",
+                            TicketAdet = 9
                         });
                 });
 
@@ -897,6 +977,54 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IlId = 1,
                             Status = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Ad = "Çankaya",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Ad = "Keçiören",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Ad = "Yenimahalle",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Ad = "Konak",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Ad = "Karşıyaka",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Ad = "Bornova",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 3,
+                            Status = 1
                         });
                 });
 
@@ -1356,7 +1484,13 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("EPosta")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("KullaniciId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PlakaNo")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Status")
@@ -1379,6 +1513,8 @@ namespace PharmaCollectV1.DAL.Migrations
                             Id = 1,
                             AdSoyad = "Demo Sürücü",
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EPosta = "demo@test.com",
+                            PlakaNo = "34 ABC 123",
                             Status = 1,
                             Telefon = "05551234567"
                         });
@@ -1645,7 +1781,6 @@ namespace PharmaCollectV1.DAL.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("UrunResim")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

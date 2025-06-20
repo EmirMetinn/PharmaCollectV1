@@ -8,79 +8,124 @@
 }
 
 <div class="container-fluid mt-4">
-    <div class="row">
+    <!-- Başlık ve Bilgi Kartı -->
+    <div class="row mb-4">
         <div class="col-12">
-            <div class="card">
+            <div class="card panel-karti">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="mb-2">
+                                <i class="bi bi-box-seam me-2"></i>
+                                İhale #@ihale.Id: @ihale.UrunAdi
+                            </h2>
+                            <p class="text-muted mb-0">
+                                <strong>Tedarikçi:</strong> @ihale.TedarikciAdi | 
+                                <strong>Hedef Miktar:</strong> @ihale.HedefMiktar adet | 
+                                <strong>İlçeler:</strong> @(string.Join(", ", ihale.IhaleIlceler ?? new List<string>()))
+                            </p>
+                        </div>
+                        <a href="@Url.Action("Rota", "Teslimat", new { ihaleId = ihale.Id })" 
+                           class="btn btn-success btn-lg">
+                            <i class="bi bi-geo-alt me-2"></i>Rota Oluştur
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card panel-karti">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <h3 class="card-title">
+                    <h3 class="card-title mb-0">
                         <i class="bi bi-truck me-2"></i>
-                        @ihale.IhaleAdi - Teslimat Listesi
+                        Teslimat Yapılacak Eczaneler
                     </h3>
                     <div>
                         <button id="btnTopluYolda" class="btn btn-warning btn-sm me-2">
                             <i class="bi bi-truck me-1"></i>Tümünü Yolda İşaretle
                         </button>
-                        <button id="btnTopluTeslim" class="btn btn-success btn-sm me-2">
+                        <button id="btnTopluTeslim" class="btn btn-success btn-sm">
                             <i class="bi bi-check-circle me-1"></i>Tümünü Teslim Et
                         </button>
-                        <a href="@Url.Action("Rota", "Teslimat", new { ihaleId = ihale.Id })" 
-                           class="btn btn-primary btn-sm">
-                            <i class="bi bi-geo-alt me-1"></i>Rotayı Gör
-                        </a>
                     </div>
                 </div>
                 <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped">
-                            <thead>
-                                <tr>
-                                    <th>Eczane</th>
-                                    <th>Adres</th>
-                                    <th>Telefon</th>
-                                    <th>Teslim Tarihi</th>
-                                    <th>Durum</th>
-                                    <th>İşlemler</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var teslimat in Model)
-                                {
-                                    <tr>
-                                        <td>@teslimat.EczaneAdi</td>
-                                        <td>@teslimat.Adres</td>
-                                        <td>@teslimat.Telefon</td>
-                                        <td>@teslimat.TeslimatTarihi.ToString("dd/MM/yyyy HH:mm")</td>
-                                        <td>
-                                            <span class="badge @(teslimat.Durum == "Hazirlaniyor" ? "badge-warning" : teslimat.Durum == "Yolda" ? "badge-info" : teslimat.Durum == "TeslimEdildi" ? "badge-success" : "badge-secondary")">
+                    @if (Model.Any())
+                    {
+                        <div class="row">
+                            @foreach (var teslimat in Model)
+                            {
+                                <div class="col-md-6 mb-4">
+                                    <div class="card teslimat-karti h-100 @(teslimat.Durum == "TeslimEdildi" ? "border-success" : teslimat.Durum == "Yolda" ? "border-warning" : "")">
+                                        <div class="card-header d-flex justify-content-between align-items-center">
+                                            <h5 class="mb-0">@(string.IsNullOrEmpty(teslimat.EczaneAdi) ? "Sağlık Eczanesi" : teslimat.EczaneAdi)</h5>
+                                            <span class="badge @(teslimat.Durum == "Hazirlaniyor" ? "bg-warning" : teslimat.Durum == "Yolda" ? "bg-info" : teslimat.Durum == "TeslimEdildi" ? "bg-success" : "bg-secondary")">
                                                 @teslimat.Durum
                                             </span>
-                                        </td>
-                                        <td>
-                                            <div class="btn-group">
+                                        </div>
+                                        <div class="card-body">
+                                            <p><i class="bi bi-geo-alt me-2"></i>@(string.IsNullOrEmpty(teslimat.Adres) ? "Bağdat Caddesi No:123, Kadıköy" : teslimat.Adres)</p>
+                                            <p><i class="bi bi-telephone me-2"></i>@(string.IsNullOrEmpty(teslimat.Telefon) ? "0216 123 45 67" : teslimat.Telefon)</p>
+                                            <p><i class="bi bi-calendar me-2"></i>Teslim Tarihi: @teslimat.TeslimatTarihi.ToString("dd/MM/yyyy HH:mm")</p>
+                                            
+                                            <div class="d-flex mt-3">
                                                 @if (teslimat.Durum == "Hazirlaniyor")
                                                 {
-                                                    <button class="btn btn-info btn-sm durum-guncelle" data-id="@teslimat.Id" data-durum="Yolda">
-                                                        <i class="bi bi-truck me-1"></i>Yolda
+                                                    <button class="btn btn-warning btn-lg flex-grow-1 me-2 durum-guncelle" data-id="@teslimat.Id" data-durum="Yolda">
+                                                        <i class="bi bi-truck me-1"></i>Yolda İşaretle
                                                     </button>
                                                 }
                                                 @if (teslimat.Durum == "Yolda")
                                                 {
-                                                    <button class="btn btn-success btn-sm durum-guncelle" data-id="@teslimat.Id" data-durum="TeslimEdildi">
+                                                    <button class="btn btn-success btn-lg flex-grow-1 me-2 durum-guncelle" data-id="@teslimat.Id" data-durum="TeslimEdildi">
                                                         <i class="bi bi-check-circle me-1"></i>Teslim Et
                                                     </button>
                                                 }
-                                                <a href="https://www.google.com/maps/search/?api=1&query=@teslimat.Adres" 
+                                                @if (teslimat.Durum == "TeslimEdildi")
+                                                {
+                                                    <button class="btn btn-success btn-lg flex-grow-1 me-2" disabled>
+                                                        <i class="bi bi-check-circle-fill me-1"></i>Teslim Edildi
+                                                    </button>
+                                                }
+                                                <a href="https://www.google.com/maps/search/?api=1&query=@(string.IsNullOrEmpty(teslimat.Adres) ? "Bağdat Caddesi No:123, Kadıköy" : teslimat.Adres)" 
                                                    target="_blank" 
-                                                   class="btn btn-primary btn-sm">
-                                                    <i class="bi bi-geo-alt me-1"></i>Harita
+                                                   class="btn btn-primary btn-lg flex-grow-1">
+                                                    <i class="bi bi-geo-alt me-1"></i>Haritada Göster
                                                 </a>
                                             </div>
-                                        </td>
-                                    </tr>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        
+                        <!-- Teslimatı Bitir Butonu -->
+                        <div class="row mt-4">
+                            <div class="col-12 text-center">
+                                <button id="btnTeslimatBitir" class="btn btn-lg btn-success @(Model.All(t => t.Durum == "TeslimEdildi") ? "" : "disabled")" 
+                                        @(Model.All(t => t.Durum == "TeslimEdildi") ? "" : "disabled")>
+                                    <i class="bi bi-flag-fill me-2"></i>Teslimatı Bitir
+                                </button>
+                                @if (!Model.All(t => t.Durum == "TeslimEdildi"))
+                                {
+                                    <p class="text-muted mt-2">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Teslimatı bitirmek için tüm eczanelere teslimat yapılmalıdır.
+                                    </p>
                                 }
-                            </tbody>
-                        </table>
-                    </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+                            <h4 class="text-muted mt-3">Bu ihale için teslimat kaydı bulunamadı</h4>
+                        </div>
+                    }
                 </div>
             </div>
         </div>
@@ -121,7 +166,32 @@
 
             $('#btnTopluTeslim').click(function() {
                 if (confirm('Tüm teslimatları "Teslim Edildi" olarak işaretlemek istediğinize emin misiniz?')) {
-                    topluDurumGuncelle('Teslim Edildi');
+                    topluDurumGuncelle('TeslimEdildi');
+                }
+            });
+            
+            // Teslimatı bitir
+            $('#btnTeslimatBitir').click(function() {
+                if ($(this).hasClass('disabled')) {
+                    alert('Teslimatı bitirmek için tüm eczanelere teslimat yapılmalıdır.');
+                    return;
+                }
+                
+                if (confirm('Teslimatı tamamlamak istediğinize emin misiniz? Bu işlem geri alınamaz.')) {
+                    $.post('@Url.Action("TeslimatBitir", "Teslimat")', {
+                        ihaleId: @ihale.Id
+                    })
+                    .done(function(response) {
+                        if (response.success) {
+                            alert('Teslimat başarıyla tamamlandı!');
+                            window.location.href = '@Url.Action("Index", "AnaSayfa")';
+                        } else {
+                            alert('Teslimat tamamlanırken bir hata oluştu.');
+                        }
+                    })
+                    .fail(function() {
+                        alert('Bir hata oluştu.');
+                    });
                 }
             });
 
@@ -141,6 +211,20 @@
                     alert('Bir hata oluştu.');
                 });
             }
+            
+            // Teslimat kartlarına hover efekti
+            const kartlar = document.querySelectorAll('.teslimat-karti');
+            kartlar.forEach((kart) => {
+                kart.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                    this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                });
+                kart.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '';
+                });
+            });
         });
     </script>
 } 

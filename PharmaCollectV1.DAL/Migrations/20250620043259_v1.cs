@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace PharmaCollectV1.DAL.Migrations
 {
     /// <inheritdoc />
-    public partial class eczaneOnay : Migration
+    public partial class v1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -167,6 +167,9 @@ namespace PharmaCollectV1.DAL.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     AdSoyad = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Telefon = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EPosta = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PlakaNo = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    KullaniciId = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -399,6 +402,8 @@ namespace PharmaCollectV1.DAL.Migrations
                     TicketAdet = table.Column<int>(type: "int", nullable: false),
                     Bakiye = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     IlceId = table.Column<int>(type: "int", nullable: false),
+                    Latitude = table.Column<double>(type: "float", nullable: true),
+                    Longitude = table.Column<double>(type: "float", nullable: true),
                     KullaniciId = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     OnaylandiMi = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -822,8 +827,8 @@ namespace PharmaCollectV1.DAL.Migrations
 
             migrationBuilder.InsertData(
                 table: "Surucu",
-                columns: new[] { "Id", "AdSoyad", "CreatedDate", "DeletedDate", "Status", "Telefon", "UpdatedDate" },
-                values: new object[] { 1, "Demo Sürücü", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "05551234567", null });
+                columns: new[] { "Id", "AdSoyad", "CreatedDate", "DeletedDate", "EPosta", "KullaniciId", "PlakaNo", "Status", "Telefon", "UpdatedDate" },
+                values: new object[] { 1, "Demo Sürücü", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "demo@test.com", null, "34 ABC 123", 1, "05551234567", null });
 
             migrationBuilder.InsertData(
                 table: "Tedarikci",
@@ -839,7 +844,13 @@ namespace PharmaCollectV1.DAL.Migrations
                     { 2, "Beşiktaş", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, 1, null },
                     { 3, "Şişli", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, 1, null },
                     { 4, "Üsküdar", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, 1, null },
-                    { 5, "Beyoğlu", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, 1, null }
+                    { 5, "Beyoğlu", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, 1, null },
+                    { 6, "Çankaya", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, 1, null },
+                    { 7, "Keçiören", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, 1, null },
+                    { 8, "Yenimahalle", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, 1, null },
+                    { 9, "Konak", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, 1, null },
+                    { 10, "Karşıyaka", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, 1, null },
+                    { 11, "Bornova", new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, 1, null }
                 });
 
             migrationBuilder.InsertData(
@@ -854,14 +865,18 @@ namespace PharmaCollectV1.DAL.Migrations
 
             migrationBuilder.InsertData(
                 table: "Eczane",
-                columns: new[] { "Id", "Adres", "Bakiye", "CreatedDate", "DeletedDate", "EczaneAdi", "IlceId", "KullaniciId", "SahipAdSoyad", "Status", "Telefon", "TicketAdet", "UpdatedDate" },
+                columns: new[] { "Id", "Adres", "Bakiye", "CreatedDate", "DeletedDate", "EczaneAdi", "IlceId", "KullaniciId", "Latitude", "Longitude", "SahipAdSoyad", "Status", "Telefon", "TicketAdet", "UpdatedDate" },
                 values: new object[,]
                 {
-                    { 1, "Bağdat Caddesi No:123, Kadıköy", 5000m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Sağlık Eczanesi", 1, null, "Ahmet Yılmaz", 1, "02161234567", 10, null },
-                    { 2, "Barbaros Bulvarı No:45, Beşiktaş", 7500m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Hayat Eczanesi", 2, null, "Mehmet Demir", 1, "02122345678", 15, null },
-                    { 3, "Halaskargazi Caddesi No:78, Şişli", 3000m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Merkez Eczanesi", 3, null, "Ayşe Kaya", 1, "02123456789", 5, null },
-                    { 4, "Mimar Sinan Caddesi No:12, Üsküdar", 4500m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Şifa Eczanesi", 4, null, "Fatma Şahin", 1, "02164567890", 8, null },
-                    { 5, "İstiklal Caddesi No:56, Beyoğlu", 6000m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "İstiklal Eczanesi", 5, null, "Ali Öztürk", 1, "02125678901", 12, null }
+                    { 1, "Bağdat Caddesi No:385, Selamiali Mahallesi, 34744 Kadıköy/İstanbul", 5000m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Sağlık Eczanesi", 1, null, 40.976900000000001, 29.037500000000001, "Ahmet Yılmaz", 1, "02161234567", 10, null },
+                    { 2, "Barbaros Bulvarı No:145, Yıldız Mahallesi, 34349 Beşiktaş/İstanbul", 7500m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Hayat Eczanesi", 2, null, 41.042200000000001, 29.008400000000002, "Mehmet Demir", 1, "02122345678", 15, null },
+                    { 3, "Halaskargazi Caddesi No:278, Harbiye Mahallesi, 34367 Şişli/İstanbul", 3000m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Merkez Eczanesi", 3, null, 41.036999999999999, 28.985700000000001, "Ayşe Kaya", 1, "02123456789", 5, null },
+                    { 4, "Hakimiyeti Milliye Caddesi No:56, Doğancılar Mahallesi, 34664 Üsküdar/İstanbul", 4500m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Şifa Eczanesi", 4, null, 41.0214, 29.0732, "Fatma Şahin", 1, "02164567890", 8, null },
+                    { 5, "İstiklal Caddesi No:212, Asmalımescit Mahallesi, 34430 Beyoğlu/İstanbul", 6000m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "İstiklal Eczanesi", 5, null, 41.036900000000003, 28.978400000000001, "Ali Öztürk", 1, "02125678901", 12, null },
+                    { 6, "Tunalı Hilmi Caddesi No:125, Kavaklıdere Mahallesi, 06700 Çankaya/Ankara", 4200m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Başkent Eczanesi", 6, null, 39.9208, 32.859699999999997, "Zeynep Arslan", 1, "03124567890", 8, null },
+                    { 7, "Atatürk Bulvarı No:89, Keçiören Merkez Mahallesi, 06280 Keçiören/Ankara", 3800m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Anadolu Eczanesi", 7, null, 39.950000000000003, 32.854300000000002, "Hasan Kılıç", 1, "03125678901", 6, null },
+                    { 8, "Alsancak Caddesi No:67, Alsancak Mahallesi, 35220 Konak/İzmir", 5500m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Ege Eczanesi", 9, null, 38.419199999999996, 27.128699999999998, "Elif Çelik", 1, "02323456789", 11, null },
+                    { 9, "Bostanlı Caddesi No:234, Bostanlı Mahallesi, 35590 Karşıyaka/İzmir", 4800m, new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "Kordon Eczanesi", 10, null, 38.4602, 27.156700000000001, "Murat Özkan", 1, "02324567890", 9, null }
                 });
 
             migrationBuilder.InsertData(

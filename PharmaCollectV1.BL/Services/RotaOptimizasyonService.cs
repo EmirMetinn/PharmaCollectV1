@@ -67,10 +67,10 @@ namespace PharmaCollectV1.BL.Services
                 return new TrafikAnalizSonucuDto
                 {
                     Bolge = bolge,
-                    TrafikYogunlugu = "Normal", // AI yanıtından parse edilecek
+                    TrafikYogunlugu = "Normal",
                     Oneriler = aiYaniti,
                     AnalizZamani = DateTime.Now,
-                    AlternatifRotalar = new List<string> { "Ana rota önerildi" }
+                    AlternatifRotalar = new List<string>()
                 };
             }
             catch (Exception ex)
@@ -101,7 +101,7 @@ namespace PharmaCollectV1.BL.Services
                 {
                     SiraliEczaneler = optimizeEczaneler,
                     OptimizasyonNedeni = aiYaniti,
-                    TasarrufOrani = 15.5m // AI'dan hesaplanacak
+                    TasarrufOrani = 0
                 };
             }
             catch (Exception ex)
@@ -157,25 +157,24 @@ namespace PharmaCollectV1.BL.Services
 
         private RotaOptimizasyonSonucuDto ParseRotaOptimizasyonYaniti(string aiYaniti, RotaOptimizasyonIstegiDto istek)
         {
-            // AI yanıtını parse ederek DTO oluştur
             return new RotaOptimizasyonSonucuDto
             {
                 Basarili = true,
                 Mesaj = "Rota başarıyla optimize edildi",
-                TahminiMesafe = "45 km", // AI yanıtından parse edilecek
-                TahminiSure = "2.5 saat",
-                YakitMaliyeti = 180.0m,
-                ZamanTasarrufu = 23.5m,
+                TahminiMesafe = "Hesaplanıyor",
+                TahminiSure = "Hesaplanıyor",
+                YakitMaliyeti = 0,
+                ZamanTasarrufu = 0,
                 OptimizeEczaneler = OptimizeEczaneSiralamasiOlustur(istek.Eczaneler, aiYaniti),
                 AIAciklamasi = aiYaniti,
-                EnIyiCikisZamani = DateTime.Now.AddMinutes(30)
+                EnIyiCikisZamani = DateTime.Now
             };
         }
 
         private List<OptimizeEczaneDto> OptimizeEczaneSiralamasiOlustur(List<EczaneKonumDto> eczaneler, string aiYaniti)
         {
             var sonuc = new List<OptimizeEczaneDto>();
-            var baslangicZamani = DateTime.Now.AddMinutes(30);
+            var baslangicZamani = DateTime.Now;
 
             for (int i = 0; i < eczaneler.Count; i++)
             {
@@ -186,9 +185,9 @@ namespace PharmaCollectV1.BL.Services
                     Ad = eczane.Ad,
                     Adres = eczane.Adres,
                     ZiyaretSirasi = i + 1,
-                    TahminiVarisZamani = baslangicZamani.AddMinutes(i * 45),
-                    TahminiBeklemesSuresi = "15 dakika",
-                    Notlar = $"AI Önerisi: {(i == 0 ? "İlk durak" : "Optimum sıralama")}"
+                    TahminiVarisZamani = baslangicZamani.AddMinutes(i * 30),
+                    TahminiBeklemesSuresi = "Hesaplanıyor",
+                    Notlar = "AI ile optimize ediliyor"
                 });
             }
 

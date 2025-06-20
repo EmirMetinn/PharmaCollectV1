@@ -69,6 +69,8 @@ namespace PharmaCollectV1.UI
             });
 
             await CreateRolesAsync(app);
+            await CreateDemoUserAsync(app);
+            await CreateAdminUserAsync(app);
             await app.RunAsync();
         }
 
@@ -86,5 +88,84 @@ namespace PharmaCollectV1.UI
                 }
             }
         }
+
+        // Demo kullanıcı oluştur
+        private static async Task CreateDemoUserAsync(IHost appHost)
+        {
+            using var scope = appHost.Services.CreateScope();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            var context = scope.ServiceProvider.GetRequiredService<PharmaCollectDbContext>();
+
+            var email = "demo@test.com";
+            var password = "123456";
+
+            // Kullanıcı var mı kontrol et
+            var existingUser = await userManager.FindByEmailAsync(email);
+            if (existingUser == null)
+            {
+                var user = new IdentityUser
+                {
+                    UserName = email,
+                    Email = email,
+                    EmailConfirmed = true
+                };
+
+                var result = await userManager.CreateAsync(user, password);
+                if (result.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(user, "Sürücü");
+                    
+                    // Sürücü kaydını güncelle
+                    var surucu = await context.Surucu.FirstOrDefaultAsync(s => s.Id == 1);
+                    if (surucu != null && surucu.KullaniciId == null)
+                    {
+                        surucu.KullaniciId = user.Id;
+                        await context.SaveChangesAsync();
+                    }
+                }
+            }
+        }
+
+        // Admin kullanıcı oluştur
+        private static async Task CreateAdminUserAsync(IHost appHost)
+        {
+            using var scope = appHost.Services.CreateScope();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+
+            var adminEmail = "admin@admin";
+            var adminPassword = "Admin123!";
+
+            // Admin kullanıcı var mı kontrol et
+            var existingAdmin = await userManager.FindByEmailAsync(adminEmail);
+            if (existingAdmin == null)
+            {
+                var adminUser = new IdentityUser
+                {
+                    UserName = adminEmail,
+                    Email = adminEmail,
+                    EmailConfirmed = true
+                };
+
+                var result = await userManager.CreateAsync(adminUser, adminPassword);
+                if (result.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(adminUser, "Admin");
+                    Console.WriteLine($"Admin kullanıcı oluşturuldu: {adminEmail} / {adminPassword}");
+                }
+                else
+                {
+                    Console.WriteLine("Admin kullanıcı oluşturulamadı:");
+                    foreach (var error in result.Errors)
+                    {
+                        Console.WriteLine($"- {error.Description}");
+                    }
+                }
+            }
+            else
+            {
+                Console.WriteLine("Admin kullanıcı zaten mevcut.");
+            }
+        }
+
     }
 }

@@ -1,0 +1,397 @@
+@model PharmaCollectV1.BL.DTOs.SurucuDTO
+
+@{
+    ViewData["Title"] = "Profil";
+    Layout = "~/Areas/Surucu/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <!-- Başlık -->
+            <div class="text-center mb-5 fade-in">
+                <h1 class="display-5 fw-bold mb-3 text-gradient">
+                    <i class="fas fa-user-circle me-2"></i>
+                    Profil Bilgileri
+                </h1>
+                <p class="lead text-muted">Kişisel bilgilerinizi görüntüleyin ve güncelleyin</p>
+                <div class="divider mx-auto"></div>
+            </div>
+
+            <!-- Başarı/Hata Mesajları -->
+            @if (TempData["BasariMesaji"] != null)
+            {
+                <div class="alert custom-alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>
+                    @TempData["BasariMesaji"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["HataMesaji"] != null)
+            {
+                <div class="alert custom-alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    @TempData["HataMesaji"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Profil Kartı -->
+            <div class="card glass-card mb-4 fade-in">
+                <div class="card-body p-5" style="padding: 3rem !important;"">
+                    <div class="row">
+                        <!-- Sol - Avatar ve Ad -->
+                        <div class="col-md-4 text-center">
+                            <div class="mb-4">
+                                <div class="avatar-circle mx-auto mb-3">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                                <h3 class="section-title text-center">@Model.AdSoyad</h3>
+                                <div class="badge-custom">
+                                    <i class="fas fa-truck me-1"></i>
+                                    Aktif Sürücü
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sağ - Form -->
+                        <div class="col-md-8">
+                            <form id="profilForm" asp-action="ProfilGuncelle" asp-controller="AnaSayfa" method="post" class="custom-form">
+                                <input type="hidden" name="Id" value="@Model.Id" />
+                                <input type="hidden" name="AdSoyad" value="@Model.AdSoyad" />
+                                <input type="hidden" name="EPosta" value="@Model.EPosta" />
+                                <input type="hidden" name="KullaniciId" value="@Model.KullaniciId" />
+                                
+                                <div class="row g-4">
+                                    <!-- Telefon -->
+                                    <div class="col-md-6">
+                                        <div class="info-box editable-box">
+                                            <div class="info-icon">
+                                                <i class="fas fa-phone"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <label class="info-label">Telefon</label>
+                                                <input type="text" class="info-input" name="Telefon" value="@Model.Telefon" 
+                                                       placeholder="05XX XXX XX XX" required />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Plaka -->
+                                    <div class="col-md-6">
+                                        <div class="info-box editable-box">
+                                            <div class="info-icon">
+                                                <i class="fas fa-car"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <label class="info-label">Plaka No</label>
+                                                <input type="text" class="info-input" name="PlakaNo" value="@Model.PlakaNo" 
+                                                       placeholder="34 ABC 123" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- E-posta (Salt Okunur) -->
+                                    <div class="col-md-12">
+                                        <div class="info-box readonly-box">
+                                            <div class="info-icon">
+                                                <i class="fas fa-envelope"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <label class="info-label">E-posta</label>
+                                                <div class="info-value">@(Model.EPosta ?? "Belirtilmemiş")</div>
+                                                <small class="info-note">Bu alan değiştirilemez</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-4">
+                                    <button type="submit" class="btn btn-submit">
+                                        <i class="fas fa-save me-2"></i>
+                                        Bilgileri Güncelle
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                    
+            <div class="text-center mt-4">
+                <a href="@Url.Action("Index", "AnaSayfa")" class="btn btn-outline">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS Stilleri -->
+<style>
+:root {
+    --primary-color: #17283b;
+    --secondary-color: #254160;
+    --accent-color: #56b8e6;
+    --gradient-start: #17283b;
+    --gradient-end: #254160;
+    --text-color: #2b2d42;
+    --light-text: #6c757d;
+    --background-color: #f8f9fa;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --success-color: #38b000;
+    --danger-color: #d90429;
+}
+
+body {
+    background-color: var(--background-color);
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(23, 40, 59, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(86, 184, 230, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.divider {
+    height: 4px;
+    width: 80px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border-radius: 2px;
+    margin-top: 20px;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-5px);
+}
+
+.section-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border-radius: 2px;
+}
+
+.avatar-circle {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, var(--gradient-start), var(--accent-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 25px rgba(23, 40, 59, 0.3);
+}
+
+.badge-custom {
+    background: linear-gradient(90deg, var(--success-color), #4caf50);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.custom-floating {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.form-floating > .form-control {
+    height: 70px;
+    padding: 1.2rem 1.2rem 0.6rem 1.2rem;
+    border: 2px solid #e9ecef;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.form-floating > .form-control:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem rgba(86, 184, 230, 0.25);
+}
+
+.form-floating > label {
+    padding: 1rem 1rem;
+    color: var(--light-text);
+    font-weight: 500;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    transform: scale(0.85) translateY(-0.75rem) translateX(-0.15rem);
+    color: var(--primary-color);
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    background: rgba(86, 184, 230, 0.1);
+    border-radius: 15px;
+    border-left: 5px solid var(--accent-color);
+}
+
+.info-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-right: 20px;
+    box-shadow: 0 4px 15px rgba(86, 184, 230, 0.3);
+    transition: all 0.3s ease;
+}
+
+.info-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(86, 184, 230, 0.4);
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.info-note {
+    color: var(--light-text);
+    font-size: 0.8rem;
+}
+
+.info-input {
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 8px 0;
+    width: 100%;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.info-input:focus {
+    outline: none;
+    border-bottom: 2px solid var(--accent-color);
+    background: rgba(86, 184, 230, 0.05);
+    padding-left: 10px;
+    border-radius: 5px;
+}
+
+.editable-box {
+    border-left: 5px solid var(--accent-color);
+}
+
+.readonly-box {
+    border-left: 5px solid var(--light-text);
+    background: rgba(108, 117, 125, 0.05);
+}
+
+.btn {
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-submit {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border: none;
+    color: white;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(90deg, var(--accent-color), var(--gradient-start));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(23, 40, 59, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--light-text);
+    color: var(--light-text);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.custom-alert-success {
+    background-color: rgba(56, 176, 0, 0.15);
+    border-color: var(--success-color);
+    color: var(--success-color);
+    border-radius: 12px;
+}
+
+.custom-alert-danger {
+    background-color: rgba(217, 4, 41, 0.15);
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+    border-radius: 12px;
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+.keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style> 

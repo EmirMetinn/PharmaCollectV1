@@ -6,6 +6,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.Core.Entities.Enums;
 using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Linq;
@@ -14,6 +15,7 @@ namespace PharmaCollectV1.BL.Services
 {
     public class IhaleService : IIhaleService
     {
+
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IRepository<Ihale> _ihaleRepository; 
@@ -28,12 +30,12 @@ namespace PharmaCollectV1.BL.Services
         public async Task<List<IhaleDTO>> GetAllAsync()
         {
             var list = await _ihaleRepository.GetAll();
-            return _mapper.Map<List<IhaleDTO>>(list);
+            return _mapper.Map<List<IhaleDTO>>(list.ToList());
         }
 
         public async Task<IhaleDTO> GetByIdAsync(int id)
         {
-            var entity = _ihaleRepository.GetById(id);
+            var entity = await _ihaleRepository.GetById(id);
             return _mapper.Map<IhaleDTO>(entity);
         }
 
@@ -62,31 +64,55 @@ namespace PharmaCollectV1.BL.Services
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task<List<IhaleDTO>> GetSurucuyeAtanmisIhaleleriAsync(int surucuId)
+        public async Task<List<IhaleDTO>> GetSurucununBekleyenIhaleleriAsync(int surucuId)
         {
-            // Tüm ihaleleri getir
-            var ihaleler = await _ihaleRepository.GetAll();
-            var ihaleList = ihaleler.ToList();
-            
-            // Sadece sürücüye atanmış ve aktif olan ihaleleri filtrele
-            var filtered = new List<Ihale>();
-            foreach (var ihale in ihaleList)
-            {
-                if (ihale.Durum == IhaleDurum.Aktif && 
-                    ihale.Katilimlar != null && 
-                    ihale.Katilimlar.Any(k => 
-                        k.Teslimatlar != null && 
-                        k.Teslimatlar.Any(t => 
-                            t.SurucuId == surucuId && 
-                            !t.TeslimEdildiMi
-                        )
-                    ))
-                {
-                    filtered.Add(ihale);
-                }
-            }
-            
-            return _mapper.Map<List<IhaleDTO>>(filtered);
+            // Doğrudan context kullanarak gerekli tüm navigation property'leri yükle
+            var ihaleler = await _unitOfWork.Context.Set<Ihale>()
+                .Where(x => x.Status != DataStatus.Deleted)
+                .Include(i => i.Katilimlar)
+                    .ThenInclude(k => k.Teslimatlar)
+                .Include(i => i.Katilimlar)
+                    .ThenInclude(k => k.Eczane)
+                .Include(i => i.Tedarikci)
+                .Include(i => i.Urun)
+                .ToListAsync();
+
+            var bekleyenIhaleler = ihaleler
+                .Where(ihale =>
+                    ihale.Katilimlar != null &&
+                    ihale.Katilimlar.Any(k =>
+                        k.Teslimatlar != null &&
+                        k.Teslimatlar.Any(t => t.SurucuId == surucuId && t.Durum != TeslimatDurum.TeslimEdildi)
+                    )
+                )
+                .ToList();
+            return _mapper.Map<List<IhaleDTO>>(bekleyenIhaleler);
+        }
+
+        public async Task<List<IhaleDTO>> GetSurucununTumIhaleleriAsync(int surucuId)
+        {
+            // Sürücünün dahil olduğu tüm ihaleleri getir (bekleyen + tamamlanan)
+            var ihaleler = await _unitOfWork.Context.Set<Ihale>()
+                .Where(x => x.Status != DataStatus.Deleted)
+                .Include(i => i.Katilimlar)
+                    .ThenInclude(k => k.Teslimatlar)
+                .Include(i => i.Katilimlar)
+                    .ThenInclude(k => k.Eczane)
+                .Include(i => i.Tedarikci)
+                .Include(i => i.Urun)
+                .ToListAsync();
+
+            var surucuIhaleleri = ihaleler
+                .Where(ihale =>
+                    ihale.Katilimlar != null &&
+                    ihale.Katilimlar.Any(k =>
+                        k.Teslimatlar != null &&
+                        k.Teslimatlar.Any(t => t.SurucuId == surucuId)
+                    )
+                )
+                .ToList();
+                
+            return _mapper.Map<List<IhaleDTO>>(surucuIhaleleri);
         }
     }
 } 

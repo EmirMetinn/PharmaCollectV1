@@ -53,19 +53,28 @@ namespace PharmaCollectV1.UI.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(MarkaViewModel viewModel)
         {
-            if (!ModelState.IsValid)
+            try
             {
+                if (!ModelState.IsValid)
+                {
+                    TempData["ErrorMessage"] = "Validation hatası: " + string.Join(", ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+                    return View(viewModel);
+                }
+
+                var markaDto = new MarkaDTO
+                {
+                    Ad = viewModel.Ad
+                };
+
+                await _markaService.AddAsync(markaDto);
+                TempData["SuccessMessage"] = "Marka başarıyla eklendi.";
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = $"Hata oluştu: {ex.Message}. Inner: {ex.InnerException?.Message}";
                 return View(viewModel);
             }
-
-            var markaDto = new MarkaDTO
-            {
-                Ad = viewModel.Ad
-            };
-
-            await _markaService.AddAsync(markaDto);
-            TempData["SuccessMessage"] = "Marka başarıyla eklendi.";
-            return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Edit(int id)
