@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using PharmaCollectV1.Core.Interfaces.Services;
@@ -14,6 +16,7 @@ namespace PharmaCollectV1.Infrastructure
 
             // External Services
             services.AddScoped<IGeminiAIService, GeminiAIService>();
+            services.AddTransient<IEmailSender, EmailSender>();
 
             return services;
         }

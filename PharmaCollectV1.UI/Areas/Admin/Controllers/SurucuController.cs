@@ -82,6 +82,8 @@ namespace PharmaCollectV1.UI.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(SurucuDTO surucuDto)
         {
+            // EPosta alanı sadece gösterim için, validasyona dahil edilmemeli
+            ModelState.Remove("EPosta");
             if (!ModelState.IsValid)
                 return View(surucuDto);
             await _surucuService.UpdateAsync(surucuDto);

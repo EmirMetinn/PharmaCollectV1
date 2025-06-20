@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace PharmaCollectV1.UI.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize(Roles = "Admin")]
+    //[Authorize(Roles = "Admin")]
     public class EczaneBasvuruController : Controller
     {
         private readonly IEczaneService _eczaneService;
