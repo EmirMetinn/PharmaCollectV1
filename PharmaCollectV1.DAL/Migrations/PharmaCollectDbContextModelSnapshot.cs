@@ -1781,7 +1781,6 @@ namespace PharmaCollectV1.DAL.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("UrunResim")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

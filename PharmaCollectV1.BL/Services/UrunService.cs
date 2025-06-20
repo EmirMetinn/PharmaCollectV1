@@ -5,6 +5,7 @@ using PharmaCollectV1.Core.Entities.Abstract;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -12,24 +13,24 @@ namespace PharmaCollectV1.BL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IRepository<Urun> _urunRepository;
+        private readonly IUrunRepository _urunRepository;
 
-        public UrunService(IUnitOfWork unitOfWork, IMapper mapper)
+        public UrunService(IUnitOfWork unitOfWork, IMapper mapper, IUrunRepository urunRepository)
         {
             _unitOfWork = unitOfWork;
-            _urunRepository= _unitOfWork.GetRepository<Urun>();
+            _urunRepository = urunRepository;
             _mapper = mapper;
         }
 
         public async Task<List<UrunDTO>> GetAllAsync()
         {
-            var entities = await _urunRepository.GetAll();
+            var entities = await _urunRepository.GetAllWithIncludesAsync();
             return _mapper.Map<List<UrunDTO>>(entities);
         }
 
         public async Task<UrunDTO?> GetByIdAsync(int id)
         {
-            var entity = await _urunRepository.GetById(id);
+            var entity = await _urunRepository.GetByIdWithIncludesAsync(id);
             return _mapper.Map<UrunDTO>(entity);
         }
 

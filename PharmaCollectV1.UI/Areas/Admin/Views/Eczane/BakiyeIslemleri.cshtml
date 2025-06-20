@@ -1,0 +1,558 @@
+@model List<PharmaCollectV1.BL.DTOs.BakiyeIslemDTO>
+
+@{
+    ViewData["Title"] = "Bakiye İşlemleri";
+    var eczaneAdi = ViewBag.EczaneAdi as string ?? "Eczane";
+    var eczaneId = ViewBag.EczaneId as int? ?? 0;
+}
+
+<div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <!-- Başlık -->
+            <div class="text-center mb-5 fade-in">
+                <h1 class="display-5 fw-bold mb-3 text-gradient">
+                    <i class="fas fa-wallet me-2"></i>
+                    @eczaneAdi - Bakiye İşlemleri
+                </h1>
+                <p class="lead text-muted">Eczane bakiye işlem geçmişi ve detayları</p>
+                <div class="divider mx-auto"></div>
+            </div>
+
+            <!-- Özet Kartlar -->
+            <div class="row mb-4 fade-in">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="glass-card stats-card stats-success h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-success me-3">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="stats-label">Toplam Gelir</div>
+                                    <div class="stats-value text-success">@Model.Where(x => x.Tutar > 0).Sum(x => x.Tutar).ToString("C")</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="glass-card stats-card stats-danger h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-danger me-3">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="stats-label">Toplam Gider</div>
+                                    <div class="stats-value text-danger">@Model.Where(x => x.Tutar < 0).Sum(x => x.Tutar).ToString("C")</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="glass-card stats-card stats-primary h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-primary me-3">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="stats-label">Net Bakiye</div>
+                                    <div class="stats-value @(Model.Sum(x => x.Tutar) >= 0 ? "text-success" : "text-danger")">
+                                        @Model.Sum(x => x.Tutar).ToString("C")
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="glass-card stats-card stats-info h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-info me-3">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="stats-label">İşlem Sayısı</div>
+                                    <div class="stats-value">@Model.Count</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtreler -->
+            <div class="glass-card mb-4 fade-in">
+                <div class="card-body p-4">
+                    <div class="row align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-calendar me-2"></i>Başlangıç Tarihi
+                            </label>
+                            <input type="date" id="baslangicTarih" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-calendar me-2"></i>Bitiş Tarihi
+                            </label>
+                            <input type="date" id="bitisTarih" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-filter me-2"></i>İşlem Türü
+                            </label>
+                            <select id="islemTuru" class="form-select">
+                                <option value="">Tümü</option>
+                                <option value="gelir">Gelir</option>
+                                <option value="gider">Gider</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="button" class="btn btn-primary w-100" onclick="filterData()">
+                                <i class="fas fa-search me-2"></i>Filtrele
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İşlem Listesi -->
+            <div class="glass-card fade-in">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-list me-2 text-primary"></i>
+                        Bakiye İşlemleri
+                    </h5>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-success btn-sm" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel me-2"></i>Excel
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm" onclick="exportToPDF()">
+                            <i class="fas fa-file-pdf me-2"></i>PDF
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="bakiyeTable">
+                                <thead class="table-header">
+                                    <tr>
+                                        <th class="sortable" onclick="sortTable(0)">
+                                            <i class="fas fa-calendar me-1"></i> Tarih
+                                            <i class="fas fa-sort"></i>
+                                        </th>
+                                        <th class="sortable" onclick="sortTable(1)">
+                                            <i class="fas fa-money-bill me-1"></i> Tutar
+                                            <i class="fas fa-sort"></i>
+                                        </th>
+                                        <th><i class="fas fa-info-circle me-1"></i> Açıklama</th>
+                                        <th><i class="fas fa-tag me-1"></i> İşlem Türü</th>
+                                        <th><i class="fas fa-user me-1"></i> İşlem Yapan</th>
+                                        <th><i class="fas fa-cogs me-1"></i> İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var islem in Model.OrderByDescending(x => x.IslemTarihi))
+                                    {
+                                        <tr class="@(islem.Tutar >= 0 ? "table-row-positive" : "table-row-negative")">
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-clock text-muted me-2"></i>
+                                                    @islem.IslemTarihi.ToString("dd.MM.yyyy HH:mm")
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-amount @(islem.Tutar >= 0 ? "bg-success" : "bg-danger")">
+                                                    @(islem.Tutar >= 0 ? "+" : "")@islem.Tutar.ToString("C")
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="text-truncate" style="max-width: 200px;" title="@islem.Aciklama">
+                                                    @islem.Aciklama
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info">
+                                                    @islem.IslemTuruAdi
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-user-circle text-muted me-2"></i>
+                                                    Admin
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <button type="button" class="btn btn-outline-info" onclick="showDetails(@islem.Id)" title="Detaylar">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-warning" onclick="editIslem(@islem.Id)" title="Düzenle">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-danger" onclick="deleteIslem(@islem.Id)" title="Sil">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Sayfalama -->
+                        <div class="card-footer bg-transparent">
+                            <nav aria-label="Bakiye işlemleri sayfalama">
+                                <ul class="pagination justify-content-center mb-0">
+                                    <li class="page-item">
+                                        <a class="page-link" href="#" aria-label="Önceki">
+                                            <span aria-hidden="true">&laquo;</span>
+                                        </a>
+                                    </li>
+                                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#" aria-label="Sonraki">
+                                            <span aria-hidden="true">&raquo;</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="fas fa-wallet fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">Henüz bakiye işlemi bulunmamaktadır</h5>
+                            <p class="text-muted">Bu eczane için kayıtlı bakiye işlemi yoktur.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Geri Dön -->
+            <div class="text-center mt-4">
+                <div class="btn-group" role="group">
+                    <a asp-action="Details" asp-route-id="@eczaneId" class="btn btn-outline-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Eczane Detayları
+                    </a>
+                    <a asp-action="Index" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Eczane Listesi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+:root {
+    --primary-color: #17283b;
+    --secondary-color: #254160;
+    --accent-color: #56b8e6;
+    --gradient-start: #17283b;
+    --gradient-end: #254160;
+    --text-color: #2b2d42;
+    --light-text: #6c757d;
+    --background-color: #f8f9fa;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --success-color: #38b000;
+    --danger-color: #d90429;
+    --warning-color: #f6c23e;
+    --info-color: #36b9cc;
+}
+
+body {
+    background-color: var(--background-color);
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(23, 40, 59, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(86, 184, 230, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.divider {
+    height: 4px;
+    width: 80px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border-radius: 2px;
+    margin-top: 20px;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.stats-card {
+    border-left: 5px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.stats-primary { border-left-color: var(--primary-color); }
+.stats-success { border-left-color: var(--success-color); }
+.stats-danger { border-left-color: var(--danger-color); }
+.stats-info { border-left-color: var(--info-color); }
+
+.stats-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.stats-label {
+    font-size: 0.85rem;
+    color: var(--light-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stats-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-top: 5px;
+}
+
+.card-header {
+    background: rgba(86, 184, 230, 0.1);
+    border-bottom: 1px solid rgba(86, 184, 230, 0.2);
+    border-radius: 20px 20px 0 0 !important;
+    padding: 20px;
+}
+
+.card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    border: 2px solid rgba(86, 184, 230, 0.2);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 15px rgba(86, 184, 230, 0.2);
+}
+
+.table-header th {
+    background: rgba(23, 40, 59, 0.05);
+    color: var(--primary-color);
+    font-weight: 600;
+    border: none;
+    padding: 15px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(86, 184, 230, 0.05);
+}
+
+.table-row-positive {
+    border-left: 4px solid var(--success-color);
+}
+
+.table-row-negative {
+    border-left: 4px solid var(--danger-color);
+}
+
+.badge-amount {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sortable:hover {
+    background-color: rgba(86, 184, 230, 0.1);
+}
+
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-group .btn {
+    border-radius: 8px;
+}
+
+.pagination .page-link {
+    border-radius: 8px;
+    margin: 0 2px;
+    border: none;
+    color: var(--primary-color);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border: none;
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@@media (max-width: 768px) {
+    .stats-value { font-size: 1.5rem; }
+    .stats-icon { width: 50px; height: 50px; font-size: 1.2rem; }
+    .btn-group { flex-direction: column; }
+    .btn-group .btn { margin: 2px 0; }
+    .table-responsive { font-size: 0.875rem; }
+}
+</style>
+
+<script>
+let currentSortColumn = -1;
+let isAscending = true;
+
+function sortTable(columnIndex) {
+    const table = document.getElementById('bakiyeTable');
+    const tbody = table.getElementsByTagName('tbody')[0];
+    const rows = Array.from(tbody.rows);
+    
+    if (currentSortColumn === columnIndex) {
+        isAscending = !isAscending;
+    } else {
+        isAscending = true;
+        currentSortColumn = columnIndex;
+    }
+    
+    rows.sort((a, b) => {
+        let aVal = a.cells[columnIndex].textContent.trim();
+        let bVal = b.cells[columnIndex].textContent.trim();
+        
+        if (columnIndex === 1) { // Tutar kolonu
+            aVal = parseFloat(aVal.replace(/[^\d.-]/g, ''));
+            bVal = parseFloat(bVal.replace(/[^\d.-]/g, ''));
+        } else if (columnIndex === 0) { // Tarih kolonu
+            aVal = new Date(aVal.split(' ')[0].split('.').reverse().join('-'));
+            bVal = new Date(bVal.split(' ')[0].split('.').reverse().join('-'));
+        }
+        
+        if (aVal < bVal) return isAscending ? -1 : 1;
+        if (aVal > bVal) return isAscending ? 1 : -1;
+        return 0;
+    });
+    
+    rows.forEach(row => tbody.appendChild(row));
+    
+    // Sort ikonlarını güncelle
+    const headers = table.querySelectorAll('.sortable i.fa-sort, .sortable i.fa-sort-up, .sortable i.fa-sort-down');
+    headers.forEach(icon => {
+        icon.className = 'fas fa-sort';
+    });
+    
+    const currentHeader = table.querySelectorAll('.sortable')[columnIndex];
+    const sortIcon = currentHeader.querySelector('i:last-child');
+    sortIcon.className = isAscending ? 'fas fa-sort-up' : 'fas fa-sort-down';
+}
+
+function filterData() {
+    const baslangicTarih = document.getElementById('baslangicTarih').value;
+    const bitisTarih = document.getElementById('bitisTarih').value;
+    const islemTuru = document.getElementById('islemTuru').value;
+    
+    const table = document.getElementById('bakiyeTable');
+    const rows = table.getElementsByTagName('tbody')[0].rows;
+    
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        let show = true;
+        
+        // Tarih filtresi
+        if (baslangicTarih || bitisTarih) {
+            const tarihText = row.cells[0].textContent.trim().split(' ')[0];
+            const tarihParts = tarihText.split('.');
+            const rowDate = new Date(tarihParts[2], tarihParts[1] - 1, tarihParts[0]);
+            
+            if (baslangicTarih && rowDate < new Date(baslangicTarih)) show = false;
+            if (bitisTarih && rowDate > new Date(bitisTarih)) show = false;
+        }
+        
+        // İşlem türü filtresi
+        if (islemTuru) {
+            const tutarText = row.cells[1].textContent;
+            const isPositive = tutarText.includes('+') || (!tutarText.includes('-') && !tutarText.startsWith('-'));
+            
+            if (islemTuru === 'gelir' && !isPositive) show = false;
+            if (islemTuru === 'gider' && isPositive) show = false;
+        }
+        
+        row.style.display = show ? '' : 'none';
+    }
+}
+
+function showDetails(id) {
+    alert('İşlem detayları: ' + id);
+}
+
+function editIslem(id) {
+    alert('İşlem düzenle: ' + id);
+}
+
+function deleteIslem(id) {
+    if (confirm('Bu işlemi silmek istediğinizden emin misiniz?')) {
+        alert('İşlem silindi: ' + id);
+    }
+}
+
+function exportToExcel() {
+    alert('Excel\'e aktarılıyor...');
+}
+
+function exportToPDF() {
+    alert('PDF\'e aktarılıyor...');
+}
+</script>

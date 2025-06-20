@@ -7,7 +7,7 @@ namespace PharmaCollectV1.BL.DTOs
         public int Id { get; set; }
         public string Ad { get; set; }
         public decimal PiyasaFiyati { get; set; }
-        public string UrunResim { get; set; }
+        public string? UrunResim { get; set; }
         
         // Foreign Keys
         public int MarkaId { get; set; }

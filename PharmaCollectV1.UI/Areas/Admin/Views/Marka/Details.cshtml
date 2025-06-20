@@ -4,80 +4,256 @@
     ViewData["Title"] = "Marka Detayları";
 }
 
-<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-    <h1 class="h2">
-        <i class="bi bi-eye me-2"></i>
-        Marka Detayları
-    </h1>
-    <div class="btn-toolbar mb-2 mb-md-0">
-        <div class="btn-group me-2">
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
-                <i class="bi bi-pencil me-1"></i>
-                Düzenle
-            </a>
-            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
-                <i class="bi bi-trash me-1"></i>
-                Sil
+<div class="container-fluid">
+    <!-- Başlık -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-gradient mb-2">
+                <i class="fas fa-info-circle me-3"></i>Marka Detayları
+            </h1>
+            <p class="text-muted mb-0">@Model.Ad - marka bilgilerini görüntüleyin</p>
+            <div class="divider"></div>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-secondary glass-btn">
+                <i class="fas fa-arrow-left me-2"></i>Listeye Dön
             </a>
         </div>
-        <a asp-action="Index" class="btn btn-secondary">
-            <i class="bi bi-arrow-left me-1"></i>
-            Listeye Dön
-        </a>
     </div>
-</div>
 
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title mb-0">@Model.Ad</h5>
-            </div>
-            <div class="card-body">
-                <dl class="row">
-                    <dt class="col-sm-3">ID:</dt>
-                    <dd class="col-sm-9">@Model.Id</dd>
-                    
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Ad):</dt>
-                    <dd class="col-sm-9">
-                        <span class="badge bg-primary fs-6">@Html.DisplayFor(model => model.Ad)</span>
-                    </dd>
-                </dl>
-            </div>
-        </div>
-        
-        <div class="card mt-3">
-            <div class="card-header">
-                <h6 class="card-title mb-0">İşlemler</h6>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="d-grid gap-2">
-                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
-                                <i class="bi bi-pencil me-1"></i>
-                                Markayı Düzenle
-                            </a>
-                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
-                                <i class="bi bi-trash me-1"></i>
-                                Markayı Sil
-                            </a>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-copyright me-2"></i>Marka Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-hashtag me-2 text-secondary"></i>Marka ID
+                                </label>
+                                <div class="detail-value">
+                                    <span class="badge bg-secondary-subtle text-secondary fs-6">#@Model.Id</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-calendar me-2 text-info"></i>Kayıt Tarihi
+                                </label>
+                                <div class="detail-value">
+                                    <span class="badge bg-info-subtle text-info">@DateTime.Now.ToString("dd/MM/yyyy")</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="d-grid gap-2">
-                            <a asp-action="Create" class="btn btn-primary">
-                                <i class="bi bi-plus-circle me-1"></i>
-                                Yeni Marka Ekle
-                            </a>
-                            <a asp-action="Index" class="btn btn-secondary">
-                                <i class="bi bi-list me-1"></i>
-                                Tüm Markalar
-                            </a>
+
+                    <div class="row">
+                        <div class="col-12 mb-4">
+                            <div class="detail-item featured">
+                                <label class="detail-label">
+                                    <i class="fas fa-tag me-2 text-primary"></i>Marka Adı
+                                </label>
+                                <div class="detail-value">
+                                    <h3 class="text-primary mb-0">
+                                        <i class="fas fa-copyright me-2"></i>@Model.Ad
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-check-circle me-2 text-success"></i>Durum
+                                </label>
+                                <div class="detail-value">
+                                    <span class="badge bg-success-subtle text-success fs-6">
+                                        <i class="fas fa-check-circle me-1"></i>Aktif
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-item">
+                                <label class="detail-label">
+                                    <i class="fas fa-box me-2 text-warning"></i>Ürün Sayısı
+                                </label>
+                                <div class="detail-value">
+                                    <span class="badge bg-warning-subtle text-warning fs-6">
+                                        <i class="fas fa-box me-1"></i>Bu markaya ait ürünler
+                                    </span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        
+        <div class="col-lg-4">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-cog me-2 text-primary"></i>İşlemler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning glass-btn">
+                            <i class="fas fa-edit me-2"></i>Düzenle
+                        </a>
+                        
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger glass-btn">
+                            <i class="fas fa-trash-alt me-2"></i>Sil
+                        </a>
+                        
+                        <a asp-action="Index" class="btn btn-secondary glass-btn">
+                            <i class="fas fa-list me-2"></i>Tüm Markalar
+                        </a>
+                        
+                        <a asp-action="Create" class="btn btn-primary glass-btn">
+                            <i class="fas fa-plus me-2"></i>Yeni Marka
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card mt-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-chart-pie me-2 text-success"></i>İstatistikler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="stats-content">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye text-info"></i>
+                            </div>
+                            <div class="stat-text">
+                                <strong>Görüntüleme:</strong><br>
+                                <small class="text-muted">Bu marka şu anda görüntüleniyor</small>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-box text-warning"></i>
+                            </div>
+                            <div class="stat-text">
+                                <strong>Ürün Sayısı:</strong><br>
+                                <small class="text-muted">Bu markaya ait ürün bilgileri</small>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle text-success"></i>
+                            </div>
+                            <div class="stat-text">
+                                <strong>Durum:</strong><br>
+                                <small class="text-success">Aktif ve kullanılabilir</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card mt-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2 text-info"></i>Bilgi
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info-subtle border-0">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>@Model.Ad</strong> markası sistemde kayıtlı durumdadır. Bu markaya ait ürünleri görüntülemek veya düzenleme yapmak için yukarıdaki butonları kullanabilirsiniz.
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-</div> 
+</div>
+
+<style>
+    .detail-item {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        border-left: 4px solid var(--primary-color);
+        transition: all 0.3s ease;
+    }
+    
+    .detail-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .detail-item.featured {
+        background: rgba(99, 102, 241, 0.1);
+        border-left-color: var(--primary-color);
+        border-left-width: 6px;
+    }
+    
+    .detail-label {
+        font-weight: 600;
+        color: var(--primary-color);
+        font-size: 14px;
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .detail-value {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .stats-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .stat-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        border-left: 3px solid var(--success-color, #28a745);
+    }
+    
+    .stat-icon {
+        font-size: 18px;
+        margin-top: 2px;
+    }
+    
+    .stat-text strong {
+        color: var(--primary-color);
+        font-size: 14px;
+    }
+    
+    .stat-text small {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.4;
+    }
+    
+    .alert-info-subtle {
+        background-color: rgba(23, 162, 184, 0.1);
+        color: rgba(255, 255, 255, 0.8);
+        border-radius: 8px;
+        padding: 15px;
+    }
+</style> 

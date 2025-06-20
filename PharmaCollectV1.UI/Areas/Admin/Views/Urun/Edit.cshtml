@@ -4,109 +4,170 @@
     ViewData["Title"] = "Ürün Düzenle";
 }
 
-<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-    <h1 class="h2">
-        <i class="bi bi-pencil me-2"></i>
-        Ürün Düzenle
-    </h1>
-    <div class="btn-toolbar mb-2 mb-md-0">
-        <a asp-action="Index" class="btn btn-secondary">
-            <i class="bi bi-arrow-left me-1"></i>
-            Listeye Dön
-        </a>
+<div class="container-fluid">
+    <!-- Başlık -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-gradient mb-2">
+                <i class="fas fa-edit me-3"></i>Ürün Düzenle
+            </h1>
+            <p class="text-muted mb-0">@Model.Ad - ürün bilgilerini güncelleyin</p>
+            <div class="divider"></div>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-secondary glass-btn">
+                <i class="fas fa-arrow-left me-2"></i>Listeye Dön
+            </a>
+        </div>
     </div>
-</div>
 
-<div class="row">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title mb-0">Ürün Bilgileri</h5>
-            </div>
-            <div class="card-body">
-                <form asp-action="Edit" method="post">
-                    <input asp-for="Id" type="hidden" />
-                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
-                    
-                    <div class="mb-3">
-                        <label asp-for="Ad" class="form-label"></label>
-                        <input asp-for="Ad" class="form-control" placeholder="Ürün adını giriniz" />
-                        <span asp-validation-for="Ad" class="text-danger"></span>
-                    </div>
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-box me-2"></i>Ürün Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                @TempData["ErrorMessage"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        }
+                        
+                        <div class="row">
+                            <div class="col-12 mb-4">
+                                <label asp-for="Ad" class="form-label fw-medium">
+                                    <i class="fas fa-tag me-2 text-primary"></i>Ürün Adı *
+                                </label>
+                                <input asp-for="Ad" class="form-control form-control-modern" placeholder="Ürün adını giriniz" />
+                                <span asp-validation-for="Ad" class="text-danger"></span>
+                            </div>
+                        </div>
 
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label asp-for="PiyasaFiyati" class="form-label"></label>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="PiyasaFiyati" class="form-label fw-medium">
+                                    <i class="fas fa-lira-sign me-2 text-success"></i>Piyasa Fiyatı *
+                                </label>
                                 <div class="input-group">
-                                    <input asp-for="PiyasaFiyati" class="form-control" placeholder="0.00" step="0.01" />
-                                    <span class="input-group-text">₺</span>
+                                    <input asp-for="PiyasaFiyati" class="form-control form-control-modern" placeholder="0.00" step="0.01" />
+                                    <span class="input-group-text bg-success-subtle text-success">
+                                        <i class="fas fa-lira-sign"></i>
+                                    </span>
                                 </div>
                                 <span asp-validation-for="PiyasaFiyati" class="text-danger"></span>
                             </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label asp-for="UrunResim" class="form-label"></label>
-                                <input asp-for="UrunResim" class="form-control" placeholder="Resim URL'si (opsiyonel)" />
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="UrunResim" class="form-label fw-medium">
+                                    <i class="fas fa-image me-2 text-info"></i>Ürün Resmi (Opsiyonel)
+                                </label>
+                                <input asp-for="UrunResim" class="form-control form-control-modern" placeholder="Resim URL'si giriniz" />
                                 <span asp-validation-for="UrunResim" class="text-danger"></span>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label asp-for="MarkaId" class="form-label"></label>
-                                <select asp-for="MarkaId" class="form-select" asp-items="Model.Markalar">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="MarkaId" class="form-label fw-medium">
+                                    <i class="fas fa-copyright me-2 text-warning"></i>Marka *
+                                </label>
+                                <select asp-for="MarkaId" class="form-select form-control-modern" asp-items="Model.Markalar">
                                     <option value="">-- Marka Seçiniz --</option>
                                 </select>
                                 <span asp-validation-for="MarkaId" class="text-danger"></span>
                             </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label asp-for="KategoriId" class="form-label"></label>
-                                <select asp-for="KategoriId" class="form-select" asp-items="Model.Kategoriler">
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="KategoriId" class="form-label fw-medium">
+                                    <i class="fas fa-layer-group me-2 text-purple"></i>Kategori *
+                                </label>
+                                <select asp-for="KategoriId" class="form-select form-control-modern" asp-items="Model.Kategoriler">
                                     <option value="">-- Kategori Seçiniz --</option>
                                 </select>
                                 <span asp-validation-for="KategoriId" class="text-danger"></span>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <a asp-action="Index" class="btn btn-secondary me-md-2">
-                            <i class="bi bi-x-circle me-1"></i>
-                            İptal
-                        </a>
-                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info me-md-2">
-                            <i class="bi bi-eye me-1"></i>
-                            Detaylar
-                        </a>
-                        <button type="submit" class="btn btn-warning">
-                            <i class="bi bi-check-circle me-1"></i>
-                            Güncelle
-                        </button>
-                    </div>
-                </form>
+                        <div class="d-flex justify-content-end gap-3 mt-4">
+                            <a asp-action="Index" class="btn btn-secondary glass-btn">
+                                <i class="fas fa-times me-2"></i>İptal
+                            </a>
+                            <button type="submit" class="btn btn-primary glass-btn">
+                                <i class="fas fa-save me-2"></i>Güncelle
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
-    
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-header">
-                <h6 class="card-title mb-0">Bilgi</h6>
+        
+        <div class="col-lg-4">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2 text-info"></i>Mevcut Bilgiler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="current-info">
+                        <div class="info-item">
+                            <strong>ID:</strong><br>
+                            <span class="badge bg-secondary-subtle text-secondary">#@Model.Id</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <strong>Kayıt Tarihi:</strong><br>
+                            <small class="text-muted">@DateTime.Now.ToString("dd/MM/yyyy")</small>
+                        </div>
+                        
+                        @if (!string.IsNullOrEmpty(Model.UrunResim))
+                        {
+                            <div class="info-item">
+                                <strong>Mevcut Resim:</strong><br>
+                                <img src="@Model.UrunResim" alt="@Model.Ad" class="img-thumbnail" style="max-width: 100px; max-height: 100px;" />
+                            </div>
+                        }
+                    </div>
+                </div>
             </div>
-            <div class="card-body">
-                <small class="text-muted">
-                    <ul class="list-unstyled">
-                        <li><i class="bi bi-info-circle me-1"></i> Ürün ID: <strong>@Model.Id</strong></li>
-                        <li><i class="bi bi-tag me-1"></i> Mevcut Marka: <strong>@Model.MarkaAdi</strong></li>
-                        <li><i class="bi bi-grid me-1"></i> Mevcut Kategori: <strong>@Model.KategoriAdi</strong></li>
-                    </ul>
-                </small>
+
+            <div class="glass-card mt-4">
+                <div class="card-header">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>Düzenleme İpuçları
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="help-content">
+                        <div class="help-item">
+                            <div class="help-icon">
+                                <i class="fas fa-exclamation-circle text-danger"></i>
+                            </div>
+                            <div class="help-text">
+                                <strong>Dikkat:</strong><br>
+                                <small>Değişiklikler tüm sistemi etkileyecektir</small>
+                            </div>
+                        </div>
+                        
+                        <div class="help-item">
+                            <div class="help-icon">
+                                <i class="fas fa-save text-success"></i>
+                            </div>
+                            <div class="help-text">
+                                <strong>Kaydetme:</strong><br>
+                                <small>Değişiklikler anında kaydedilir</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -114,4 +175,81 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <style>
+        .form-control-modern,
+        .form-select {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control-modern:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .current-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .info-item {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--info-color, #17a2b8);
+        }
+        
+        .help-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .help-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .help-icon {
+            font-size: 18px;
+            margin-top: 2px;
+        }
+        
+        .help-text strong {
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+        
+        .help-text small {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.4;
+        }
+        
+        .text-purple {
+            color: #8b5cf6 !important;
+        }
+        
+        .bg-success-subtle {
+            background-color: rgba(25, 135, 84, 0.1) !important;
+        }
+        
+        .input-group-text {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+        }
+    </style>
 } 

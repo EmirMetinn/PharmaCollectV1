@@ -1,0 +1,631 @@
+@model PharmaCollectV1.UI.Models.ViewModels.EczaneDetayViewModel
+
+@{
+    ViewData["Title"] = "Eczane Detayları";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <!-- Başlık -->
+            <div class="text-center mb-5 fade-in">
+                <h1 class="display-5 fw-bold mb-3 text-gradient">
+                    <i class="fas fa-hospital me-2"></i>
+                    @Model.Eczane.EczaneAdi
+                </h1>
+                <p class="lead text-muted">Eczane detay bilgileri ve işlem geçmişi</p>
+                <div class="divider mx-auto"></div>
+            </div>
+
+            <!-- Başarı/Hata Mesajları -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert custom-alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert custom-alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Üst Bilgi Kartları -->
+            <div class="row mb-4 fade-in">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="glass-card stats-card stats-primary h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-primary me-3">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="stats-label">Toplam Bakiye</div>
+                                    <div class="stats-value">@Model.ToplamBakiye.ToString("C")</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="glass-card stats-card stats-success h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-success me-3">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="stats-label">Toplam Ödeme</div>
+                                    <div class="stats-value">@Model.ToplamOdeme.ToString("C")</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="glass-card stats-card stats-info h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-info me-3">
+                                    <i class="fas fa-gavel"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="stats-label">İhale Katılımı</div>
+                                    <div class="stats-value">@Model.ToplamIhaleKatilimi</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="glass-card stats-card stats-warning h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-warning me-3">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="stats-label">Kazanılan İhale</div>
+                                    <div class="stats-value">@Model.KazanilanIhale</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eczane Bilgileri -->
+            <div class="glass-card mb-4 fade-in">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>
+                        Eczane Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-box mb-3">
+                                <div class="info-icon bg-primary me-3">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Eczane Adı</div>
+                                    <div class="info-value">@Model.Eczane.EczaneAdi</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box mb-3">
+                                <div class="info-icon bg-success me-3">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Sahibi</div>
+                                    <div class="info-value">@Model.Eczane.SahipAdSoyad</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box mb-3">
+                                <div class="info-icon bg-info me-3">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">E-posta</div>
+                                    <div class="info-value">@Model.Eczane.EPosta</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box mb-3">
+                                <div class="info-icon bg-warning me-3">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Telefon</div>
+                                    <div class="info-value">@Model.Eczane.Telefon</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <div class="btn-group" role="group">
+                            <a asp-action="Edit" asp-route-id="@Model.Eczane.Id" class="btn btn-warning">
+                                <i class="fas fa-edit me-2"></i>
+                                Düzenle
+                            </a>
+                            <a asp-action="BakiyeIslemleri" asp-route-id="@Model.Eczane.Id" class="btn btn-success">
+                                <i class="fas fa-wallet me-2"></i>
+                                Bakiye İşlemleri
+                            </a>
+                            <button type="button" class="btn btn-danger" onclick="confirmOnayKaldir(@Model.Eczane.Id, '@Model.Eczane.EczaneAdi')">
+                                <i class="fas fa-times me-2"></i>
+                                Onayı Kaldır
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Menüsü -->
+            <div class="glass-card mb-4 fade-in">
+                <ul class="nav nav-pills justify-content-center p-3" id="detayTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active custom-nav-pill" id="bakiye-tab" data-bs-toggle="tab" data-bs-target="#bakiye" type="button" role="tab">
+                            <i class="fas fa-wallet me-2"></i>
+                            Bakiye İşlemleri
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link custom-nav-pill" id="odeme-tab" data-bs-toggle="tab" data-bs-target="#odeme" type="button" role="tab">
+                            <i class="fas fa-credit-card me-2"></i>
+                            Ödeme Geçmişi
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link custom-nav-pill" id="ihale-tab" data-bs-toggle="tab" data-bs-target="#ihale" type="button" role="tab">
+                            <i class="fas fa-gavel me-2"></i>
+                            İhale Katılımları
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab İçerikleri -->
+            <div class="tab-content fade-in" id="detayTabContent">
+                
+                <!-- Bakiye İşlemleri Tab -->
+                <div class="tab-pane fade show active" id="bakiye" role="tabpanel">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-wallet me-2 text-primary"></i>
+                                Bakiye İşlemleri
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            @if (Model.BakiyeIslemleri.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="table-header">
+                                            <tr>
+                                                <th><i class="fas fa-calendar me-1"></i> Tarih</th>
+                                                <th><i class="fas fa-money-bill me-1"></i> Tutar</th>
+                                                <th><i class="fas fa-info-circle me-1"></i> Açıklama</th>
+                                                <th><i class="fas fa-tag me-1"></i> İşlem Türü</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var islem in Model.BakiyeIslemleri.Take(10))
+                                            {
+                                                <tr>
+                                                    <td>@islem.IslemTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                                                    <td>
+                                                        <span class="badge @(islem.Tutar >= 0 ? "bg-success" : "bg-danger")">
+                                                            @islem.Tutar.ToString("C")
+                                                        </span>
+                                                    </td>
+                                                    <td>@islem.Aciklama</td>
+                                                    <td>@islem.IslemTuruAdi</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center py-5">
+                                    <i class="fas fa-wallet fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">Henüz bakiye işlemi bulunmamaktadır</h5>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ödeme Geçmişi Tab -->
+                <div class="tab-pane fade" id="odeme" role="tabpanel">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-credit-card me-2 text-success"></i>
+                                Ödeme Geçmişi
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            @if (Model.OdemeGecmisi.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="table-header">
+                                            <tr>
+                                                <th><i class="fas fa-calendar me-1"></i> Tarih</th>
+                                                <th><i class="fas fa-money-bill me-1"></i> Tutar</th>
+                                                <th><i class="fas fa-credit-card me-1"></i> Ödeme Şekli</th>
+                                                <th><i class="fas fa-info-circle me-1"></i> Durum</th>
+                                                <th><i class="fas fa-code me-1"></i> İşlem Kodu</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var odeme in Model.OdemeGecmisi.Take(10))
+                                            {
+                                                <tr>
+                                                    <td>@odeme.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                                                    <td>
+                                                        <span class="badge bg-success">@odeme.Tutar.ToString("C")</span>
+                                                    </td>
+                                                    <td>@odeme.OdemeSekli</td>
+                                                    <td>
+                                                        <span class="badge @(odeme.Durum == "Başarılı" ? "bg-success" : "bg-warning")">
+                                                            @odeme.Durum
+                                                        </span>
+                                                    </td>
+                                                    <td><code>@odeme.IslemKod</code></td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center py-5">
+                                    <i class="fas fa-credit-card fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">Henüz ödeme işlemi bulunmamaktadır</h5>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İhale Katılımları Tab -->
+                <div class="tab-pane fade" id="ihale" role="tabpanel">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-gavel me-2 text-info"></i>
+                                İhale Katılımları
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            @if (Model.IhaleKatilimlari.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="table-header">
+                                            <tr>
+                                                <th><i class="fas fa-box me-1"></i> Ürün</th>
+                                                <th><i class="fas fa-sort-numeric-up me-1"></i> Talep Miktarı</th>
+                                                <th><i class="fas fa-info-circle me-1"></i> Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var katilim in Model.IhaleKatilimlari.Take(10))
+                                            {
+                                                <tr>
+                                                    <td>@katilim.UrunAdi</td>
+                                                    <td>
+                                                        <span class="badge bg-primary">@katilim.TalepMiktar adet</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge bg-info">Katıldı</span>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center py-5">
+                                    <i class="fas fa-gavel fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">Henüz ihale katılımı bulunmamaktadır</h5>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geri Dön -->
+            <div class="text-center mt-4">
+                <a asp-action="Index" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Eczane Listesine Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Onay Kaldırma Modal -->
+<div class="modal fade" id="onayKaldirModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Eczane Onayını Kaldır</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Bu eczanenin onayını kaldırmak istediğinizden emin misiniz?</p>
+                <p class="fw-bold text-warning" id="onayKaldirEczaneName"></p>
+                <p class="text-muted">Onay kaldırıldıktan sonra eczane sistemi kullanamaz!</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <form id="onayKaldirForm" method="post" style="display: inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-times me-2"></i>Onayı Kaldır
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+:root {
+    --primary-color: #17283b;
+    --secondary-color: #254160;
+    --accent-color: #56b8e6;
+    --gradient-start: #17283b;
+    --gradient-end: #254160;
+    --text-color: #2b2d42;
+    --light-text: #6c757d;
+    --background-color: #f8f9fa;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --success-color: #38b000;
+    --danger-color: #d90429;
+    --warning-color: #f6c23e;
+    --info-color: #36b9cc;
+}
+
+body {
+    background-color: var(--background-color);
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(23, 40, 59, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(86, 184, 230, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.divider {
+    height: 4px;
+    width: 80px;
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color));
+    border-radius: 2px;
+    margin-top: 20px;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.stats-card {
+    border-left: 5px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.stats-primary { border-left-color: var(--primary-color); }
+.stats-warning { border-left-color: var(--warning-color); }
+.stats-info { border-left-color: var(--info-color); }
+.stats-success { border-left-color: var(--success-color); }
+
+.stats-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.stats-label {
+    font-size: 0.85rem;
+    color: var(--light-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stats-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-top: 5px;
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: rgba(86, 184, 230, 0.1);
+    border-radius: 15px;
+    border-left: 5px solid var(--accent-color);
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: var(--light-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.custom-nav-pill {
+    border-radius: 25px !important;
+    padding: 12px 24px !important;
+    margin: 0 5px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--light-text) !important;
+}
+
+.custom-nav-pill:hover {
+    background: rgba(86, 184, 230, 0.1) !important;
+    color: var(--accent-color) !important;
+    transform: translateY(-2px) !important;
+}
+
+.custom-nav-pill.active {
+    background: linear-gradient(90deg, var(--gradient-start), var(--accent-color)) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(23, 40, 59, 0.3) !important;
+}
+
+.card-header {
+    background: rgba(86, 184, 230, 0.1);
+    border-bottom: 1px solid rgba(86, 184, 230, 0.2);
+    border-radius: 20px 20px 0 0 !important;
+    padding: 20px;
+}
+
+.card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.table-header th {
+    background: rgba(23, 40, 59, 0.05);
+    color: var(--primary-color);
+    font-weight: 600;
+    border: none;
+    padding: 15px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(86, 184, 230, 0.05);
+}
+
+.btn {
+    border-radius: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-group .btn {
+    border-radius: 10px;
+    margin: 0 5px;
+}
+
+.custom-alert-success {
+    background-color: rgba(56, 176, 0, 0.15);
+    border-color: var(--success-color);
+    color: var(--success-color);
+    border-radius: 12px;
+}
+
+.custom-alert-danger {
+    background-color: rgba(217, 4, 41, 0.15);
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+    border-radius: 12px;
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@@media (max-width: 768px) {
+    .stats-value { font-size: 1.5rem; }
+    .stats-icon { width: 50px; height: 50px; font-size: 1.2rem; }
+    .btn-group { flex-direction: column; }
+    .btn-group .btn { margin: 2px 0; }
+}
+</style>
+
+<script>
+// Onay kaldırma onayı
+function confirmOnayKaldir(id, name) {
+    document.getElementById('onayKaldirEczaneName').textContent = name;
+    document.getElementById('onayKaldirForm').action = '/Admin/Eczane/OnayiKaldir/' + id;
+    new bootstrap.Modal(document.getElementById('onayKaldirModal')).show();
+}
+</script> 

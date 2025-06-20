@@ -6,7 +6,7 @@ namespace PharmaCollectV1.Core.Entities.Concrete
     {
         public string Ad { get; set; }
         public decimal PiyasaFiyati { get; set; }
-        public string UrunResim { get; set; }
+        public string? UrunResim { get; set; }
         public int MarkaId { get; set; }
         public Marka Marka { get; set; }
         public int KategoriId { get; set; }
