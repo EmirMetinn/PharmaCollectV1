@@ -1,0 +1,149 @@
+@model PharmaCollectV1.UI.Models.ViewModels.PageHeaderViewModel
+
+<!-- Page Header with Breadcrumb -->
+<div class="page-header bg-light border-bottom mb-4">
+    <div class="container-fluid">
+        <div class="row align-items-center py-3">
+            <div class="col-12">
+                <!-- Breadcrumb Navigation -->
+                <nav aria-label="breadcrumb" class="mb-2">
+                    <ol class="breadcrumb mb-0">
+                        @if (Model?.BreadcrumbItems != null && Model.BreadcrumbItems.Any())
+                        {
+                            @foreach (var item in Model.BreadcrumbItems)
+                            {
+                                @if (item.IsActive)
+                                {
+                                    <li class="breadcrumb-item active" aria-current="page">
+                                        @if (!string.IsNullOrEmpty(item.Icon))
+                                        {
+                                            <i class="@item.Icon me-1"></i>
+                                        }
+                                        @item.Text
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="breadcrumb-item">
+                                        <a href="@item.Url" class="text-decoration-none">
+                                            @if (!string.IsNullOrEmpty(item.Icon))
+                                            {
+                                                <i class="@item.Icon me-1"></i>
+                                            }
+                                            @item.Text
+                                        </a>
+                                    </li>
+                                }
+                            }
+                        }
+                    </ol>
+                </nav>
+
+                <!-- Page Title -->
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h1 class="page-title mb-0 fw-bold text-dark">
+                            @if (!string.IsNullOrEmpty(Model?.Icon))
+                            {
+                                <i class="@Model.Icon me-2 text-primary"></i>
+                            }
+                            @(Model?.Title ?? "Sayfa Başlığı")
+                        </h1>
+                        @if (!string.IsNullOrEmpty(Model?.Subtitle))
+                        {
+                            <p class="text-muted mb-0 mt-1">@Model.Subtitle</p>
+                        }
+                    </div>
+                    
+                    @if (Model?.ActionButtons != null && Model.ActionButtons.Any())
+                    {
+                        <div class="page-actions">
+                            @foreach (var button in Model.ActionButtons)
+                            {
+                                <a href="@button.Url" class="btn @button.CssClass me-2">
+                                    @if (!string.IsNullOrEmpty(button.Icon))
+                                    {
+                                        <i class="@button.Icon me-1"></i>
+                                    }
+                                    @button.Text
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 2px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    content: ">";
+    color: #6c757d;
+    font-weight: bold;
+}
+
+.breadcrumb-item a {
+    color: #495057;
+    transition: color 0.2s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: #0d6efd;
+}
+
+.breadcrumb-item.active {
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.page-actions .btn {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.page-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+  .media (max-width: 768px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+    
+    .page-actions {
+        margin-top: 1rem;
+        width: 100%;
+    }
+    
+    .page-actions .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+</style> 

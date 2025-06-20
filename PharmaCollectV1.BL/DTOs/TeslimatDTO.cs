@@ -23,6 +23,25 @@ namespace PharmaCollectV1.BL.DTOs
         public int SiraNo { get; set; }
         public string SurucuAdSoyad { get; set; }
         public EczaneDTO Eczane { get; set; }
-        public int EczaneId { get; set; }
+        
+        // Yeni özellikler - Eczane teslimat listesi için
+        public string UrunAdi { get; set; }
+        public int TalepMiktar { get; set; }
+        public string TeslimatDurumu 
+        { 
+            get 
+            {
+                return Durum switch
+                {
+                    TeslimatDurum.Hazirlaniyor => "Bekleniyor",
+                    TeslimatDurum.Yolda => "Yolda",
+                    TeslimatDurum.TeslimEdildi => "Teslim Edildi",
+                    TeslimatDurum.Iptal => "İptal",
+                    _ => "Bilinmiyor"
+                };
+            }
+        }
+        public DateTime TahminiTeslimatTarihi { get; set; }
+        public string TeslimatAdresi { get; set; }
     }
 } 

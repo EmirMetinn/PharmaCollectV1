@@ -8,6 +8,7 @@ namespace PharmaCollectV1.Core.Entities.Concrete
         public int Miktar { get; set; }
         public DateTime SonKullanmaTarihi { get; set; }
         public DateTime YayinAcilisTarihi { get; set; }
+        public string Aciklama { get; set; }
         public int UrunId { get; set; }
         public Urun Urun { get; set; }
         public int EczaneId { get; set; }

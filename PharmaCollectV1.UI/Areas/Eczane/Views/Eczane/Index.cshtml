@@ -1,0 +1,182 @@
+﻿@model List<PharmaCollectV1.UI.Models.ViewModels.EczaneViewModel>
+@{
+    Layout = "~/Areas/Eczane/Views/Shared/_Layout.cshtml";
+    ViewBag.HidePageHeader = true; // Bu sayfada PageHeader gizle
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-primary"><i class="bi bi-capsule"></i> Eczaneler</h3>
+        <a asp-area="Eczane" asp-controller="Eczane" asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-circle"></i> Yeni Eczane Ekle
+        </a>
+    </div>
+
+    <!-- Arama ve Filtreleme Formu -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h6 class="mb-0">
+                <i class="bi bi-funnel"></i> Arama ve Filtreleme
+            </h6>
+        </div>
+        <div class="card-body">
+            <form method="get" class="row g-3" id="filtreForm">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        <i class="bi bi-search"></i> Eczane/Sahip Adı Ara
+                    </label>
+                    <input type="text" 
+                           name="arama" 
+                           class="form-control" 
+                           placeholder="Eczane adı veya sahip adı..." 
+                           value="@ViewBag.AramaMetni"
+                           id="aramaKutusu">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">
+                        <i class="bi bi-geo-alt"></i> İlçe Seçimi
+                    </label>
+                    <select name="ilceId" class="form-select" id="ilceDropdown">
+                        <option value="">-- Tüm İlçeler --</option>
+                        @if (ViewBag.Ilceler != null)
+                        {
+                            @foreach (var ilce in (List<SelectListItem>)ViewBag.Ilceler)
+                            {
+                                <option value="@ilce.Value" selected="@ilce.Selected">@ilce.Text</option>
+                                }
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Enter tuşu ile arama
+            $('#aramaKutusu').on('keypress', function(e) {
+                if (e.which === 13) { // Enter tuşu
+                    $('#filtreForm').submit();
+                }
+            });
+
+            // İlçe dropdown değişince otomatik filtreleme
+            $('#ilceDropdown').on('change', function() {
+                $('#filtreForm').submit();
+            });
+
+            // Arama kutusundaki metni temizleme
+            $('#aramaKutusu').on('input', function() {
+                if ($(this).val().length === 0) {
+                    // Kullanıcı arama kutusunu temizlerse otomatik arama yapabilir
+                    // Bu özellik isteğe bağlı - şimdilik pasif
+                }
+            });
+
+            // Form submit edilirken loading göstergesi
+            $('#filtreForm').on('submit', function() {
+                $('button[type="submit"]').html('<i class="bi bi-hourglass-split"></i> Aranıyor...');
+                $('button[type="submit"]').prop('disabled', true);
+            });
+
+            // Sayfa yüklendiğinde arama kutusuna focus
+            @if (string.IsNullOrEmpty(ViewBag.AramaMetni as string))
+            {
+                <text>
+                $('#aramaKutusu').focus();
+                </text>
+            }
+        });
+    </script>
+}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <div class="btn-group w-100" role="group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search"></i> Ara
+                        </button>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary" title="Filtreleri Temizle">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sonuç Bilgisi -->
+    @if (ViewBag.AramaMetni != null || ViewBag.SeciliIlceId != null)
+    {
+        <div class="alert alert-info d-flex justify-content-between align-items-center">
+            <div>
+                <i class="bi bi-info-circle"></i>
+                <strong>Filtreleme Sonucu:</strong> 
+                @ViewBag.ToplamSonuc eczane bulundu (@ViewBag.ToplamEczane toplam eczane içinden)
+            </div>
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-x-circle"></i> Filtreleri Kaldır
+            </a>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center shadow-sm rounded py-4">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @if (ViewBag.AramaMetni != null || ViewBag.SeciliIlceId != null)
+            {
+                <strong>Arama kriterlerinize uygun eczane bulunamadı.</strong>
+                <div class="mt-2">
+                    <small class="text-muted">Farklı arama terimleri deneyin veya filtreleri kaldırın.</small>
+                </div>
+            }
+            else
+            {
+                <strong>Hiç eczane kaydı bulunamadı.</strong>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-sm">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Eczane Adı</th>
+                        <th>Sahibi</th>
+                        <th>Telefon</th>
+                        <th>Bakiye</th>
+                        <th>İlçe</th>
+                        <th class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Count; i++)
+                    {
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td>@Model[i].EczaneAdi</td>
+                            <td>@Model[i].SahipAdSoyad</td>
+                            <td>@Model[i].Telefon</td>
+                            <td>@Model[i].Bakiye ₺</td>
+                            <td>@Model[i].IlceAdi</td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a asp-area="Eczane" asp-controller="Eczane" asp-action="Edit" asp-route-id="@Model[i].Id" class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-area="Eczane" asp-controller="Eczane" asp-action="Detail" asp-route-id="@Model[i].Id" class="btn btn-sm btn-outline-info" title="Detaylar">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+                                    <a asp-area="Eczane" asp-action="Delete" asp-controller="Eczane" asp-route-id="@Model[i].Id" class="btn btn-sm btn-outline-danger" title="Sil">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

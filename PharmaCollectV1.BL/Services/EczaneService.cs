@@ -33,18 +33,14 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<EczaneDTO> GetByIdAsync(int id)
         {
-            var list = await _eczaneRepository.GetAllWithIncludes();
-            var entity = list.FirstOrDefault(x => x.Id == id);
+            var entity = await _eczaneRepository
+                .GetQueryable()
+                .Include(x => x.Ilce)
+                .ThenInclude(i => i.Il)
+                .FirstOrDefaultAsync(x => x.Id == id);
+
             return _mapper.Map<EczaneDTO>(entity);
         }
-
-        public async Task AddAsync(EczaneDTO dto)
-        {
-            var entity = _mapper.Map<Eczane>(dto);
-            _eczaneRepository.Add(entity);
-            await _unitOfWork.SaveAsync();
-        }
-
         public async Task UpdateAsync(EczaneDTO dto)
         {
             var entity = _mapper.Map<Eczane>(dto);
@@ -55,47 +51,41 @@ namespace PharmaCollectV1.BL.Services
             _eczaneRepository.Update(entity);
             await _unitOfWork.SaveAsync(); ;
         }
-
-        public async Task DeleteAsync(EczaneDTO dto)
+        public async Task<int> GetAktifIhaleSayisiAsync(int eczaneId)
         {
-            var entity = _mapper.Map<Eczane>(dto);
-            _eczaneRepository.Delete(entity);
-            await _unitOfWork.SaveAsync();
+            var repo = _unitOfWork.GetRepository<IhaleKatilim>();
+            var query = await repo.GetAll(); // IQueryable<IhaleKatilim>
 
+            return query
+                .Where(x => x.EczaneId == eczaneId && x.Ihale.BitisTarihi > DateTime.Now)
+                .Count();
         }
 
-        public async Task<EczaneDTO> GetByKullaniciIdAsync(string kullaniciId)
+
+        public async Task<int> GetBekleyenKatilimSayisiAsync(int eczaneId)
         {
-            var entity = (await _eczaneRepository.GetAllWithIncludes()).FirstOrDefault(x => x.KullaniciId == kullaniciId);
-            if (entity == null)
-                return null;
-            return _mapper.Map<EczaneDTO>(entity);
+            var repo = _unitOfWork.GetRepository<IhaleKatilim>();
+            var query = await repo.GetAll();
+
+            return query
+                .Where(x => x.EczaneId == eczaneId && x.Ihale.BitisTarihi > DateTime.Now && !x.Teslimatlar.Any())
+                .Count();
         }
 
-        public async Task<List<EczaneDTO>> GetPendingBasvurularAsync()
+
+        public async Task<int> GetTicketSayisiAsync(int eczaneId)
         {
-            var list = await _eczaneRepository.GetAllWithIncludes();
-            var pending = list.Where(e => !e.OnaylandiMi).ToList();
-            return _mapper.Map<List<EczaneDTO>>(pending);
+            var eczane = await _eczaneRepository.GetById(eczaneId);
+            return eczane?.TicketAdet ?? 0;
         }
 
-        public async Task OnaylaAsync(int id)
+        public async Task<decimal> GetToplamKazancAsync(int eczaneId)
         {
-            var list = await _eczaneRepository.GetAllWithIncludes();
-            var entity = list.FirstOrDefault(x => x.Id == id);
-            if (entity == null) throw new System.Exception("Eczane bulunamadı");
-            entity.OnaylandiMi = true;
-            _eczaneRepository.Update(entity);
-            await _unitOfWork.SaveAsync();
+            var bakiyeRepo = _unitOfWork.GetRepository<BakiyeIslem>();
+            var liste = await bakiyeRepo.GetAll();
+            var filtered = liste.Where(x => x.EczaneId == eczaneId).ToList();
+            return filtered.Sum(x => x.Tutar);
         }
 
-        public async Task ReddetAsync(int id)
-        {
-            var list = await _eczaneRepository.GetAllWithIncludes();
-            var entity = list.FirstOrDefault(x => x.Id == id);
-            if (entity == null) throw new System.Exception("Eczane bulunamadı");
-            _eczaneRepository.Delete(entity);
-            await _unitOfWork.SaveAsync();
-        }
     }
 }

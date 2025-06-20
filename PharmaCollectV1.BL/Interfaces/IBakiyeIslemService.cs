@@ -9,10 +9,9 @@ namespace PharmaCollectV1.BL.Interfaces
     {
         Task<List<BakiyeIslemDTO>> GetAllAsync();
         Task<BakiyeIslemDTO> GetByIdAsync(int id);
+        Task<List<BakiyeIslemDTO>> GetByEczaneIdAsync(int eczaneId);
         Task AddAsync(BakiyeIslemDTO dto);
         Task UpdateAsync(BakiyeIslemDTO dto);
         Task DeleteAsync(BakiyeIslemDTO dto);
-        
-    
     }
 } 

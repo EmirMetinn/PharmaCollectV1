@@ -1,0 +1,285 @@
+@model PharmaCollectV1.UI.Models.ViewModels.BakiyeYukleViewModel
+
+@{
+    ViewData["Title"] = "Bakiye Yükle";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="text-primary">
+                    <i class="fas fa-credit-card"></i> Bakiye Yükle
+                </h3>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-action="Profile">Profil</a>
+                        </li>
+                        <li class="breadcrumb-item active">Bakiye Yükle</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Mevcut Bakiye Kartı -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-wallet"></i> @Model.EczaneAdi - Mevcut Bakiye
+                    </h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6 class="text-muted">Mevcut Bakiye</h6>
+                            <h3 class="text-success">
+                                <i class="fas fa-lira-sign"></i> @Model.MevcutBakiye.ToString("N2") ₺
+                            </h3>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-muted">Yüklenecek Miktar</h6>
+                            <h3 class="text-primary" id="yuklenecekMiktar">
+                                <i class="fas fa-plus"></i> 0,00 ₺
+                            </h3>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-muted">Toplam Bakiye</h6>
+                            <h3 class="text-warning" id="toplamBakiye">
+                                <i class="fas fa-equals"></i> @Model.MevcutBakiye.ToString("N2") ₺
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bakiye Yükleme Formu -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-money-bill-wave"></i> Bakiye Yükleme Formu
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="BakiyeYukle" method="post" id="bakiyeForm">
+                        @Html.HiddenFor(m => m.EczaneId)
+                        @Html.HiddenFor(m => m.EczaneAdi)
+                        @Html.HiddenFor(m => m.MevcutBakiye)
+
+                        <!-- Hızlı Miktar Seçimi -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Hızlı Miktar Seçimi</label>
+                            <div class="row g-2">
+                                @foreach (var miktar in Model.HizliMiktarlar)
+                                {
+                                    <div class="col-6 col-md-4 col-lg-2">
+                                        <button type="button" 
+                                                class="btn btn-outline-primary w-100 quick-amount-btn" 
+                                                data-amount="@miktar">
+                                            @miktar.ToString("N0") ₺
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Manuel Miktar Girişi -->
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label asp-for="Miktar" class="form-label fw-bold"></label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-lira-sign"></i>
+                                        </span>
+                                        <input asp-for="Miktar" 
+                                               class="form-control text-end" 
+                                               type="number" 
+                                               step="0.01" 
+                                               min="1" 
+                                               max="50000"
+                                               placeholder="0,00" 
+                                               id="miktarInput" />
+                                        <span class="input-group-text">₺</span>
+                                    </div>
+                                    <span asp-validation-for="Miktar" class="text-danger"></span>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Minimum: 1 ₺, Maksimum: 50.000 ₺
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="OdemeYontemi" class="form-label fw-bold"></label>
+                                    <select asp-for="OdemeYontemi" class="form-select">
+                                        <option value="KrediKarti">💳 Kredi Kartı</option>
+                                        <option value="BankaKarti">💳 Banka Kartı</option>
+                                        <option value="HavaleEFT">🏦 Havale/EFT</option>
+                                        <option value="Mobil">📱 Mobil Ödeme</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Güvenlik Bildirimi -->
+                        <div class="alert alert-info">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <i class="fas fa-shield-alt fa-2x text-info"></i>
+                                </div>
+                                <div class="col">
+                                    <h6 class="mb-1">
+                                        <i class="fas fa-lock"></i> Güvenli Ödeme
+                                    </h6>
+                                    <small>
+                                        Tüm ödeme işlemleri 256-bit SSL şifrelemesi ile korunmaktadır. 
+                                        Kart bilgileriniz sistemimizde saklanmaz.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- İşlem Butonları -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Profile" class="btn btn-outline-secondary me-md-2">
+                                <i class="fas fa-arrow-left"></i> Geri Dön
+                            </a>
+                            <button type="button" class="btn btn-warning me-md-2" onclick="clearForm()">
+                                <i class="fas fa-eraser"></i> Temizle
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg" id="submitBtn">
+                                <i class="fas fa-credit-card"></i> Bakiye Yükle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bilgilendirme Kartı -->
+            <div class="card shadow-sm mt-4 border-warning">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0 text-warning">
+                        <i class="fas fa-info-circle"></i> Önemli Bilgiler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>💳 Ödeme Yöntemleri</h6>
+                            <ul class="list-unstyled small text-muted">
+                                <li>• Kredi kartı ile anında yükleme</li>
+                                <li>• Banka kartı ile güvenli ödeme</li>
+                                <li>• Havale/EFT (1-2 iş günü)</li>
+                                <li>• Mobil ödeme desteği</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>🔒 Güvenlik</h6>
+                            <ul class="list-unstyled small text-muted">
+                                <li>• SSL şifrelemeli güvenli bağlantı</li>
+                                <li>• Kart bilgileri saklanmaz</li>
+                                <li>• İşlem onay SMS'i gönderilir</li>
+                                <li>• 7/24 güvenlik takibi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            // Auto-hide alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+
+            // Quick amount buttons
+            $('.quick-amount-btn').on('click', function() {
+                const amount = $(this).data('amount');
+                $('#miktarInput').val(amount);
+                updateCalculations();
+                
+                // Visual feedback
+                $('.quick-amount-btn').removeClass('btn-primary').addClass('btn-outline-primary');
+                $(this).removeClass('btn-outline-primary').addClass('btn-primary');
+            });
+
+            // Real-time calculation update
+            $('#miktarInput').on('input', function() {
+                updateCalculations();
+                // Reset quick buttons
+                $('.quick-amount-btn').removeClass('btn-primary').addClass('btn-outline-primary');
+            });
+
+            // Update calculations
+            function updateCalculations() {
+                const miktar = parseFloat($('#miktarInput').val()) || 0;
+                const mevcutBakiye = @Model.MevcutBakiye;
+                const toplam = mevcutBakiye + miktar;
+
+                $('#yuklenecekMiktar').html('<i class="fas fa-plus"></i> ' + miktar.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + ' ₺');
+                $('#toplamBakiye').html('<i class="fas fa-equals"></i> ' + toplam.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + ' ₺');
+                
+                // Enable/disable submit button
+                $('#submitBtn').prop('disabled', miktar < 1);
+            }
+
+            // Clear form function
+            window.clearForm = function() {
+                $('#miktarInput').val('');
+                $('.quick-amount-btn').removeClass('btn-primary').addClass('btn-outline-primary');
+                updateCalculations();
+            };
+
+            // Form submission validation
+            $('#bakiyeForm').on('submit', function(e) {
+                const miktar = parseFloat($('#miktarInput').val());
+                
+                if (isNaN(miktar) || miktar < 1 || miktar > 50000) {
+                    e.preventDefault();
+                    alert('Lütfen geçerli bir miktar giriniz (1 ₺ - 50.000 ₺)');
+                    return false;
+                }
+
+                // Show loading state
+                $('#submitBtn').html('<i class="fas fa-spinner fa-spin"></i> İşleniyor...').prop('disabled', true);
+                
+                // Confirm dialog
+                if (!confirm(`${miktar.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺ bakiye yüklemek istediğinizden emin misiniz?`)) {
+                    e.preventDefault();
+                    $('#submitBtn').html('<i class="fas fa-credit-card"></i> Bakiye Yükle').prop('disabled', false);
+                    return false;
+                }
+            });
+
+            // Initialize calculations
+            updateCalculations();
+        });
+    </script>
+} 

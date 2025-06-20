@@ -39,13 +39,17 @@ namespace PharmaCollectV1.UI.Models.ViewModels
         [Required(ErrorMessage = "İlçe seçimi zorunludur")]
         [Display(Name = "İlçe")]
         public int IlceId { get; set; }
+        
+        // İlçe adı (sadece gösterim için)
+        [Display(Name = "İlçe")]
+        public string IlceAdi { get; set; }
 
         [Required(ErrorMessage = "Kullanıcı seçimi zorunludur")]
         [Display(Name = "Kullanıcı")]
-        public int KullaniciId { get; set; }
+        //public int KullaniciId { get; set; }
         
         // Dropdown listeler
         public List<SelectListItem> Ilceler { get; set; }
-        public List<SelectListItem> Kullanicilar { get; set; }
+        //public List<SelectListItem> Kullanicilar { get; set; }
     }
 } 

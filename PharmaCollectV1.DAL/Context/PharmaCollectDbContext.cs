@@ -35,6 +35,8 @@ namespace PharmaCollectV1.DAL.Context
         public DbSet<SistemAyar> SistemAyar { get; set; }
         public DbSet<BakiyeIslem> BakiyeIslem { get; set; }
         public DbSet<IslemTuru> IslemTuru{ get; set; }
+        public DbSet<Bildirim> Bildirimler { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

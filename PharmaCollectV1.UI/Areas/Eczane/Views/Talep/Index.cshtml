@@ -1,0 +1,131 @@
+@model PharmaCollectV1.UI.Models.ViewModels.TalepViewModel
+
+@{
+    ViewData["Title"] = "Talep Yönetimi";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Talep Oluştur ve Yönet</h3>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- Yeni Talep Formu -->
+                    <form asp-action="TalepOlustur" method="post" class="mb-4">
+                        @Html.AntiForgeryToken()
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="YeniTalep.UrunId" class="form-label">Ürün</label>
+                                    <select asp-for="YeniTalep.UrunId" class="form-select" asp-items="Model.Urunler">
+                                        <option value="">Ürün Seçiniz</option>
+                                    </select>
+                                    <span asp-validation-for="YeniTalep.UrunId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label asp-for="YeniTalep.Miktar" class="form-label">Miktar</label>
+                                    <input asp-for="YeniTalep.Miktar" type="number" class="form-control" min="1" />
+                                    <span asp-validation-for="YeniTalep.Miktar" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="YeniTalep.Aciklama" class="form-label">Açıklama</label>
+                                    <input asp-for="YeniTalep.Aciklama" type="text" class="form-control" />
+                                    <span asp-validation-for="YeniTalep.Aciklama" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="form-label">&nbsp;</label>
+                                    <button type="submit" class="btn btn-primary d-block w-100">Talep Oluştur</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <hr />
+
+                    <!-- Mevcut Talepler -->
+                    <h4>Mevcut Taleplerim</h4>
+                    @if (Model.Talepler != null && Model.Talepler.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Ürün</th>
+                                        <th>Miktar</th>
+                                        <th>Açıklama</th>
+                                        <th>Talep Tarihi</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var talep in Model.Talepler)
+                                    {
+                                        <tr>
+                                            <td>@talep.UrunAdi</td>
+                                            <td>@talep.Miktar</td>
+                                            <td>@talep.Aciklama</td>
+                                            <td>@talep.TalepTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                                            <td>
+                                                <span class="badge @(talep.Durum == "Beklemede" ? "bg-warning" : 
+                                                                    talep.Durum == "Onaylandı" ? "bg-success" : 
+                                                                    talep.Durum == "Reddedildi" ? "bg-danger" : "bg-secondary")">
+                                                    @talep.Durum
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @if (talep.Durum == "Beklemede")
+                                                {
+                                                    <form asp-action="TalepIptal" method="post" style="display:inline;">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@talep.Id" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Bu talebi iptal etmek istediğinizden emin misiniz?')">
+                                                            İptal Et
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            Henüz hiç talep oluşturmadınız. Yukarıdaki formu kullanarak yeni talep oluşturabilirsiniz.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 

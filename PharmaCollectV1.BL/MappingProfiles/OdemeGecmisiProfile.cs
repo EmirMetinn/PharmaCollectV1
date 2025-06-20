@@ -12,7 +12,8 @@ namespace PharmaCollectV1.BL.MappingProfiles
             // DTO to Entity mapping (two-way)
             CreateMap<OdemeGecmisiDTO, OdemeGecmisi>()
                 .ReverseMap()
-                .ForMember(dest => dest.EczaneAdi, opt => opt.MapFrom(src => src.Eczane.EczaneAdi));
+                .ForMember(dest => dest.EczaneAdi, opt => opt.MapFrom(src => src.Eczane.EczaneAdi))
+                .ForMember(dest => dest.IslemTarihi, opt => opt.MapFrom(src => src.Tarih));
         }
     }
 } 

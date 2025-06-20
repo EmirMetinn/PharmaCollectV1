@@ -1,0 +1,45 @@
+﻿@model List<PharmaCollectV1.BL.DTOs.BildirimDTO>
+
+@{
+    ViewData["Title"] = "Bildirimler";
+}
+
+<h2 class="mb-4">Bildirimler</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Hiç bildiriminiz yok.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Başlık</th>
+                <th>İçerik</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.Baslik</td>
+                    <td>@b.Icerik</td>
+                    <td>@b.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        @if (b.OkunduMu)
+                        {
+                            <span class="badge bg-success">Okundu</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Yeni</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

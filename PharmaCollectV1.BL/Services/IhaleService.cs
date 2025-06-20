@@ -38,7 +38,13 @@ namespace PharmaCollectV1.BL.Services
             var entity = await _ihaleRepository.GetById(id);
             return _mapper.Map<IhaleDTO>(entity);
         }
-
+        public async Task<List<IhaleDTO>> GetAvailableIhalelerAsync(int eczaneId)
+        {
+            var entities = await _ihaleRepository.Search(x =>
+                x.BaslangicTarihi <= DateTime.Now &&
+                x.BitisTarihi >= DateTime.Now);
+            return _mapper.Map<List<IhaleDTO>>(entities);
+        }
         public async Task AddAsync(IhaleDTO dto)
         {
             var entity = _mapper.Map<Ihale>(dto);
@@ -65,6 +71,8 @@ namespace PharmaCollectV1.BL.Services
         }
 
         public async Task<List<IhaleDTO>> GetSurucununBekleyenIhaleleriAsync(int surucuId)
+      
+        public async Task<List<IhaleDTO>> GetSurucuyeAtanmisIhaleleriAsync(int surucuId)
         {
             // Doğrudan context kullanarak gerekli tüm navigation property'leri yükle
             var ihaleler = await _unitOfWork.Context.Set<Ihale>()
@@ -114,5 +122,7 @@ namespace PharmaCollectV1.BL.Services
                 
             return _mapper.Map<List<IhaleDTO>>(surucuIhaleleri);
         }
+
+     
     }
 } 

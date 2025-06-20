@@ -1,0 +1,197 @@
+@model PharmaCollectV1.UI.Models.ViewModels.SatisIlaniViewModel
+
+@{
+    ViewData["Title"] = "Satış İlanını Düzenle";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>
+                    <i class="fas fa-edit"></i> Satış İlanını Düzenle
+                </h2>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Geri Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bullhorn"></i> İlan Bilgilerini Düzenle
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        <input asp-for="Id" type="hidden" />
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="UrunId" class="form-label"></label>
+                                    <select asp-for="UrunId" asp-items="Model.Urunler" class="form-select">
+                                        <option value="">-- Ürün Seçiniz --</option>
+                                    </select>
+                                    <span asp-validation-for="UrunId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="MinimumMiktar" class="form-label"></label>
+                                    <div class="input-group">
+                                        <input asp-for="MinimumMiktar" class="form-control" type="number" min="1" />
+                                        <span class="input-group-text">adet</span>
+                                    </div>
+                                    <span asp-validation-for="MinimumMiktar" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Fiyat" class="form-label"></label>
+                                    <div class="input-group">
+                                        <input asp-for="Fiyat" class="form-control" type="number" step="0.01" min="0.01" />
+                                        <span class="input-group-text">₺</span>
+                                    </div>
+                                    <span asp-validation-for="Fiyat" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Durum</label>
+                                    <div class="form-control-plaintext">
+                                        <span class="badge bg-info">
+                                            <i class="fas fa-info-circle"></i> Mevcut durum korunacak
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Aciklama" class="form-label"></label>
+                            <textarea asp-for="Aciklama" class="form-control" rows="4" 
+                                      placeholder="İlan hakkında ek bilgiler (isteğe bağlı)..."></textarea>
+                            <span asp-validation-for="Aciklama" class="text-danger"></span>
+                            <div class="form-text">
+                                <i class="fas fa-info-circle"></i> 
+                                Ürün hakkında ek bilgiler, özel koşullar veya notlar yazabilirsiniz.
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Uyarı:</strong> İlan bilgilerini güncelledikten sonra değişiklikler hemen yayınlanacaktır.
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" class="btn btn-outline-secondary me-md-2">
+                                <i class="fas fa-times"></i> İptal
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save"></i> Değişiklikleri Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mevcut İlan Bilgileri -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-info">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0 text-info">
+                        <i class="fas fa-info-circle"></i> Mevcut İlan Bilgileri
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Seçili Ürün:</strong> @Model.UrunAdi</p>
+                            <p><strong>Mevcut Miktar:</strong> @Model.MinimumMiktar adet</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Mevcut Fiyat:</strong> @Model.Fiyat.ToString("N2") ₺</p>
+                            <p><strong>Açıklama:</strong> @(string.IsNullOrEmpty(Model.Aciklama) ? "Yok" : Model.Aciklama)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            // Auto-hide alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+
+            // Form validation enhancement
+            $('form').on('submit', function(e) {
+                var isValid = true;
+                
+                // Check if product is selected
+                if ($('#UrunId').val() === '') {
+                    isValid = false;
+                    $('#UrunId').addClass('is-invalid');
+                } else {
+                    $('#UrunId').removeClass('is-invalid');
+                }
+                
+                // Check minimum quantity
+                var miktar = parseInt($('#MinimumMiktar').val());
+                if (isNaN(miktar) || miktar < 1) {
+                    isValid = false;
+                    $('#MinimumMiktar').addClass('is-invalid');
+                } else {
+                    $('#MinimumMiktar').removeClass('is-invalid');
+                }
+                
+                // Check price
+                var fiyat = parseFloat($('#Fiyat').val());
+                if (isNaN(fiyat) || fiyat <= 0) {
+                    isValid = false;
+                    $('#Fiyat').addClass('is-invalid');
+                } else {
+                    $('#Fiyat').removeClass('is-invalid');
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    $('.alert-danger').remove();
+                    $('.card-body').prepend('<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> Lütfen tüm zorunlu alanları doğru şekilde doldurun.</div>');
+                }
+            });
+
+            // Confirmation for changes
+            $('form').on('submit', function(e) {
+                if (!confirm('İlan bilgilerini güncellemek istediğinizden emin misiniz?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+} 

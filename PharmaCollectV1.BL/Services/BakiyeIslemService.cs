@@ -36,6 +36,12 @@ namespace PharmaCollectV1.BL.Services
             return _mapper.Map<BakiyeIslemDTO>(entity);
         }
 
+        public async Task<List<BakiyeIslemDTO>> GetByEczaneIdAsync(int eczaneId)
+        {
+            var entities = await _bakiyeIslemRepository.Search(x => x.EczaneId == eczaneId);
+            return _mapper.Map<List<BakiyeIslemDTO>>(entities);
+        }
+
         public async Task AddAsync(BakiyeIslemDTO dto)
         {
             var entity = _mapper.Map<BakiyeIslem>(dto);

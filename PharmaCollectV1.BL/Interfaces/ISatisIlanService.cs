@@ -8,6 +8,7 @@ namespace PharmaCollectV1.BL.Interfaces
     {
         Task<List<SatisIlanDTO>> GetAllAsync();
         Task<SatisIlanDTO> GetByIdAsync(int id);
+        Task<List<SatisIlanDTO>> GetByEczaneIdAsync(int eczaneId);
         Task AddAsync(SatisIlanDTO dto);
         Task UpdateAsync(SatisIlanDTO dto);
         Task DeleteAsync(SatisIlanDTO dto);

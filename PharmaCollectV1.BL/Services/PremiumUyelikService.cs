@@ -7,6 +7,7 @@ using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
@@ -26,14 +27,50 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<PremiumUyelikDTO>> GetAllAsync()
         {
-            var list = await _premiumUyelikRepository.GetAll();
-            return _mapper.Map<List<PremiumUyelikDTO>>(list);
+            var query = await _premiumUyelikRepository.GetAll();
+            //var list = await query.ToListAsync();
+            return _mapper.Map<List<PremiumUyelikDTO>>(query);
         }
 
         public async Task<PremiumUyelikDTO> GetByIdAsync(int id)
         {
             var entity = await _premiumUyelikRepository.GetById(id);
             return _mapper.Map<PremiumUyelikDTO>(entity);
+        }
+
+        public async Task<PremiumUyelikDTO?> GetByEczaneIdAsync(int eczaneId)
+        {
+            var entities = await _premiumUyelikRepository.Search(x => x.EczaneId == eczaneId);
+            var entity = entities.FirstOrDefault();
+            return entity != null ? _mapper.Map<PremiumUyelikDTO>(entity) : null;
+        }
+
+        public async Task<bool> SatinAlAsync(int eczaneId, string paketTuru)
+        {
+            try
+            {
+                var yeniUyelik = new PremiumUyelik
+                {
+                    EczaneId = eczaneId,
+                    BaslangicTarihi = DateTime.Now,
+                    BitisTarihi = paketTuru switch
+                    {
+                        "Aylık" => DateTime.Now.AddMonths(1),
+                        "3 Aylık" => DateTime.Now.AddMonths(3),
+                        "6 Aylık" => DateTime.Now.AddMonths(6),
+                        "Yıllık" => DateTime.Now.AddYears(1),
+                        _ => DateTime.Now.AddMonths(1)
+                    }
+                };
+
+                _premiumUyelikRepository.Add(yeniUyelik);
+                await _unitOfWork.SaveAsync();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         public async Task AddAsync(PremiumUyelikDTO dto)

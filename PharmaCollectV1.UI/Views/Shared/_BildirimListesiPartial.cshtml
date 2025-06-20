@@ -1,0 +1,45 @@
+@model List<PharmaCollectV1.BL.DTOs.BildirimDTO>
+
+@if (!Model.Any())
+{
+    <div class="dropdown-item text-center text-muted py-3">
+        <i class="bi bi-info-circle me-2"></i>Hiç bildiriminiz yok.
+    </div>
+}
+else
+{
+    @foreach (var b in Model.Take(5)) // Son 5 bildirimi göster
+    {
+        <a asp-area="Eczane" asp-controller="Bildirim" asp-action="Oku" asp-route-id="@b.Id" 
+           class="dropdown-item @(!b.OkunduMu ? "bg-light" : "") border-bottom">
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1">
+                    <div class="@(!b.OkunduMu ? "fw-bold" : "") mb-1">@b.Baslik</div>
+                    <small class="text-muted">@b.Tarih.ToString("dd.MM.yyyy HH:mm")</small>
+                </div>
+                <div class="ms-2">
+                    @if (!b.OkunduMu)
+                    {
+                        <span class="badge bg-warning text-dark">
+                            <i class="bi bi-exclamation-circle"></i>
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">
+                            <i class="bi bi-check-circle"></i>
+                        </span>
+                    }
+                </div>
+            </div>
+        </a>
+    }
+    
+    @if (Model.Count > 5)
+    {
+        <div class="dropdown-divider"></div>
+        <a asp-area="Eczane" asp-controller="Bildirim" asp-action="Index" class="dropdown-item text-center text-primary">
+            <i class="bi bi-arrow-right me-2"></i>Tüm bildirimleri gör
+        </a>
+    }
+} 

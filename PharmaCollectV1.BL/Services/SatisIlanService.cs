@@ -7,6 +7,7 @@ using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -25,14 +26,22 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<SatisIlanDTO>> GetAllAsync()
         {
-            var list = await _satisIlanRepository.GetAll();
-            return _mapper.Map<List<SatisIlanDTO>>(list);
+            var query = await _satisIlanRepository.GetAll();
+            //var list = await query.ToListAsync();
+            return _mapper.Map<List<SatisIlanDTO>>(query);
         }
 
         public async Task<SatisIlanDTO> GetByIdAsync(int id)
         {
             var entity = await _satisIlanRepository.GetById(id);
             return _mapper.Map<SatisIlanDTO>(entity);
+        }
+
+        public async Task<List<SatisIlanDTO>> GetByEczaneIdAsync(int eczaneId)
+        {
+            var entities = await _satisIlanRepository.GetAll();
+            var filteredEntities = entities.Where(x => x.EczaneId == eczaneId).ToList();
+            return _mapper.Map<List<SatisIlanDTO>>(filteredEntities);
         }
 
         public async Task AddAsync(SatisIlanDTO dto)

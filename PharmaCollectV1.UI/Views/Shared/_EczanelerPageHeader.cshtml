@@ -1,0 +1,20 @@
+@{
+    var pageHeader = new PharmaCollectV1.UI.Models.ViewModels.PageHeaderViewModel
+    {
+        Title = "Eczaneler",
+        Subtitle = "Sisteme kayıtlı eczanelerin listesi ve yönetimi",
+        Icon = "bi bi-building-fill-add",
+        BreadcrumbItems = new List<PharmaCollectV1.UI.Models.ViewModels.BreadcrumbItem>
+        {
+            new() { Text = "Dashboard", Url = "/Dashboard", Icon = "bi bi-house-door", IsActive = false },
+            new() { Text = "Eczaneler", IsActive = true }
+        },
+        ActionButtons = new List<PharmaCollectV1.UI.Models.ViewModels.ActionButton>
+        {
+            new() { Text = "Yeni Eczane Ekle", Url = "/Eczane/Create", Icon = "bi bi-plus-circle", CssClass = "btn-primary" },
+            new() { Text = "Excel'e Aktar", Url = "/Eczane/Export", Icon = "bi bi-file-earmark-excel", CssClass = "btn-outline-success" }
+        }
+    };
+}
+
+@await Html.PartialAsync("_PageHeader", pageHeader) 

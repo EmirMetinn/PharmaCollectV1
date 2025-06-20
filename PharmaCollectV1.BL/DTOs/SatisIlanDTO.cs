@@ -9,6 +9,7 @@ namespace PharmaCollectV1.BL.DTOs
         public int Miktar { get; set; }
         public DateTime SonKullanmaTarihi { get; set; }
         public DateTime YayinAcilisTarihi { get; set; }
+        public string Aciklama { get; set; }
         public bool AktifMi { get; set; }
         
         // Foreign Keys

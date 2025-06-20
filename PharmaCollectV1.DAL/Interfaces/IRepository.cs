@@ -82,4 +82,6 @@ public interface IRepository<T> where T : class
     /// </summary>
     /// <param name="entity"></param>
     public void RecoverDeleted(T entity);
-} 
+    public IQueryable<T> GetQueryable();
+
+}

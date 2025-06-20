@@ -1,0 +1,314 @@
+@model PharmaCollectV1.UI.Models.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>
+                    <i class="fas fa-user-circle"></i> Profilim
+                </h2>
+                <div>
+                    @if (Model.PremiumAktifMi)
+                    {
+                        <span class="badge bg-success fs-6">
+                            <i class="fas fa-crown"></i> Premium Üye
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary fs-6">
+                            <i class="fas fa-user"></i> Standart Üye
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- Temel Bilgiler -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle"></i> Temel Bilgiler
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold text-muted">Eczane Adı:</td>
+                                    <td>@Model.EczaneAdi</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Sahip Ad Soyad:</td>
+                                    <td>@Model.SahipAdSoyad</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Telefon:</td>
+                                    <td>
+                                        <i class="fas fa-phone text-success"></i> @Model.Telefon
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Adres:</td>
+                                    <td>
+                                        <i class="fas fa-map-marker-alt text-danger"></i> @Model.Adres
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td class="fw-bold text-muted">İlçe:</td>
+                                    <td>@Model.IlceAdi</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Üyelik Tarihi:</td>
+                                    <td>
+                                        <i class="fas fa-calendar text-info"></i> @Model.UyelikTarihi.ToString("dd.MM.yyyy")
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Son Giriş:</td>
+                                    <td>
+                                        <i class="fas fa-clock text-warning"></i> @(Model.SonGiris?.ToString("dd.MM.yyyy HH:mm") ?? "Hiç giriş yapılmamış")
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Ticket Sayısı:</td>
+                                    <td>
+                                        <span class="badge bg-info fs-6">
+                                            <i class="fas fa-ticket-alt"></i> @Model.TicketAdet adet
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Bakiye:</td>
+                                    <td>
+                                        <span class="badge bg-success fs-6">
+                                            <i class="fas fa-lira-sign"></i> @Model.Bakiye.ToString("N2") ₺
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İstatistikler -->
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card text-white bg-info mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title">Ticket Sayısı</h6>
+                                    <h3>@Model.TicketAdet</h3>
+                                </div>
+                                <i class="fas fa-ticket-alt fa-2x opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-white bg-success mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title">Bakiye</h6>
+                                    <h3>@Model.Bakiye.ToString("N0") ₺</h3>
+                                </div>
+                                <i class="fas fa-wallet fa-2x opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-white @(Model.PremiumAktifMi ? "bg-warning" : "bg-secondary") mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title">Üyelik</h6>
+                                    <h3>@(Model.PremiumAktifMi ? "Premium" : "Standart")</h3>
+                                </div>
+                                <i class="fas @(Model.PremiumAktifMi ? "fa-crown" : "fa-user") fa-2x opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Üyelik ve İşlemler -->
+        <div class="col-lg-4">
+            <!-- Premium Üyelik Bilgileri -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header @(Model.PremiumAktifMi ? "bg-warning" : "bg-secondary") text-white">
+                    <h6 class="mb-0">
+                        <i class="fas @(Model.PremiumAktifMi ? "fa-crown" : "fa-user")"></i> 
+                        Premium Üyelik
+                    </h6>
+                </div>
+                <div class="card-body">
+                    @if (Model.PremiumAktifMi)
+                    {
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> Premium üyeliğiniz aktif!
+                        </div>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Başlangıç:</strong></td>
+                                <td>@Model.PremiumBaslangic?.ToString("dd.MM.yyyy")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bitiş:</strong></td>
+                                <td>@Model.PremiumBitis?.ToString("dd.MM.yyyy")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kalan Süre:</strong></td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        @Model.PremiumKalanGun gün
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        @if (Model.PremiumKalanGun <= 7)
+                        {
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle"></i> 
+                                Premium üyeliğiniz yakında sona eriyor!
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary">
+                            <i class="fas fa-info-circle"></i> Premium üyeliğiniz bulunmuyor.
+                        </div>
+                        <p class="text-muted small">
+                            Premium üyelik ile daha fazla özellikten yararlanabilirsiniz.
+                        </p>
+                        <a asp-controller="Profil" asp-action="PremiumOl" class="btn btn-warning w-100">
+                            <i class="fas fa-crown"></i> Premium Ol
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <!-- Hızlı İşlemler -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-bolt"></i> Hızlı İşlemler
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="location.href='@Url.Action("Edit", "Eczane", new { id = 1 })'">
+                            <i class="fas fa-edit"></i> Bilgilerimi Güncelle
+                        </button>
+                        <a asp-controller="GecmisIslemler" asp-action="BakiyeYukle" class="btn btn-outline-success">
+                            <i class="fas fa-credit-card"></i> Bakiye Yükle
+                        </a>
+                        <a asp-controller="Profil" asp-action="TicketSatinAl" class="btn btn-outline-info">
+                            <i class="fas fa-ticket-alt"></i> Ticket Satın Al
+                        </a>
+                        <a asp-area="Eczane" asp-controller="Ihaleler" asp-action="KatilabilecegiIhaleler" class="btn btn-outline-warning">
+                            <i class="fas fa-gavel"></i> İhaleleri Görüntüle
+                        </a>
+                        <a asp-area="Eczane" asp-controller="Teslimatlar" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-shipping-fast"></i> Teslimatlarım
+                        </a>
+                        <a asp-area="Eczane" asp-controller="SatisIlani" asp-action="Index" class="btn btn-outline-danger">
+                            <i class="fas fa-bullhorn"></i> Satış İlanlarım
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hesap Özeti -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0">
+                        <i class="fas fa-chart-bar"></i> Hesap Özeti
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h4 class="text-primary">@Model.TicketAdet</h4>
+                                <small class="text-muted">Mevcut Ticket</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h4 class="text-success">@Model.Bakiye.ToString("N0") ₺</h4>
+                                <small class="text-muted">Mevcut Bakiye</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h4 class="text-warning">@(Model.PremiumAktifMi ? Model.PremiumKalanGun : 0)</h4>
+                                <small class="text-muted">Premium Gün</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-info">Aktif</h4>
+                            <small class="text-muted">Hesap Durumu</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+
+        // Premium warning animation
+        @if (Model.PremiumAktifMi && Model.PremiumKalanGun <= 7)
+        {
+            <text>
+            setInterval(function() {
+                $('.alert-warning').fadeOut(500).fadeIn(500);
+            }, 2000);
+            </text>
+        }
+    </script>
+} 

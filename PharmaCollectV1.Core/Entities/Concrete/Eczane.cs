@@ -12,10 +12,17 @@ namespace PharmaCollectV1.Core.Entities.Concrete
         public decimal Bakiye { get; set; }
         public int IlceId { get; set; }
         
-        // Koordinat bilgileri
-        public double? Latitude { get; set; }
-        public double? Longitude { get; set; }
+        // Premium Üyelik Alanları
+        public string? UyelikTipi { get; set; } = "Standart"; // "Standart" veya "Premium"
+        public DateTime? PremiumBaslangic { get; set; }
+        public DateTime? PremiumBitis { get; set; }
+        public bool PremiumAktifMi => UyelikTipi == "Premium" && 
+                                      PremiumBaslangic.HasValue && 
+                                      PremiumBitis.HasValue && 
+                                      DateTime.Now >= PremiumBaslangic.Value && 
+                                      DateTime.Now <= PremiumBitis.Value;
         
+        // Navigation Properties
         public Ilce Ilce { get; set; }
         public ICollection<EczaneTalep> Talepler { get; set; }
         public ICollection<IhaleKatilim> IhaleKatilimlar { get; set; }
