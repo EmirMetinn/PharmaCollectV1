@@ -69,7 +69,7 @@ namespace PharmaCollectV1.UI.Controllers
                 HttpContext.Session.SetString("EczaneUyelikTipi", eczane.UyelikTipi ?? "Standart");
 
                 TempData["SuccessMessage"] = $"Hoş geldiniz, {eczane.EczaneAdi}!";
-                return RedirectToAction("Profile", "Eczane", new { area = "Eczane" });
+                return RedirectToAction("Index", "Eczane", new { area = "Eczane" });
             }
             catch (Exception ex)
             {

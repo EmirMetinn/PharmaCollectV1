@@ -26,7 +26,7 @@ namespace PharmaCollectV1.BL.DTOs
         public string UrunAdi { get; set; }
         public string TedarikciAdi { get; set; }
         public List<string> KatilimciEczaneler { get; set; }
-        public List<int> IlceIdList { get; set; } 
+        public List<int> IlceIdList { get; set; }
 
 
     }

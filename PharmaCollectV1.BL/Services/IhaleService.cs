@@ -70,7 +70,6 @@ namespace PharmaCollectV1.BL.Services
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task<List<IhaleDTO>> GetSurucununBekleyenIhaleleriAsync(int surucuId)
       
         public async Task<List<IhaleDTO>> GetSurucuyeAtanmisIhaleleriAsync(int surucuId)
         {
@@ -123,6 +122,9 @@ namespace PharmaCollectV1.BL.Services
             return _mapper.Map<List<IhaleDTO>>(surucuIhaleleri);
         }
 
-     
+        public Task<List<IhaleDTO>> GetSurucununBekleyenIhaleleriAsync(int surucuId)
+        {
+            throw new NotImplementedException();
+        }
     }
 } 

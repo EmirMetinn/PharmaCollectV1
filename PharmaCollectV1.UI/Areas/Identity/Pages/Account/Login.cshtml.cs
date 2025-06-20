@@ -134,7 +134,7 @@ namespace PharmaCollectV1.UI.Areas.Identity.Pages.Account
                             ModelState.AddModelError(string.Empty, "Hesabınız henüz admin tarafından onaylanmadı.");
                             return Page();
                         }
-                        return LocalRedirect("/Eczane/AnaSayfa"); // Eczane paneline yönlendirme (area yoksa 404 olur, ileride eklenebilir)
+                        return LocalRedirect("/Eczane/Eczane/Index"); // Eczane paneline yönlendirme (area yoksa 404 olur, ileride eklenebilir)
                     }
                     else if (roles.Contains("Admin"))
                     {

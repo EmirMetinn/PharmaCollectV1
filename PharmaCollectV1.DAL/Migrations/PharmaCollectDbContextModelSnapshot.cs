@@ -270,6 +270,50 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.ToTable("BakiyeIslem");
                 });
 
+            modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Bildirim", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Baslik")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EczaneId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Icerik")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("OkunduMu")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Tarih")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EczaneId");
+
+                    b.ToTable("Bildirimler");
+                });
+
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Eczane", b =>
                 {
                     b.Property<int>("Id")
@@ -301,16 +345,22 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<string>("KullaniciId")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double?>("Latitude")
-                        .HasColumnType("float");
+                    b.Property<decimal>("Latitude")
+                        .HasColumnType("decimal(18,2)");
 
-                    b.Property<double?>("Longitude")
-                        .HasColumnType("float");
+                    b.Property<decimal>("Longitude")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<bool>("OnaylandiMi")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
                         .HasDefaultValue(false);
+
+                    b.Property<DateTime?>("PremiumBaslangic")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("PremiumBitis")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("SahipAdSoyad")
                         .IsRequired()
@@ -329,6 +379,9 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("UyelikTipi")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("IlceId");
@@ -344,13 +397,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Sağlık Eczanesi",
                             IlceId = 1,
-                            Latitude = 40.976900000000001,
-                            Longitude = 29.037500000000001,
+                            Latitude = 40.9769m,
+                            Longitude = 29.0375m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Ahmet Yılmaz",
                             Status = 1,
                             Telefon = "02161234567",
-                            TicketAdet = 10
+                            TicketAdet = 10,
+                            UyelikTipi = "Standart"
                         },
                         new
                         {
@@ -360,13 +414,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Hayat Eczanesi",
                             IlceId = 2,
-                            Latitude = 41.042200000000001,
-                            Longitude = 29.008400000000002,
+                            Latitude = 41.0422m,
+                            Longitude = 29.0084m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Mehmet Demir",
                             Status = 1,
                             Telefon = "02122345678",
-                            TicketAdet = 15
+                            TicketAdet = 15,
+                            UyelikTipi = "Standart"
                         },
                         new
                         {
@@ -376,13 +431,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Merkez Eczanesi",
                             IlceId = 3,
-                            Latitude = 41.036999999999999,
-                            Longitude = 28.985700000000001,
+                            Latitude = 41.0370m,
+                            Longitude = 28.9857m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Ayşe Kaya",
                             Status = 1,
                             Telefon = "02123456789",
-                            TicketAdet = 5
+                            TicketAdet = 5,
+                            UyelikTipi = "Standart"
                         },
                         new
                         {
@@ -392,13 +448,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Şifa Eczanesi",
                             IlceId = 4,
-                            Latitude = 41.0214,
-                            Longitude = 29.0732,
+                            Latitude = 41.0214m,
+                            Longitude = 29.0732m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Fatma Şahin",
                             Status = 1,
                             Telefon = "02164567890",
-                            TicketAdet = 8
+                            TicketAdet = 8,
+                            UyelikTipi = "Standart"
                         },
                         new
                         {
@@ -408,13 +465,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "İstiklal Eczanesi",
                             IlceId = 5,
-                            Latitude = 41.036900000000003,
-                            Longitude = 28.978400000000001,
+                            Latitude = 41.0369m,
+                            Longitude = 28.9784m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Ali Öztürk",
                             Status = 1,
                             Telefon = "02125678901",
-                            TicketAdet = 12
+                            TicketAdet = 12,
+                            UyelikTipi = "Standart"
                         },
                         new
                         {
@@ -424,13 +482,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Başkent Eczanesi",
                             IlceId = 6,
-                            Latitude = 39.9208,
-                            Longitude = 32.859699999999997,
+                            Latitude = 39.9208m,
+                            Longitude = 32.8597m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Zeynep Arslan",
                             Status = 1,
                             Telefon = "03124567890",
-                            TicketAdet = 8
+                            TicketAdet = 8,
+                            UyelikTipi = "Standart"
                         },
                         new
                         {
@@ -440,13 +499,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Anadolu Eczanesi",
                             IlceId = 7,
-                            Latitude = 39.950000000000003,
-                            Longitude = 32.854300000000002,
+                            Latitude = 39.9500m,
+                            Longitude = 32.8543m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Hasan Kılıç",
                             Status = 1,
                             Telefon = "03125678901",
-                            TicketAdet = 6
+                            TicketAdet = 6,
+                            UyelikTipi = "Standart"
                         },
                         new
                         {
@@ -456,13 +516,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Ege Eczanesi",
                             IlceId = 9,
-                            Latitude = 38.419199999999996,
-                            Longitude = 27.128699999999998,
+                            Latitude = 38.4192m,
+                            Longitude = 27.1287m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Elif Çelik",
                             Status = 1,
                             Telefon = "02323456789",
-                            TicketAdet = 11
+                            TicketAdet = 11,
+                            UyelikTipi = "Standart"
                         },
                         new
                         {
@@ -472,13 +533,14 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Kordon Eczanesi",
                             IlceId = 10,
-                            Latitude = 38.4602,
-                            Longitude = 27.156700000000001,
+                            Latitude = 38.4602m,
+                            Longitude = 27.1567m,
                             OnaylandiMi = false,
                             SahipAdSoyad = "Murat Özkan",
                             Status = 1,
                             Telefon = "02324567890",
-                            TicketAdet = 9
+                            TicketAdet = 9,
+                            UyelikTipi = "Standart"
                         });
                 });
 
@@ -490,11 +552,19 @@ namespace PharmaCollectV1.DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("EczaneId")
                         .HasColumnType("int");
@@ -1293,6 +1363,10 @@ namespace PharmaCollectV1.DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal>("BirimFiyat")
                         .HasColumnType("decimal(18,2)");
 
@@ -1934,6 +2008,17 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Navigation("IslemTuru");
 
                     b.Navigation("OdemeGecmisi");
+                });
+
+            modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Bildirim", b =>
+                {
+                    b.HasOne("PharmaCollectV1.Core.Entities.Concrete.Eczane", "Eczane")
+                        .WithMany()
+                        .HasForeignKey("EczaneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Eczane");
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Eczane", b =>

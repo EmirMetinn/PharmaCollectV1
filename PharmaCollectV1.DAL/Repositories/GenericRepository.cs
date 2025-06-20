@@ -100,5 +100,10 @@ public class GenericRepository<T> : IRepository<T> where T : BaseEntity
         entity.Status = DataStatus.Updated;
         Update(entity);
     }
+
+    public IQueryable<T> GetQueryable()
+    {
+        return _dbSet.Where(x => x.Status != DataStatus.Deleted).AsQueryable();
+    }
 }
 

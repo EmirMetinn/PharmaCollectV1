@@ -11,7 +11,6 @@ using Microsoft.AspNetCore.Identity;
 using PharmaCollectV1.UI.Middleware;
 using PharmaCollectV1.BL.Validators;
 using PharmaCollectV1.Infrastructure.Services;
-using FluentValidation.AspNetCore;
 using Microsoft.OpenApi.Models;
 
 namespace PharmaCollectV1.UI
@@ -71,11 +70,11 @@ namespace PharmaCollectV1.UI
             });
 
             // FluentValidation
-            builder.Services.AddFluentValidation(fv => 
-            {
-                fv.RegisterValidatorsFromAssemblyContaining<EczaneValidator>();
-                fv.DisableDataAnnotationsValidation = false;
-            });
+            //builder.Services.Add(fv =>
+            //{
+            //    fv.registervalidatorsfromassemblycontaining<eczanevalidator>();
+            //    fv.disabledataannotationsvalidation = false;
+            //});
 
             // Cache Services
             builder.Services.AddMemoryCache();
@@ -153,8 +152,6 @@ namespace PharmaCollectV1.UI
             app.MapControllerRoute(
                 name: "areas",
                 pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
-      name: "areas",
-      pattern: "{area:exists}/{controller=AnaSayfa}/{action=Index}/{id?}");
 
             app.MapControllerRoute(
                 name: "default",
@@ -263,10 +260,6 @@ namespace PharmaCollectV1.UI
             {
                 Console.WriteLine("Admin kullanıcı zaten mevcut.");
             }
-            // ✅ SignalR Hub route
-            app.MapHub<PharmaCollectV1.UI.Hubs.BildirimHub>("/bildirimHub");
-
-            app.Run();
         }
 
     }

@@ -150,8 +150,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 5000, 
                     IlceId = 1, 
                     TicketAdet = 10,
-                    Latitude = 40.9769,
-                    Longitude = 29.0375,
+                    Latitude = 40.9769m,
+                    Longitude = 29.0375m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -164,8 +164,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 7500, 
                     IlceId = 2, 
                     TicketAdet = 15,
-                    Latitude = 41.0422,
-                    Longitude = 29.0084,
+                    Latitude = 41.0422m,
+                    Longitude = 29.0084m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -178,8 +178,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 3000, 
                     IlceId = 3, 
                     TicketAdet = 5,
-                    Latitude = 41.0370,
-                    Longitude = 28.9857,
+                    Latitude = 41.0370m,
+                    Longitude = 28.9857m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -192,8 +192,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 4500, 
                     IlceId = 4, 
                     TicketAdet = 8,
-                    Latitude = 41.0214,
-                    Longitude = 29.0732,
+                    Latitude = 41.0214m,
+                    Longitude = 29.0732m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -206,8 +206,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 6000, 
                     IlceId = 5, 
                     TicketAdet = 12,
-                    Latitude = 41.0369,
-                    Longitude = 28.9784,
+                    Latitude = 41.0369m,
+                    Longitude = 28.9784m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -222,8 +222,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 4200, 
                     IlceId = 6, 
                     TicketAdet = 8,
-                    Latitude = 39.9208,
-                    Longitude = 32.8597,
+                    Latitude = 39.9208m,
+                    Longitude = 32.8597m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -236,8 +236,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 3800, 
                     IlceId = 7, 
                     TicketAdet = 6,
-                    Latitude = 39.9500,
-                    Longitude = 32.8543,
+                    Latitude = 39.9500m,
+                    Longitude = 32.8543m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -252,8 +252,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 5500, 
                     IlceId = 9, 
                     TicketAdet = 11,
-                    Latitude = 38.4192,
-                    Longitude = 27.1287,
+                    Latitude = 38.4192m,
+                    Longitude = 27.1287m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -266,8 +266,8 @@ namespace PharmaCollectV1.DAL.Context
                     Bakiye = 4800, 
                     IlceId = 10, 
                     TicketAdet = 9,
-                    Latitude = 38.4602,
-                    Longitude = 27.1567,
+                    Latitude = 38.4602m,
+                    Longitude = 27.1567m,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 }

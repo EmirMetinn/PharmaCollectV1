@@ -112,7 +112,7 @@
                                     <p><strong>Başlangıç:</strong> @ihale.BaslangicTarihi.ToString("dd/MM/yyyy")</p>
                                 </div>
                                 <div class="col-md-6">
-                                    <p><strong>İlçeler:</strong> @(string.Join(", ", ihale.IhaleIlceler ?? new List<string>()))</p>
+                             @*        <p><strong>İlçeler:</strong> @(string.Join(", ", ihale.ıl?? new List<string>()))</p> *@
                                     <p>
                                         <strong>Teslim Tarihi:</strong> 
                                         <span class="badge bg-danger text-white p-2">
@@ -196,7 +196,7 @@
                                     <p><strong>Başlangıç:</strong> @ihale.BaslangicTarihi.ToString("dd/MM/yyyy")</p>
                                 </div>
                                 <div class="col-md-6">
-                                    <p><strong>İlçeler:</strong> @(string.Join(", ", ihale.IhaleIlceler ?? new List<string>()))</p>
+                                  @*   <p><strong>İlçeler:</strong> @(string.Join(", ", ihale.ı?? new List<string>()))</p> *@
                                     <p>
                                         <strong>Teslim Edildi:</strong> 
                                         <span class="badge bg-success text-white p-2">

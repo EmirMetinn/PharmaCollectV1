@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using PharmaCollectV1.Core.Entities.Abstract;
 
 namespace PharmaCollectV1.Core.Entities.Concrete
@@ -32,5 +33,7 @@ namespace PharmaCollectV1.Core.Entities.Concrete
         public ICollection<PremiumUyelik> PremiumUyelikler { get; set; }
         public string? KullaniciId { get; set; }
         public bool OnaylandiMi { get; set; } = false;
+        public decimal Latitude { get; set; }
+        public decimal Longitude { get; set; }
     }
 } 

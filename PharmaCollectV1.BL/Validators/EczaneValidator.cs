@@ -40,19 +40,19 @@ namespace PharmaCollectV1.BL.Validators
                 .GreaterThanOrEqualTo(0).WithMessage("Ticket adedi negatif olamaz")
                 .LessThanOrEqualTo(10000).WithMessage("Ticket adedi 10.000'den fazla olamaz");
 
-            RuleFor(x => x.UyelikTipi)
-                .Must(x => x == "Standart" || x == "Premium" || string.IsNullOrEmpty(x))
-                .WithMessage("Üyelik tipi 'Standart' veya 'Premium' olmalıdır");
+            //RuleFor(x => x.)
+            //    .Must(x => x == "Standart" || x == "Premium" || string.IsNullOrEmpty(x))
+            //    .WithMessage("Üyelik tipi 'Standart' veya 'Premium' olmalıdır");
 
-            When(x => x.UyelikTipi == "Premium", () =>
-            {
-                RuleFor(x => x.PremiumBaslangic)
-                    .NotNull().WithMessage("Premium başlangıç tarihi zorunludur");
+            //When(x => x.UyelikTipi == "Premium", () =>
+            //{
+            //    RuleFor(x => x.PremiumBaslangic)
+            //        .NotNull().WithMessage("Premium başlangıç tarihi zorunludur");
 
-                RuleFor(x => x.PremiumBitis)
-                    .NotNull().WithMessage("Premium bitiş tarihi zorunludur")
-                    .GreaterThan(x => x.PremiumBaslangic).WithMessage("Premium bitiş tarihi başlangıç tarihinden sonra olmalıdır");
-            });
+            //    RuleFor(x => x.PremiumBitis)
+            //        .NotNull().WithMessage("Premium bitiş tarihi zorunludur")
+            //        .GreaterThan(x => x.PremiumBaslangic).WithMessage("Premium bitiş tarihi başlangıç tarihinden sonra olmalıdır");
+            //});
         }
     }
 

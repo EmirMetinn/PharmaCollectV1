@@ -139,7 +139,7 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
                 TicketAdet = model.TicketAdet,
                 Bakiye = model.Bakiye,
                 IlceId = model.IlceId,
-                KullaniciId = 1 // Sabit kullanıcı ID
+                KullaniciId = "1" // Sabit kullanıcı ID
             };
 
             await _eczaneService.UpdateAsync(dto);
@@ -403,7 +403,7 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
                 }
 
                 // Zaten premium üye mi kontrol et
-                if (dto.UyelikTipi == "Premium" && dto.PremiumBitis.HasValue && dto.PremiumBitis.Value > DateTime.Now)
+                if (dto.UyelikTipi == "Premium" && dto.PremiumBitis > DateTime.Now)
                 {
                     TempData["InfoMessage"] = "Zaten Premium üyesiniz!";
                     return RedirectToAction("Profile");
@@ -415,7 +415,7 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
                     EczaneAdi = dto.EczaneAdi,
                     MevcutBakiye = dto.Bakiye,
                     MevcutUyelikTipi = dto.UyelikTipi ?? "Standart",
-                    PremiumAktifMi = dto.UyelikTipi == "Premium" && dto.PremiumBitis.HasValue && dto.PremiumBitis.Value > DateTime.Now,
+                    PremiumAktifMi = dto.UyelikTipi == "Premium" && dto.PremiumBitis > DateTime.Now,
                     PremiumBaslangic = dto.PremiumBaslangic,
                     PremiumBitis = dto.PremiumBitis,
                     SecilenPaketSure = 365 // Varsayılan olarak 1 yıl
@@ -452,7 +452,7 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
                 }
 
                 // Zaten premium üye mi kontrol et
-                if (dto.UyelikTipi == "Premium" && dto.PremiumBitis.HasValue && dto.PremiumBitis.Value > DateTime.Now)
+                if (dto.UyelikTipi == "Premium" && dto.PremiumBitis > DateTime.Now)
                 {
                     TempData["InfoMessage"] = "Zaten Premium üyesiniz!";
                     return RedirectToAction("Profile");

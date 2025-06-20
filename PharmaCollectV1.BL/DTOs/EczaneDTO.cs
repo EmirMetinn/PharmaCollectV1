@@ -26,5 +26,8 @@ namespace PharmaCollectV1.BL.DTOs
         public string IlceAdi { get; set; }
         public string IlAdi { get; set; }
         public string EPosta { get; set; }
+        public DateTime PremiumBaslangic { get; set; }
+        public DateTime PremiumBitis { get; set; }
+        public string UyelikTipi { get; set; }
     }
 } 

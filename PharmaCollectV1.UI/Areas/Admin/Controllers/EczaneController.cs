@@ -161,7 +161,7 @@ namespace PharmaCollectV1.UI.Areas.Admin.Controllers
                 var eczane = await _eczaneService.GetByIdAsync(id);
                 if (eczane != null)
                 {
-                    await _eczaneService.DeleteAsync(eczane);
+                    await _eczaneService.DeleteAsync(eczane.Id);
                     TempData["SuccessMessage"] = "Eczane başarıyla silindi.";
                 }
                 return RedirectToAction("Index");
