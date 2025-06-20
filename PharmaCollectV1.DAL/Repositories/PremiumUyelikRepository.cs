@@ -11,5 +11,18 @@ namespace PharmaCollectV1.DAL.Repositories
         {
         }
 
+        public async Task<IEnumerable<PremiumUyelik>> GetAllWithIncludes()
+        {
+            return await _context.Set<PremiumUyelik>()
+                .Include(p => p.Eczane)
+                .ToListAsync();
+        }
+
+        public async Task<PremiumUyelik?> GetByIdWithIncludes(int id)
+        {
+            return await _context.Set<PremiumUyelik>()
+                .Include(p => p.Eczane)
+                .FirstOrDefaultAsync(p => p.Id == id);
+        }
     }
 } 

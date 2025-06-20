@@ -12,7 +12,7 @@ namespace PharmaCollectV1.BL.MappingProfiles
             // DTO to Entity mapping (two-way)
             CreateMap<PremiumUyelikDTO, PremiumUyelik>()
                 .ReverseMap()
-                .ForMember(dest => dest.EczaneAdi, opt => opt.MapFrom(src => src.Eczane.EczaneAdi));
+                .ForMember(dest => dest.Eczane, opt => opt.MapFrom(src => src.Eczane));
         }
     }
 } 

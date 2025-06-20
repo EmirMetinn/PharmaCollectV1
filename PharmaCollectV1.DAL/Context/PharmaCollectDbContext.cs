@@ -518,6 +518,179 @@ namespace PharmaCollectV1.DAL.Context
                     Status = DataStatus.Created 
                 }
             );
+            
+            // Admin Panel Modülleri için Test Verileri
+            
+            // Premium Üyelikler
+            modelBuilder.Entity<PremiumUyelik>().HasData(
+                new PremiumUyelik
+                {
+                    Id = 1,
+                    EczaneId = 1,
+                    BaslangicTarihi = baseDate.AddDays(-7),
+                    BitisTarihi = baseDate.AddDays(23),
+                    AktifMi = true,
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new PremiumUyelik
+                {
+                    Id = 2,
+                    EczaneId = 2,
+                    BaslangicTarihi = baseDate.AddDays(-45),
+                    BitisTarihi = baseDate.AddDays(15),
+                    AktifMi = true,
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new PremiumUyelik
+                {
+                    Id = 3,
+                    EczaneId = 3,
+                    BaslangicTarihi = baseDate.AddDays(-60),
+                    BitisTarihi = baseDate.AddDays(-10),
+                    AktifMi = false,
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                }
+            );
+            
+            // Bakiye İşlemleri
+            modelBuilder.Entity<BakiyeIslem>().HasData(
+                new BakiyeIslem
+                {
+                    Id = 1,
+                    EczaneId = 1,
+                    Tutar = 1000,
+                    Aciklama = "Bakiye yükleme",
+                    IslemTuruId = 1,
+                    IslemTarihi = baseDate,
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new BakiyeIslem
+                {
+                    Id = 2,
+                    EczaneId = 2,
+                    Tutar = 2500,
+                    Aciklama = "Premium üyelik ödemesi",
+                    IslemTuruId = 3,
+                    IslemTarihi = baseDate.AddDays(-5),
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new BakiyeIslem
+                {
+                    Id = 3,
+                    EczaneId = 1,
+                    Tutar = -500,
+                    Aciklama = "İhale katılım ödemesi",
+                    IslemTuruId = 2,
+                    IslemTarihi = baseDate.AddDays(-2),
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new BakiyeIslem
+                {
+                    Id = 4,
+                    EczaneId = 3,
+                    Tutar = 750,
+                    Aciklama = "İade işlemi",
+                    IslemTuruId = 4,
+                    IslemTarihi = baseDate.AddDays(-7),
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new BakiyeIslem
+                {
+                    Id = 5,
+                    EczaneId = 1,
+                    Tutar = 1500,
+                    Aciklama = "Test bakiye yüklemesi",
+                    IslemTuruId = 1,
+                    IslemTarihi = baseDate.AddDays(-2),
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new BakiyeIslem
+                {
+                    Id = 6,
+                    EczaneId = 4,
+                    Tutar = 3000,
+                    Aciklama = "Premium üyelik aktivasyonu",
+                    IslemTuruId = 3,
+                    IslemTarihi = baseDate.AddDays(-1),
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new BakiyeIslem
+                {
+                    Id = 7,
+                    EczaneId = 5,
+                    Tutar = -750,
+                    Aciklama = "İhale katılım bedeli",
+                    IslemTuruId = 2,
+                    IslemTarihi = baseDate.AddDays(-3),
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                },
+                new BakiyeIslem
+                {
+                    Id = 8,
+                    EczaneId = 2,
+                    Tutar = 2000,
+                    Aciklama = "Sistem bonusu",
+                    IslemTuruId = 1,
+                    IslemTarihi = baseDate.AddDays(-4),
+                    CreatedDate = baseDate,
+                    Status = DataStatus.Created
+                }
+            );
+            
+            // Yakın İlçeler
+            modelBuilder.Entity<YakinIlce>().HasData(
+                // İstanbul ilçeleri arası yakınlık
+                new YakinIlce 
+                { 
+                    Id = 1, 
+                    IlceId = 1, // Kadıköy
+                    YakinIlceId = 4, // Üsküdar yakın
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new YakinIlce 
+                { 
+                    Id = 2, 
+                    IlceId = 1, // Kadıköy
+                    YakinIlceId = 5, // Beyoğlu yakın
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new YakinIlce 
+                { 
+                    Id = 3, 
+                    IlceId = 2, // Beşiktaş
+                    YakinIlceId = 3, // Şişli yakın
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new YakinIlce 
+                { 
+                    Id = 4, 
+                    IlceId = 2, // Beşiktaş
+                    YakinIlceId = 5, // Beyoğlu yakın
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new YakinIlce 
+                { 
+                    Id = 5, 
+                    IlceId = 3, // Şişli
+                    YakinIlceId = 5, // Beyoğlu yakın
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                }
+            );
         }
     }
 }

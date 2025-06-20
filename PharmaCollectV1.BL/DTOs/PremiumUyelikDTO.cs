@@ -13,6 +13,7 @@ namespace PharmaCollectV1.BL.DTOs
         public int EczaneId { get; set; }
         
         // Navigation Property
-        public string EczaneAdi { get; set; }
+        public string EczaneAdi => Eczane?.EczaneAdi ?? "N/A";
+        public EczaneDTO Eczane { get; set; }
     }
 } 

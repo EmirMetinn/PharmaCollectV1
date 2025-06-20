@@ -26,13 +26,13 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<BakiyeIslemDTO>> GetAllAsync()
         {
-            var list = await _bakiyeIslemRepository.GetAll();
+            var list = await _bakiyeIslemRepository.GetAllWithIncludes();
             return _mapper.Map<List<BakiyeIslemDTO>>(list);
         }
 
         public async Task<BakiyeIslemDTO> GetByIdAsync(int id)
         {
-            var entity = await _bakiyeIslemRepository.GetById(id);
+            var entity = await _bakiyeIslemRepository.GetByIdWithIncludes(id);
             return _mapper.Map<BakiyeIslemDTO>(entity);
         }
 

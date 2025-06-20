@@ -1,0 +1,130 @@
+@model IslemTuruViewModel
+
+@{
+    ViewData["Title"] = "İşlem Türü Sil";
+}
+
+<div class="container-fluid">
+    <!-- Başlık ve Geri Dön Butonu -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-gradient mb-2">
+                <i class="fas fa-trash me-3"></i>İşlem Türü Sil
+            </h1>
+            <p class="text-muted mb-0">İşlem türü silme onayı</p>
+            <div class="divider"></div>
+        </div>
+        <a asp-action="Index" class="btn btn-secondary btn-lg">
+            <i class="fas fa-arrow-left me-2"></i>
+            Geri Dön
+        </a>
+    </div>
+
+    <!-- Uyarı Kartı -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="alert alert-warning glass-card mb-4">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+                    <div>
+                        <h5 class="alert-heading mb-1">Dikkat!</h5>
+                        <p class="mb-0">Bu işlem türünü silmek üzeresiniz. Bu işlem geri alınamaz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detay Kartı -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Silinecek İşlem Türü Bilgileri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-hashtag me-2"></i>İşlem Türü ID
+                            </label>
+                            <div class="form-control-plaintext border rounded p-2 bg-light">
+                                #@Model.Id
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-tag me-2"></i>İşlem Adı
+                            </label>
+                            <div class="form-control-plaintext border rounded p-2 bg-light">
+                                @Model.IslemAdi
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger mt-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <small>Bu işlem türü silindiğinde, bağlı olan tüm bakiye işlemleri etkilenebilir.</small>
+                        </div>
+                    </div>
+
+                    <!-- Butonlar -->
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times me-2"></i>İptal
+                        </a>
+                        <form asp-action="Delete" method="post" style="display: inline;">
+                            <input name="id" type="hidden" value="@Model.Id" />
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Bu işlem türünü silmek istediğinizden emin misiniz?')">
+                                <i class="fas fa-trash me-2"></i>Sil
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .divider {
+        height: 3px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 2px;
+        width: 80px;
+        margin-top: 10px;
+    }
+
+    .form-control-plaintext {
+        background-color: #f8f9fa !important;
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+        transform: translateY(-1px);
+    }
+
+    .alert-warning.glass-card {
+        background: rgba(255, 193, 7, 0.1);
+        border-color: rgba(255, 193, 7, 0.3);
+    }
+</style> 

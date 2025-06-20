@@ -26,13 +26,13 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<PremiumUyelikDTO>> GetAllAsync()
         {
-            var list = await _premiumUyelikRepository.GetAll();
+            var list = await _premiumUyelikRepository.GetAllWithIncludes();
             return _mapper.Map<List<PremiumUyelikDTO>>(list);
         }
 
         public async Task<PremiumUyelikDTO> GetByIdAsync(int id)
         {
-            var entity = await _premiumUyelikRepository.GetById(id);
+            var entity = await _premiumUyelikRepository.GetByIdWithIncludes(id);
             return _mapper.Map<PremiumUyelikDTO>(entity);
         }
 

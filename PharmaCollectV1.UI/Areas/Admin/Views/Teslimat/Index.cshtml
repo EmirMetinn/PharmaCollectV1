@@ -1,0 +1,45 @@
+@model IEnumerable<TeslimatViewModel>
+
+@{
+    ViewData["Title"] = "Teslimat Yönetimi";
+}
+
+<div class="container-fluid">
+    <h1><i class="fas fa-truck me-3"></i>Teslimat Yönetimi</h1>
+    
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        <i class="fas fa-plus me-2"></i>Yeni Teslimat Ekle
+    </a>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Eczane</th>
+                    <th>Sürücü</th>
+                    <th>Teslimat Tarihi</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.EczaneAdi ?? "N/A")</td>
+                        <td>@(item.SurucuAdSoyad ?? "N/A")</td>
+                        <td>@item.TeslimatTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <span class="badge bg-secondary">@item.Durum</span>
+                        </td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detay</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div> 

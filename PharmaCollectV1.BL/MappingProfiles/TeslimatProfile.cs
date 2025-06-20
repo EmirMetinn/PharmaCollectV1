@@ -12,9 +12,9 @@ namespace PharmaCollectV1.BL.MappingProfiles
             // DTO to Entity mapping (two-way)
             CreateMap<TeslimatDTO, Teslimat>()
                 .ReverseMap()
-                .ForMember(dest => dest.EczaneAdi, opt => opt.MapFrom(src => src.IhaleKatilim.Eczane.EczaneAdi))
-                .ForMember(dest => dest.SurucuAdSoyad, opt => opt.MapFrom(src => src.Surucu.AdSoyad))
                 .ForMember(dest => dest.Eczane, opt => opt.MapFrom(src => src.IhaleKatilim.Eczane))
+                .ForMember(dest => dest.Surucu, opt => opt.MapFrom(src => src.Surucu))
+                .ForMember(dest => dest.EczaneId, opt => opt.MapFrom(src => src.IhaleKatilim.EczaneId))
                 .ForMember(dest => dest.IhaleId, opt => opt.MapFrom(src => src.IhaleKatilim.IhaleId));
         }
     }

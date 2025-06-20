@@ -31,14 +31,25 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<TeslimatDTO>> GetAllAsync()
         {
-            var list = await _teslimatRepository.GetAll();
-            return _mapper.Map<List<TeslimatDTO>>(list);
+            var teslimatlar = await _context.Teslimat
+                .Include(t => t.IhaleKatilim)
+                    .ThenInclude(k => k.Eczane)
+                .Include(t => t.Surucu)
+                .Where(t => t.Status != DataStatus.Deleted)
+                .ToListAsync();
+
+            return _mapper.Map<List<TeslimatDTO>>(teslimatlar);
         }
 
         public async Task<TeslimatDTO> GetByIdAsync(int id)
         {
-            var entity = await _teslimatRepository.GetById(id);
-            return _mapper.Map<TeslimatDTO>(entity);
+            var teslimat = await _context.Teslimat
+                .Include(t => t.IhaleKatilim)
+                    .ThenInclude(k => k.Eczane)
+                .Include(t => t.Surucu)
+                .FirstOrDefaultAsync(t => t.Id == id && t.Status != DataStatus.Deleted);
+
+            return _mapper.Map<TeslimatDTO>(teslimat);
         }
 
         public async Task AddAsync(TeslimatDTO dto)

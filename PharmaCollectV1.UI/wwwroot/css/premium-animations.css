@@ -1,0 +1,43 @@
+/* Premium Üyelikler Animasyonları */
+
+@keyframes premium-pulse {
+    0%, 50% { 
+        opacity: 1;
+        transform: scale(1);
+        background: linear-gradient(45deg, #FFD700, #FFA500);
+    }
+    25% { 
+        opacity: 0.6;
+        transform: scale(0.95);
+        background: linear-gradient(45deg, #FFA500, #FF8C00);
+    }
+    75% { 
+        opacity: 1;
+        transform: scale(1.05);
+        background: linear-gradient(45deg, #FFD700, #FFA500);
+    }
+}
+
+@keyframes crown-glow {
+    0%, 100% { 
+        color: #FFD700;
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+        transform: scale(1);
+    }
+    50% { 
+        color: #FFA500;
+        text-shadow: 0 0 15px rgba(255, 165, 0, 0.9);
+        transform: scale(1.1);
+    }
+}
+
+/* Hover efektleri */
+.nav-link:hover .premium-badge {
+    animation-duration: 0.8s;
+    transform: scale(1.1);
+}
+
+.nav-link:hover .premium-icon {
+    animation-duration: 1s;
+    color: #FF8C00;
+} 
