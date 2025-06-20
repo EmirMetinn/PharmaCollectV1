@@ -75,5 +75,10 @@ namespace PharmaCollectV1.BL.Services
             }
             return _mapper.Map<List<IhaleDTO>>(filtered);
         }
+
+        public Task<List<IhaleDTO>> GetSurucuyeAtanmisIhaleleriAsync(int surucuId)
+        {
+            throw new NotImplementedException();
+        }
     }
 } 
