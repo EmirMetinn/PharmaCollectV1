@@ -69,6 +69,7 @@ namespace PharmaCollectV1.UI
             });
 
             await CreateRolesAsync(app);
+            await CreateDemoUserAsync(app);
             await app.RunAsync();
         }
 
@@ -86,5 +87,44 @@ namespace PharmaCollectV1.UI
                 }
             }
         }
+
+        // Demo kullanıcı oluştur
+        private static async Task CreateDemoUserAsync(IHost appHost)
+        {
+            using var scope = appHost.Services.CreateScope();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            var context = scope.ServiceProvider.GetRequiredService<PharmaCollectDbContext>();
+
+            var email = "demo@test.com";
+            var password = "123456";
+
+            // Kullanıcı var mı kontrol et
+            var existingUser = await userManager.FindByEmailAsync(email);
+            if (existingUser == null)
+            {
+                var user = new IdentityUser
+                {
+                    UserName = email,
+                    Email = email,
+                    EmailConfirmed = true
+                };
+
+                var result = await userManager.CreateAsync(user, password);
+                if (result.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(user, "Sürücü");
+                    
+                    // Sürücü kaydını güncelle
+                    var surucu = await context.Surucu.FirstOrDefaultAsync(s => s.Id == 1);
+                    if (surucu != null && surucu.KullaniciId == null)
+                    {
+                        surucu.KullaniciId = user.Id;
+                        await context.SaveChangesAsync();
+                    }
+                }
+            }
+        }
+
+
     }
 }

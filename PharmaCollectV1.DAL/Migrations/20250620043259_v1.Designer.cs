@@ -12,8 +12,8 @@ using PharmaCollectV1.DAL.Context;
 namespace PharmaCollectV1.DAL.Migrations
 {
     [DbContext(typeof(PharmaCollectDbContext))]
-    [Migration("20250616123554_4")]
-    partial class _4
+    [Migration("20250620043259_v1")]
+    partial class v1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,204 @@ namespace PharmaCollectV1.DAL.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RoleId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("RoleId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
+                });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.BakiyeIslem", b =>
                 {
@@ -103,6 +301,20 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<int>("IlceId")
                         .HasColumnType("int");
 
+                    b.Property<string>("KullaniciId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("float");
+
+                    b.Property<bool>("OnaylandiMi")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<string>("SahipAdSoyad")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -130,11 +342,14 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 1,
-                            Adres = "Bağdat Caddesi No:123, Kadıköy",
+                            Adres = "Bağdat Caddesi No:385, Selamiali Mahallesi, 34744 Kadıköy/İstanbul",
                             Bakiye = 5000m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Sağlık Eczanesi",
                             IlceId = 1,
+                            Latitude = 40.976900000000001,
+                            Longitude = 29.037500000000001,
+                            OnaylandiMi = false,
                             SahipAdSoyad = "Ahmet Yılmaz",
                             Status = 1,
                             Telefon = "02161234567",
@@ -143,11 +358,14 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 2,
-                            Adres = "Barbaros Bulvarı No:45, Beşiktaş",
+                            Adres = "Barbaros Bulvarı No:145, Yıldız Mahallesi, 34349 Beşiktaş/İstanbul",
                             Bakiye = 7500m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Hayat Eczanesi",
                             IlceId = 2,
+                            Latitude = 41.042200000000001,
+                            Longitude = 29.008400000000002,
+                            OnaylandiMi = false,
                             SahipAdSoyad = "Mehmet Demir",
                             Status = 1,
                             Telefon = "02122345678",
@@ -156,11 +374,14 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 3,
-                            Adres = "Halaskargazi Caddesi No:78, Şişli",
+                            Adres = "Halaskargazi Caddesi No:278, Harbiye Mahallesi, 34367 Şişli/İstanbul",
                             Bakiye = 3000m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Merkez Eczanesi",
                             IlceId = 3,
+                            Latitude = 41.036999999999999,
+                            Longitude = 28.985700000000001,
+                            OnaylandiMi = false,
                             SahipAdSoyad = "Ayşe Kaya",
                             Status = 1,
                             Telefon = "02123456789",
@@ -169,11 +390,14 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 4,
-                            Adres = "Mimar Sinan Caddesi No:12, Üsküdar",
+                            Adres = "Hakimiyeti Milliye Caddesi No:56, Doğancılar Mahallesi, 34664 Üsküdar/İstanbul",
                             Bakiye = 4500m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "Şifa Eczanesi",
                             IlceId = 4,
+                            Latitude = 41.0214,
+                            Longitude = 29.0732,
+                            OnaylandiMi = false,
                             SahipAdSoyad = "Fatma Şahin",
                             Status = 1,
                             Telefon = "02164567890",
@@ -182,15 +406,82 @@ namespace PharmaCollectV1.DAL.Migrations
                         new
                         {
                             Id = 5,
-                            Adres = "İstiklal Caddesi No:56, Beyoğlu",
+                            Adres = "İstiklal Caddesi No:212, Asmalımescit Mahallesi, 34430 Beyoğlu/İstanbul",
                             Bakiye = 6000m,
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EczaneAdi = "İstiklal Eczanesi",
                             IlceId = 5,
+                            Latitude = 41.036900000000003,
+                            Longitude = 28.978400000000001,
+                            OnaylandiMi = false,
                             SahipAdSoyad = "Ali Öztürk",
                             Status = 1,
                             Telefon = "02125678901",
                             TicketAdet = 12
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Adres = "Tunalı Hilmi Caddesi No:125, Kavaklıdere Mahallesi, 06700 Çankaya/Ankara",
+                            Bakiye = 4200m,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Başkent Eczanesi",
+                            IlceId = 6,
+                            Latitude = 39.9208,
+                            Longitude = 32.859699999999997,
+                            OnaylandiMi = false,
+                            SahipAdSoyad = "Zeynep Arslan",
+                            Status = 1,
+                            Telefon = "03124567890",
+                            TicketAdet = 8
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Adres = "Atatürk Bulvarı No:89, Keçiören Merkez Mahallesi, 06280 Keçiören/Ankara",
+                            Bakiye = 3800m,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Anadolu Eczanesi",
+                            IlceId = 7,
+                            Latitude = 39.950000000000003,
+                            Longitude = 32.854300000000002,
+                            OnaylandiMi = false,
+                            SahipAdSoyad = "Hasan Kılıç",
+                            Status = 1,
+                            Telefon = "03125678901",
+                            TicketAdet = 6
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Adres = "Alsancak Caddesi No:67, Alsancak Mahallesi, 35220 Konak/İzmir",
+                            Bakiye = 5500m,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Ege Eczanesi",
+                            IlceId = 9,
+                            Latitude = 38.419199999999996,
+                            Longitude = 27.128699999999998,
+                            OnaylandiMi = false,
+                            SahipAdSoyad = "Elif Çelik",
+                            Status = 1,
+                            Telefon = "02323456789",
+                            TicketAdet = 11
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Adres = "Bostanlı Caddesi No:234, Bostanlı Mahallesi, 35590 Karşıyaka/İzmir",
+                            Bakiye = 4800m,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneAdi = "Kordon Eczanesi",
+                            IlceId = 10,
+                            Latitude = 38.4602,
+                            Longitude = 27.156700000000001,
+                            OnaylandiMi = false,
+                            SahipAdSoyad = "Murat Özkan",
+                            Status = 1,
+                            Telefon = "02324567890",
+                            TicketAdet = 9
                         });
                 });
 
@@ -689,6 +980,54 @@ namespace PharmaCollectV1.DAL.Migrations
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IlId = 1,
                             Status = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Ad = "Çankaya",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Ad = "Keçiören",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Ad = "Yenimahalle",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Ad = "Konak",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Ad = "Karşıyaka",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Ad = "Bornova",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlId = 3,
+                            Status = 1
                         });
                 });
 
@@ -1148,6 +1487,15 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("EPosta")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("KullaniciId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PlakaNo")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -1168,6 +1516,8 @@ namespace PharmaCollectV1.DAL.Migrations
                             Id = 1,
                             AdSoyad = "Demo Sürücü",
                             CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EPosta = "demo@test.com",
+                            PlakaNo = "34 ABC 123",
                             Status = 1,
                             Telefon = "05551234567"
                         });
@@ -1512,6 +1862,57 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("IlceId");
 
                     b.ToTable("YakinIlce");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.BakiyeIslem", b =>

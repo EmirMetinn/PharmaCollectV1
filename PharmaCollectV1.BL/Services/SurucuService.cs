@@ -41,7 +41,19 @@ namespace PharmaCollectV1.BL.Services
         public async Task<SurucuDTO?> GetByIdAsync(int id)
         {
             var entity = await _surucuRepository.GetById(id);
-            return _mapper.Map<SurucuDTO>(entity);
+            var dto = _mapper.Map<SurucuDTO>(entity);
+            
+            // Identity'den e-posta bilgisini çek
+            if (dto != null && !string.IsNullOrEmpty(dto.KullaniciId))
+            {
+                var user = await _userManager.FindByIdAsync(dto.KullaniciId);
+                if (user != null)
+                {
+                    dto.EPosta = user.Email;
+                }
+            }
+            
+            return dto;
         }
 
 

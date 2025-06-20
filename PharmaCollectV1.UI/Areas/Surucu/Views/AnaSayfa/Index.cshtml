@@ -4,15 +4,14 @@
     ViewData["Title"] = "Ana Sayfa";
     Layout = "~/Areas/Surucu/Views/Shared/_Layout.cshtml";
     
-    // İstatistik hesaplamaları
-    var aktifGorevSayisi = Model.Ihaleler?.Count(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif) ?? 0;
-    var tamamlananGorevSayisi = Model.Ihaleler?.Count(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Tamamlandi) ?? 0;
-    var bekleyenGorevSayisi = 0;
+    // Doğru filtreleme: BekleyenTeslimatSayisi > 0
+    var aktifGorevSayisi = Model.Ihaleler?.Count(i => i.BekleyenTeslimatSayisi > 0) ?? 0;
+    var aktifIhaleler = Model.Ihaleler?.Where(i => i.BekleyenTeslimatSayisi > 0).ToList() ?? new List<PharmaCollectV1.BL.DTOs.IhaleDTO>();
+    var tamamlananGorevSayisi = Model.Ihaleler?.Count(i => i.BekleyenTeslimatSayisi == 0) ?? 0;
     var toplamEczaneSayisi = Model.Teslimatlar?.Count ?? 0;
     
     // İhaleleri aktif ve tamamlanmış olarak ayır
-    var aktifIhaleler = Model.Ihaleler?.Where(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Aktif).ToList() ?? new List<PharmaCollectV1.BL.DTOs.IhaleDTO>();
-    var tamamlananIhaleler = Model.Ihaleler?.Where(i => i.Durum == PharmaCollectV1.Core.Entities.Enums.IhaleDurum.Tamamlandi).ToList() ?? new List<PharmaCollectV1.BL.DTOs.IhaleDTO>();
+    var tamamlananIhaleler = Model.Ihaleler?.Where(i => i.BekleyenTeslimatSayisi == 0).ToList() ?? new List<PharmaCollectV1.BL.DTOs.IhaleDTO>();
 }
 
 <div class="container-fluid mt-4">
@@ -54,7 +53,7 @@
                 <div class="card-body text-center">
                     <i class="bi bi-clock fs-1 mb-2"></i>
                     <h5>Bekleyen</h5>
-                    <h3>@bekleyenGorevSayisi</h3>
+                    <h3>@tamamlananGorevSayisi</h3>
                 </div>
             </div>
         </div>

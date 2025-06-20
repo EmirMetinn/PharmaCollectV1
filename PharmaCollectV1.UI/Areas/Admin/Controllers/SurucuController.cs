@@ -80,10 +80,66 @@ namespace PharmaCollectV1.UI.Areas.Admin.Controllers
         // Sürücü güncelle (POST)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(SurucuDTO surucuDto)
+        public async Task<IActionResult> Edit(SurucuDTO surucuDto, string yeniSifre, string sifreTekrar)
         {
             if (!ModelState.IsValid)
                 return View(surucuDto);
+
+            // Şifre değiştirme kontrolü
+            if (!string.IsNullOrWhiteSpace(yeniSifre))
+            {
+                if (yeniSifre != sifreTekrar)
+                {
+                    ModelState.AddModelError("", "Şifreler eşleşmiyor!");
+                    return View(surucuDto);
+                }
+
+                if (yeniSifre.Length < 4)
+                {
+                    ModelState.AddModelError("", "Şifre en az 4 karakter olmalıdır!");
+                    return View(surucuDto);
+                }
+
+                // Identity kullanıcısının şifresini güncelle
+                if (!string.IsNullOrEmpty(surucuDto.KullaniciId))
+                {
+                    var user = await _userManager.FindByIdAsync(surucuDto.KullaniciId);
+                    if (user != null)
+                    {
+                        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                        var result = await _userManager.ResetPasswordAsync(user, token, yeniSifre);
+                        if (!result.Succeeded)
+                        {
+                            foreach (var error in result.Errors)
+                                ModelState.AddModelError("", error.Description);
+                            return View(surucuDto);
+                        }
+                    }
+                }
+                else
+                {
+                    // Kullanıcı yoksa yeni oluştur
+                    if (!string.IsNullOrWhiteSpace(surucuDto.EPosta))
+                    {
+                        var user = new IdentityUser { UserName = surucuDto.EPosta, Email = surucuDto.EPosta };
+                        var result = await _userManager.CreateAsync(user, yeniSifre);
+                        if (result.Succeeded)
+                        {
+                            if (!await _roleManager.RoleExistsAsync("Sürücü"))
+                                await _roleManager.CreateAsync(new IdentityRole("Sürücü"));
+                            await _userManager.AddToRoleAsync(user, "Sürücü");
+                            surucuDto.KullaniciId = user.Id;
+                        }
+                        else
+                        {
+                            foreach (var error in result.Errors)
+                                ModelState.AddModelError("", error.Description);
+                            return View(surucuDto);
+                        }
+                    }
+                }
+            }
+
             await _surucuService.UpdateAsync(surucuDto);
             return RedirectToAction("Index");
         }

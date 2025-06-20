@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Linq;
+using PharmaCollectV1.DAL.Context;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -18,13 +19,14 @@ namespace PharmaCollectV1.BL.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IRepository<Teslimat> _teslimatRepository;
+        private readonly PharmaCollectDbContext _context;
 
-        public TeslimatService(IUnitOfWork unitOfWork, IMapper mapper)
+        public TeslimatService(IUnitOfWork unitOfWork, IMapper mapper, PharmaCollectDbContext context)
         {
             _unitOfWork = unitOfWork;
-           _teslimatRepository = _unitOfWork.GetRepository<Teslimat>();
+            _teslimatRepository = _unitOfWork.GetRepository<Teslimat>();
             _mapper = mapper;
-            
+            _context = context;
         }
 
         public async Task<List<TeslimatDTO>> GetAllAsync()
@@ -66,25 +68,41 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<List<TeslimatDTO>> GetByEczaneIdAsync(int eczaneId)
         {
-            var list = await _teslimatRepository.GetAll();
-            var filtered = list.Where(t => t.IhaleKatilim.EczaneId == eczaneId).ToList();
-            return _mapper.Map<List<TeslimatDTO>>(filtered);
+            var list = await _context.Teslimat
+                .Include(t => t.IhaleKatilim)
+                    .ThenInclude(k => k.Ihale)
+                .Include(t => t.IhaleKatilim)
+                    .ThenInclude(k => k.Eczane)
+                .Include(t => t.Surucu)
+                .Where(t => t.Status != DataStatus.Deleted && t.IhaleKatilim.EczaneId == eczaneId)
+                .ToListAsync();
+            return _mapper.Map<List<TeslimatDTO>>(list);
         }
 
         public async Task<List<TeslimatDTO>> GetBySurucuIdAsync(int surucuId)
         {
-            var list = await _teslimatRepository.GetAll();
-            var filtered = list.Where(t => t.SurucuId == surucuId).ToList();
-            return _mapper.Map<List<TeslimatDTO>>(filtered);
+            var list = await _context.Teslimat
+                .Include(t => t.IhaleKatilim)
+                    .ThenInclude(k => k.Ihale)
+                .Include(t => t.IhaleKatilim)
+                    .ThenInclude(k => k.Eczane)
+                .Include(t => t.Surucu)
+                .Where(t => t.Status != DataStatus.Deleted && t.SurucuId == surucuId)
+                .ToListAsync();
+            return _mapper.Map<List<TeslimatDTO>>(list);
         }
-
-     
 
         public async Task<List<TeslimatDTO>> GetIhaleTeslimatlarAsync(int ihaleId, int surucuId)
         {
-            var teslimatlar = await _teslimatRepository.GetAll();
-            var filtered = teslimatlar.Where(t => t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId).ToList();
-            return _mapper.Map<List<TeslimatDTO>>(filtered);
+            var teslimatlar = await _context.Teslimat
+                .Include(t => t.IhaleKatilim)
+                    .ThenInclude(k => k.Ihale)
+                .Include(t => t.IhaleKatilim)
+                    .ThenInclude(k => k.Eczane)
+                .Include(t => t.Surucu)
+                .Where(t => t.Status != DataStatus.Deleted && t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId)
+                .ToListAsync();
+            return _mapper.Map<List<TeslimatDTO>>(teslimatlar);
         }
 
         public async Task TeslimatDurumunuGuncelle(int teslimatId, string yeniDurum)
@@ -98,9 +116,11 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task TopluTeslimatDurumunuGuncelle(int ihaleId, int surucuId, string yeniDurum)
         {
-            var teslimatlar = await _teslimatRepository.GetAll();
-            var filtered = teslimatlar.Where(t => t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId).ToList();
-            foreach (var teslimat in filtered)
+            var teslimatlar = await _context.Teslimat
+                .Include(t => t.IhaleKatilim)
+                .Where(t => t.Status != DataStatus.Deleted && t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId)
+                .ToListAsync();
+            foreach (var teslimat in teslimatlar)
             {
                 teslimat.Durum = Enum.Parse<TeslimatDurum>(yeniDurum.Replace(" ", ""));
                 _teslimatRepository.Update(teslimat);
@@ -110,9 +130,11 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task IhaleTeslimatlariniBitir(int ihaleId, int surucuId)
         {
-            var teslimatlar = await _teslimatRepository.GetAll();
-            var filtered = teslimatlar.Where(t => t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId).ToList();
-            foreach (var teslimat in filtered)
+            var teslimatlar = await _context.Teslimat
+                .Include(t => t.IhaleKatilim)
+                .Where(t => t.Status != DataStatus.Deleted && t.IhaleKatilim.IhaleId == ihaleId && t.SurucuId == surucuId)
+                .ToListAsync();
+            foreach (var teslimat in teslimatlar)
             {
                 teslimat.Durum = TeslimatDurum.TeslimEdildi;
                 _teslimatRepository.Update(teslimat);
