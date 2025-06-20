@@ -11,6 +11,11 @@ namespace PharmaCollectV1.Core.Entities.Concrete
         public int TicketAdet { get; set; }
         public decimal Bakiye { get; set; }
         public int IlceId { get; set; }
+        
+        // Koordinat bilgileri
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        
         public Ilce Ilce { get; set; }
         public ICollection<EczaneTalep> Talepler { get; set; }
         public ICollection<IhaleKatilim> IhaleKatilimlar { get; set; }

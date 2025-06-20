@@ -16,6 +16,7 @@ namespace PharmaCollectV1.BL.DTOs
         public int MinimumKatilim { get; set; }
         public int MaksimumMiktar { get; set; }
         public IhaleDurum Durum { get; set; }
+        public int BekleyenTeslimatSayisi { get; set; }
         
         // Foreign Keys
         public int UrunId { get; set; }

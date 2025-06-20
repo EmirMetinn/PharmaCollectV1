@@ -14,6 +14,10 @@ namespace PharmaCollectV1.BL.DTOs
         public bool OnaylandiMi { get; set; }
         public DateTime CreatedDate { get; set; }
         
+        // Koordinat bilgileri
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        
         // Foreign Keys
         public int IlceId { get; set; }
         public string KullaniciId { get; set; }

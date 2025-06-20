@@ -63,48 +63,55 @@ namespace PharmaCollectV1.BL.Services
             await _unitOfWork.SaveAsync();
         }
 
-        public async Task<List<IhaleDTO>> GetSurucuyeAtanmisIhaleleriAsync(int surucuId)
+        public async Task<List<IhaleDTO>> GetSurucununBekleyenIhaleleriAsync(int surucuId)
         {
-            try
-            {
-                // Manuel olarak ilişkili verileri içeren sorgu oluştur
-                var query = await _ihaleRepository.GetAll();
-                
-                // İlişkili verileri yükle
-                var ihaleler = query
-                    .Include(i => i.Urun)
-                    .Include(i => i.Tedarikci)
-                    .Include(i => i.IhaleIlceler)
-                        .ThenInclude(ii => ii.Ilce)
-                    .Include(i => i.Katilimlar)
-                        .ThenInclude(k => k.Eczane)
-                    .Include(i => i.Katilimlar)
-                        .ThenInclude(k => k.Teslimatlar)
-                    .AsSplitQuery() // Performans için sorguyu böl
-                    .ToList();
-                
-                // Sürücüye atanmış tüm ihaleleri filtrele (aktif ve tamamlanmış)
-                var filtered = ihaleler.Where(ihale => 
-                    ihale.Katilimlar != null && 
-                    ihale.Katilimlar.Any(k => 
-                        k.Teslimatlar != null && 
-                        k.Teslimatlar.Any(t => 
-                            t.SurucuId == surucuId
-                        )
+            // Doğrudan context kullanarak gerekli tüm navigation property'leri yükle
+            var ihaleler = await _unitOfWork.Context.Set<Ihale>()
+                .Where(x => x.Status != DataStatus.Deleted)
+                .Include(i => i.Katilimlar)
+                    .ThenInclude(k => k.Teslimatlar)
+                .Include(i => i.Katilimlar)
+                    .ThenInclude(k => k.Eczane)
+                .Include(i => i.Tedarikci)
+                .Include(i => i.Urun)
+                .ToListAsync();
+
+            var bekleyenIhaleler = ihaleler
+                .Where(ihale =>
+                    ihale.Katilimlar != null &&
+                    ihale.Katilimlar.Any(k =>
+                        k.Teslimatlar != null &&
+                        k.Teslimatlar.Any(t => t.SurucuId == surucuId && t.Durum != TeslimatDurum.TeslimEdildi)
                     )
-                ).ToList();
+                )
+                .ToList();
+            return _mapper.Map<List<IhaleDTO>>(bekleyenIhaleler);
+        }
+
+        public async Task<List<IhaleDTO>> GetSurucununTumIhaleleriAsync(int surucuId)
+        {
+            // Sürücünün dahil olduğu tüm ihaleleri getir (bekleyen + tamamlanan)
+            var ihaleler = await _unitOfWork.Context.Set<Ihale>()
+                .Where(x => x.Status != DataStatus.Deleted)
+                .Include(i => i.Katilimlar)
+                    .ThenInclude(k => k.Teslimatlar)
+                .Include(i => i.Katilimlar)
+                    .ThenInclude(k => k.Eczane)
+                .Include(i => i.Tedarikci)
+                .Include(i => i.Urun)
+                .ToListAsync();
+
+            var surucuIhaleleri = ihaleler
+                .Where(ihale =>
+                    ihale.Katilimlar != null &&
+                    ihale.Katilimlar.Any(k =>
+                        k.Teslimatlar != null &&
+                        k.Teslimatlar.Any(t => t.SurucuId == surucuId)
+                    )
+                )
+                .ToList();
                 
-                // Hata ayıklama için log
-                Console.WriteLine($"Bulunan ihale sayısı: {filtered.Count}");
-                
-                return _mapper.Map<List<IhaleDTO>>(filtered);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Hata: {ex.Message}");
-                Console.WriteLine($"Stack Trace: {ex.StackTrace}");
-                return new List<IhaleDTO>();
-            }
+            return _mapper.Map<List<IhaleDTO>>(surucuIhaleleri);
         }
     }
 } 

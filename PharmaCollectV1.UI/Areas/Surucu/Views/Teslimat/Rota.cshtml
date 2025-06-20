@@ -25,14 +25,13 @@
                                 Yapay zeka tarafından optimize edilmiş en verimli rota
                             </p>
                         </div>
-                        <div>
-                            <a href="@Url.Action("Detaylar", "Teslimat", new { ihaleId = ihaleId })" 
-                               class="btn btn-outline-primary me-2">
-                                <i class="bi bi-arrow-left me-1"></i>Detaylara Dön
-                            </a>
+                        <div class="d-flex gap-2">
                             <button id="btnTeslimatBitir" class="btn btn-success @(!tumTeslimatlarTamamlandi ? "disabled" : "")" 
                                     @(!tumTeslimatlarTamamlandi ? "disabled" : "")>
                                 <i class="bi bi-flag-fill me-2"></i>Teslimatı Tamamla
+                            </button>
+                            <button class="btn btn-primary" onclick="startSequentialNavigation()">
+                                <i class="bi bi-navigation me-2"></i>Sıralı Navigasyon
                             </button>
                         </div>
                     </div>
@@ -56,45 +55,7 @@
         </div>
     </div>
 
-    <!-- Optimizasyon Bilgileri -->
-    <div class="row mb-4">
-        <div class="col-md-3">
-            <div class="card panel-karti bg-primary text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-clock fs-1 mb-2"></i>
-                    <h5>Tahmini Süre</h5>
-                    <h3>2.5 saat</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card panel-karti bg-success text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-fuel-pump fs-1 mb-2"></i>
-                    <h5>Yakıt Tasarrufu</h5>
-                    <h3>%23.5</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card panel-karti bg-info text-white">
-                <div class="card-body text-center">
-                    <i class="bi bi-signpost-split fs-1 mb-2"></i>
-                    <h5>Toplam Mesafe</h5>
-                    <h3>45 km</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card panel-karti bg-warning text-dark">
-                <div class="card-body text-center">
-                    <i class="bi bi-shop fs-1 mb-2"></i>
-                    <h5>Toplam Eczane</h5>
-                    <h3>@Model.Count()</h3>
-                </div>
-            </div>
-        </div>
-    </div>
+
 
     <div class="row">
         <div class="col-md-8">
@@ -143,10 +104,10 @@
                                             @teslimat.Durum
                                         </span>
                                     </div>
-                                    <p class="mb-1 small">@(string.IsNullOrEmpty(teslimat.Adres) ? "Bağdat Caddesi No:123, Kadıköy" : teslimat.Adres)</p>
+                                    <p class="mb-1 small">@teslimat.Adres</p>
                                     <div class="d-flex justify-content-between align-items-center mt-2">
                                         <small class="text-muted">
-                                            <i class="bi bi-telephone me-1"></i>@(string.IsNullOrEmpty(teslimat.Telefon) ? "0216 123 45 67" : teslimat.Telefon)
+                                            <i class="bi bi-telephone me-1"></i>@teslimat.Telefon
                                         </small>
                                         <div class="btn-group btn-group-sm">
                                             @if (teslimat.Durum != "TeslimEdildi")
@@ -155,7 +116,7 @@
                                                     <i class="bi bi-check-circle me-1"></i>Teslim Et
                                                 </button>
                                             }
-                                            <a href="https://www.google.com/maps/search/?api=1&query=@(string.IsNullOrEmpty(teslimat.Adres) ? "Bağdat Caddesi No:123, Kadıköy" : teslimat.Adres)" 
+                                            <a href="https://www.google.com/maps/search/?api=1&query=@teslimat.Adres" 
                                                target="_blank" class="btn btn-sm btn-primary">
                                                 <i class="bi bi-geo-alt me-1"></i>Harita
                                             </a>
@@ -168,29 +129,39 @@
                 </div>
             </div>
 
-            <!-- Gemini AI Önerileri -->
+
+
+
+
+            <!-- Akıllı Öneriler Kartı -->
             <div class="card panel-karti mt-4">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="card-title mb-0">
-                        <i class="bi bi-robot me-2"></i>
-                        Gemini AI Önerileri
+                        <i class="bi bi-lightbulb me-2 text-warning"></i>
+                        Akıllı Teslimat Önerileri
                     </h5>
-                    <button id="btnYenileOneriler" class="btn btn-sm btn-outline-primary">
+                    <button id="btnAIOneri" class="btn btn-outline-warning btn-sm">
                         <i class="bi bi-arrow-clockwise me-1"></i>Yenile
                     </button>
                 </div>
                 <div class="card-body">
-                    <div id="aiOneriler">
-                        <div class="ai-response">
-                            <strong>1. Trafik Durumunu Kontrol Et:</strong> Özellikle sabah 08:00-10:00 ve akşam 17:00-20:00 saatleri arasında ana arterler yoğun olabilir. Alternatif rotaları değerlendir.<br><br>
-                            
-                            <strong>2. Park Alanlarını Önceden Belirle:</strong> Eczanelere yakın park alanlarını önceden araştır. Dar sokaklarda teslimat yaparken uygun park yeri bulmak zaman kazandırır.<br><br>
-                            
-                            <strong>3. Hava Durumuna Göre Plan Yap:</strong> Yağmurlu havalarda teslimat süresi uzayabilir. Yağışlı günlerde ekstra zaman ayır ve su geçirmez çanta kullan.
+                    <div id="aiOneriler" style="min-height: 150px;">
+                        <div class="d-flex justify-content-center align-items-center" style="height: 150px;">
+                            <div class="text-center">
+                                <div class="spinner-border text-warning" role="status">
+                                    <span class="visually-hidden">Yükleniyor...</span>
+                                </div>
+                                <p class="text-muted mt-3 mb-0">
+                                    <i class="bi bi-magic me-1"></i>
+                                    Akıllı öneriler hazırlanıyor...
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            
+
         </div>
     </div>
 </div>
@@ -220,7 +191,53 @@
         
         .ai-response {
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.7;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 100%);
+            border-radius: 12px;
+            border-left: 5px solid #ffc107;
+            box-shadow: 0 3px 10px rgba(255, 193, 7, 0.2);
+            margin: 0;
+        }
+        
+        .ai-response strong {
+            color: #e65100;
+            display: inline-block;
+            margin-bottom: 5px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        
+        .ai-loading {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .ai-error {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 100%);
+            border-left: 5px solid #dc3545;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        #aiOneriler::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        #aiOneriler::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        #aiOneriler::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+        
+        #aiOneriler::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
         }
     </style>
 }
@@ -236,27 +253,31 @@
         
         // Teslimat durumu güncelleme
         $(document).ready(function() {
-            // Durum güncelleme
-            $('.durum-guncelle').click(function() {
-                var btn = $(this);
-                var teslimatId = btn.data('id');
-                var yeniDurum = btn.data('durum');
+                    // Durum güncelleme - Dinamik güncelleme ile
+        $(document).on('click', '.durum-guncelle', function() {
+            var btn = $(this);
+            var teslimatId = btn.data('id');
+            var yeniDurum = btn.data('durum');
 
-                $.post('@Url.Action("DurumGuncelle", "Teslimat")', {
-                    teslimatId: teslimatId,
-                    yeniDurum: yeniDurum
-                })
-                .done(function(response) {
-                    if (response.success) {
-                        location.reload();
-                    } else {
-                        alert('Durum güncellenirken bir hata oluştu.');
-                    }
-                })
-                .fail(function() {
-                    alert('Bir hata oluştu.');
-                });
+            $.post('@Url.Action("DurumGuncelle", "Teslimat")', {
+                teslimatId: teslimatId,
+                yeniDurum: yeniDurum
+            })
+            .done(function(response) {
+                if (response.success) {
+                    // Sayfayı yenilemek yerine dinamik güncelleme
+                    updateTeslimatStatus(teslimatId, yeniDurum);
+                    
+                    // Başarı mesajı
+                    showSuccessMessage(`✅ Teslimat durumu "${yeniDurum}" olarak güncellendi!`);
+                } else {
+                    alert('Durum güncellenirken bir hata oluştu.');
+                }
+            })
+            .fail(function() {
+                alert('Bir hata oluştu.');
             });
+        });
             
             // Teslimatı bitir
             $('#btnTeslimatBitir').click(function() {
@@ -292,13 +313,115 @@
                 toggleSatellite();
             });
             
-            // AI önerilerini yenile
-            $('#btnYenileOneriler').click(function() {
-                refreshAIRecommendations();
+
+            
+            // AI Öneri butonu
+            $('#btnAIOneri').click(function() {
+                loadAIRecommendations();
             });
-        });
+            
+                    // Sayfa yüklendiğinde otomatik AI önerileri yükle
+        loadAIRecommendations();
+    });
         
-        // Trafik katmanını aç/kapat
+    // Teslimat durumunu dinamik olarak güncelle
+    function updateTeslimatStatus(teslimatId, yeniDurum) {
+        // Liste elemanını bul
+        const listItem = $(`.durum-guncelle[data-id="${teslimatId}"]`).closest('.list-group-item');
+        
+        if (listItem.length > 0) {
+            // Badge'ı güncelle
+            const badge = listItem.find('.badge');
+            badge.removeClass('bg-secondary bg-warning bg-success');
+            
+            if (yeniDurum === 'TeslimEdildi') {
+                badge.addClass('bg-success').text('TeslimEdildi');
+                
+                // Route number'ı güncelle
+                const routeNumber = listItem.find('.route-number');
+                routeNumber.removeClass('bg-secondary bg-warning').addClass('bg-success');
+                
+                // "Teslim Et" butonunu kaldır
+                listItem.find('.durum-guncelle').remove();
+                
+            } else if (yeniDurum === 'Yolda') {
+                badge.addClass('bg-warning').text('Yolda');
+                
+                // Route number'ı güncelle
+                const routeNumber = listItem.find('.route-number');
+                routeNumber.removeClass('bg-secondary bg-success').addClass('bg-warning');
+            }
+        }
+        
+        // Harita marker'ını güncelle (eğer harita yüklüyse)
+        updateMapMarker(teslimatId, yeniDurum);
+        
+        // Tüm teslimatlar tamamlandı mı kontrol et
+        checkAllDeliveriesCompleted();
+    }
+    
+    // Harita marker'ını güncelle
+    function updateMapMarker(teslimatId, yeniDurum) {
+        // Bu fonksiyon harita yeniden yüklendiğinde otomatik güncellenecek
+        // Şimdilik basit bir log yapalım
+        console.log(`Marker güncellendi - Teslimat ID: ${teslimatId}, Durum: ${yeniDurum}`);
+        
+        // Haritayı yeniden yükle (marker renkleri için)
+        if (typeof initMap === 'function') {
+            setTimeout(() => {
+                initMap();
+            }, 1000);
+        }
+    }
+    
+    // Tüm teslimatlar tamamlandı mı kontrol et
+    function checkAllDeliveriesCompleted() {
+        const totalItems = $('.list-group-item').length;
+        const completedItems = $('.badge.bg-success').length;
+        
+        console.log(`Teslimat durumu: ${completedItems}/${totalItems} tamamlandı`);
+        
+        if (completedItems === totalItems) {
+            // Teslimat tamamla butonunu aktifleştir
+            $('#btnTeslimatBitir').removeClass('disabled').removeAttr('disabled');
+            
+            // Başarı mesajı göster
+            showSuccessMessage('🎉 Tüm teslimatlar tamamlandı! Artık teslimatı bitirebilirsiniz.');
+        }
+    }
+    
+    // Başarı mesajı göster
+    function showSuccessMessage(message) {
+        // Toast bildirimi oluştur
+        const toastHtml = `
+            <div class="toast align-items-center text-white bg-success border-0 position-fixed" 
+                 style="top: 20px; right: 20px; z-index: 9999;" role="alert">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-check-circle-fill me-2"></i>${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" 
+                            data-bs-dismiss="toast"></button>
+                </div>
+            </div>`;
+        
+        // Toast'ı sayfaya ekle
+        $('body').append(toastHtml);
+        
+        // Toast'ı göster
+        const toast = new bootstrap.Toast($('.toast').last()[0], {
+            autohide: true,
+            delay: 3000
+        });
+        toast.show();
+        
+        // Toast kapandıktan sonra DOM'dan kaldır
+        $('.toast').last().on('hidden.bs.toast', function() {
+                         $(this).remove();
+         });
+     }
+         
+         // Trafik katmanını aç/kapat
         function toggleTraffic() {
             if (map) {
                 if (trafficLayer) {
@@ -327,34 +450,76 @@
             }
         }
         
-        // AI önerilerini yenile
+        // Sayfa yüklendiğinde rota analizi verilerini yükle
+        function loadRouteAnalysis() {
+            // Controller'dan AI ile hesaplanan rota verilerini al
+            // Bu veriler zaten sayfa yüklenirken hesaplandı
+            console.log('Rota analizi verileri yükleniyor...');
+        }
+        
+        // AI önerilerini yükle
+        function loadAIRecommendations() {
+            // Yükleniyor göstergesi
+            $('#aiOneriler').html(`
+                <div class="ai-loading">
+                    <div class="spinner-border text-warning mb-3" role="status">
+                        <span class="visually-hidden">Yükleniyor...</span>
+                    </div>
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-magic me-1"></i>
+                        Akıllı teslimat önerileri hazırlanıyor...
+                    </p>
+                    <small class="text-muted">Saat, trafik ve lokasyon analiz ediliyor</small>
+                </div>
+            `);
+            
+            // Gerçek Gemini AI API çağrısı
+            $.ajax({
+                url: '@Url.Action("GetGeminiAIRecommendations", "Teslimat")',
+                type: 'POST',
+                data: { 
+                    ihaleId: @(ViewBag.IhaleId ?? "1")
+                },
+                dataType: 'json',
+                timeout: 15000, // 15 saniye timeout
+                success: function(response) {
+                    if (response.success) {
+                        $('#aiOneriler').html(`<div class="ai-response">${response.recommendations}</div>`);
+                    } else {
+                        $('#aiOneriler').html(`
+                            <div class="ai-error">
+                                <h6 class="text-danger mb-2">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    AI Önerileri Alınamadı
+                                </h6>
+                                <p class="mb-2">${response.message}</p>
+                                <button onclick="loadAIRecommendations()" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-arrow-clockwise me-1"></i>Tekrar Dene
+                                </button>
+                            </div>
+                        `);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('AI önerileri alınırken hata:', error);
+                    $('#aiOneriler').html(`
+                        <div class="ai-error">
+                            <h6 class="text-danger mb-2">
+                                <i class="bi bi-wifi-off me-2"></i>
+                                Bağlantı Hatası
+                            </h6>
+                            <p class="mb-2">İnternet bağlantınızı kontrol edin ve tekrar deneyin.</p>
+                            <button onclick="loadAIRecommendations()" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Tekrar Dene
+                            </button>
+                        </div>
+                    `);
+                }
+            });
+        }
+
+        // AI önerilerini yenile (eski fonksiyon - geriye uyumluluk için)
         function refreshAIRecommendations() {
-            const recommendations = [
-                "<strong>1. Trafik Durumunu Kontrol Et:</strong> Özellikle sabah 08:00-10:00 ve akşam 17:00-20:00 saatleri arasında ana arterler yoğun olabilir. Alternatif rotaları değerlendir.<br><br>",
-                "<strong>1. Teslimat Sırasını Optimize Et:</strong> Birbirine yakın eczanelere ardışık teslimat yap. Böylece yakıt tasarrufu sağlar ve teslimat süresini kısaltırsın.<br><br>",
-                "<strong>1. Güvenli Sürüş Öncelikli:</strong> Teslimat süresinden ziyade güvenli sürüş önemlidir. Trafik kurallarına uy ve acele etme, ilaçlar hassas ürünlerdir.<br><br>"
-            ];
-            
-            const weatherTips = [
-                "<strong>2. Park Alanlarını Önceden Belirle:</strong> Eczanelere yakın park alanlarını önceden araştır. Dar sokaklarda teslimat yaparken uygun park yeri bulmak zaman kazandırır.<br><br>",
-                "<strong>2. Hava Durumunu Kontrol Et:</strong> Yağışlı havalarda teslimat süresi uzayabilir. Ekstra zaman ayır ve ilaçları korumak için su geçirmez çanta kullan.<br><br>",
-                "<strong>2. İletişim Bilgilerini Hazırla:</strong> Teslimat öncesi eczaneleri arayarak varış saatini bildir. Bu, bekleme sürelerini azaltır ve teslimat sürecini hızlandırır.<br><br>"
-            ];
-            
-            const additionalTips = [
-                "<strong>3. Hava Durumuna Göre Plan Yap:</strong> Yağmurlu havalarda teslimat süresi uzayabilir. Yağışlı günlerde ekstra zaman ayır ve su geçirmez çanta kullan.",
-                "<strong>3. Teslimat Belgelerini Düzenli Tut:</strong> Her teslimat için imza ve saat kaydı al. Bu, sonradan oluşabilecek anlaşmazlıkları önler.",
-                "<strong>3. Molalar Planla:</strong> Uzun teslimat rotalarında kısa molalar ver. Bu, dikkatini taze tutar ve trafik yorgunluğunu azaltır."
-            ];
-            
-            // Rastgele öneriler seç
-            const randomRecommendation = recommendations[Math.floor(Math.random() * recommendations.length)];
-            const randomWeatherTip = weatherTips[Math.floor(Math.random() * weatherTips.length)];
-            const randomAdditionalTip = additionalTips[Math.floor(Math.random() * additionalTips.length)];
-            
-            // Önerileri birleştir
-            const combinedRecommendations = randomRecommendation + randomWeatherTip + randomAdditionalTip;
-            
             // Yükleniyor göstergesi
             $('#aiOneriler').html(`
                 <div class="d-flex justify-content-center">
@@ -362,15 +527,750 @@
                         <span class="visually-hidden">Yükleniyor...</span>
                     </div>
                 </div>
-                <p class="text-center mt-2">AI önerileri yükleniyor...</p>
+                <p class="text-center mt-2">Gemini AI önerileri yükleniyor...</p>
             `);
             
-            // Kısa bir gecikme ile önerileri göster (API çağrısı simülasyonu)
-            setTimeout(() => {
-                $('#aiOneriler').html(`<div class="ai-response">${combinedRecommendations}</div>`);
-            }, 1500);
+            // Gerçek Gemini AI API çağrısı
+            $.ajax({
+                url: '@Url.Action("GetGeminiAIRecommendations", "Teslimat")',
+                type: 'POST',
+                data: { 
+                    ihaleId: @(ViewBag.IhaleId ?? "1")
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success) {
+                        $('#aiOneriler').html(`<div class="ai-response">${response.recommendations}</div>`);
+                    } else {
+                        $('#aiOneriler').html(`
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                AI önerileri alınamadı: ${response.message}
+                                <hr>
+                                <button onclick="refreshAIRecommendations()" class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-arrow-clockwise me-1"></i>Tekrar Dene
+                                </button>
+                            </div>
+                        `);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('AI önerileri alınırken hata:', error);
+                    $('#aiOneriler').html(`
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Bağlantı hatası oluştu. Lütfen internet bağlantınızı kontrol edin.
+                            <hr>
+                            <button onclick="refreshAIRecommendations()" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Tekrar Dene
+                            </button>
+                        </div>
+                    `);
+                }
+            });
         }
         
+        // Sıralı navigasyon başlat - Google Maps Directions API ile
+        function startSequentialNavigation() {
+            const teslimatlar = @Html.Raw(Json.Serialize(Model));
+            
+            console.log('Teslimat verileri:', teslimatlar); // Debug için
+            
+            if (!teslimatlar || teslimatlar.length === 0) {
+                alert('Teslimat verisi bulunamadı!');
+                return;
+            }
+            
+            // Optimize edilmiş sırayla adresleri topla
+            const adresler = [];
+            teslimatlar.forEach((teslimat, index) => {
+                // JavaScript'te property isimleri camelCase olur
+                const adres = teslimat.adres || teslimat.Adres || getDefaultAdresForEczane(teslimat.eczaneAdi || teslimat.EczaneAdi);
+                const eczaneAdi = teslimat.eczaneAdi || teslimat.EczaneAdi || `Eczane ${index + 1}`;
+                
+                console.log(`Teslimat ${index + 1}:`, { eczaneAdi, adres }); // Debug için
+                
+                adresler.push({
+                    sira: index + 1,
+                    eczane: eczaneAdi,
+                    adres: adres
+                });
+            });
+            
+            // Kullanıcıya seçenek sun
+            const modalHtml = `
+                <div class="modal fade" id="navigasyonModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title">
+                                    <i class="bi bi-navigation me-2"></i>Sıralı Navigasyon Seçenekleri
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body text-center">
+                                                <i class="bi bi-geo-alt-fill text-primary mb-3" style="font-size: 3rem;"></i>
+                                                <h5 class="card-title">Tek Pencere Navigasyon</h5>
+                                                <p class="card-text">Tüm teslimat noktalarını tek Google Maps penceresinde göster. Waypoints ile optimize edilmiş rota.</p>
+                                                <button class="btn btn-primary" onclick="startWaypointNavigation()">
+                                                    <i class="bi bi-map me-1"></i>Başlat
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body text-center">
+                                                <i class="bi bi-arrow-right-circle-fill text-success mb-3" style="font-size: 3rem;"></i>
+                                                <h5 class="card-title">Adım Adım Navigasyon</h5>
+                                                <p class="card-text">Her eczane için ayrı navigasyon penceresi aç. Teslim ettikten sonra sonrakine geç.</p>
+                                                <button class="btn btn-success" onclick="startStepByStepNavigation()">
+                                                    <i class="bi bi-arrow-right me-1"></i>Başlat
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <h6><i class="bi bi-list-ol me-2"></i>Teslimat Sırası (${adresler.length} eczane):</h6>
+                                    <div class="list-group">
+                                        ${adresler.map(a => `
+                                            <div class="list-group-item d-flex align-items-center">
+                                                <span class="badge bg-primary me-3">${a.sira}</span>
+                                                <div>
+                                                    <strong>${a.eczane}</strong><br>
+                                                    <small class="text-muted">${a.adres}</small>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            
+            // Modal'ı sayfaya ekle ve göster
+            $('body').append(modalHtml);
+            $('#navigasyonModal').modal('show');
+            
+            // Modal kapandığında DOM'dan kaldır
+            $('#navigasyonModal').on('hidden.bs.modal', function () {
+                $(this).remove();
+            });
+        }
+        
+        // Waypoint navigasyonu - Sadece teslim edilmemiş noktaları göster
+        function startWaypointNavigation() {
+            const teslimatlar = @Html.Raw(Json.Serialize(Model));
+            
+            if (!teslimatlar || teslimatlar.length === 0) {
+                alert('Teslimat verisi bulunamadı!');
+                return;
+            }
+            
+            // Sadece teslim edilmemiş teslimatları filtrele
+            const bekleyenTeslimatlar = teslimatlar.filter(teslimat => {
+                const durum = teslimat.durum || teslimat.Durum || "Bekliyor";
+                return durum !== "TeslimEdildi";
+            });
+            
+            if (bekleyenTeslimatlar.length === 0) {
+                alert('🎉 Tüm teslimatlar tamamlandı! Navigasyon gerekmiyor.');
+                $('#navigasyonModal').modal('hide');
+                return;
+            }
+            
+            // Başlangıç noktası (İstanbul merkezi)
+            const origin = "Kadıköy, İstanbul";
+            
+            // Sadece bekleyen teslimatların adreslerini topla
+            const destinations = [];
+            const eczaneListesi = [];
+            
+            bekleyenTeslimatlar.forEach((teslimat, index) => {
+                const adres = teslimat.adres || teslimat.Adres || getDefaultAdresForEczane(teslimat.eczaneAdi || teslimat.EczaneAdi);
+                const eczaneAdi = teslimat.eczaneAdi || teslimat.EczaneAdi || `Eczane ${index + 1}`;
+                
+                destinations.push(encodeURIComponent(adres + ", İstanbul"));
+                eczaneListesi.push(eczaneAdi);
+            });
+            
+            // Tek nokta kaldıysa direkt oraya git
+            if (destinations.length === 1) {
+                const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${destinations[0]}&travelmode=driving`;
+                
+                console.log('Single Destination URL:', googleMapsUrl);
+                
+                // Modal'ı kapat
+                $('#navigasyonModal').modal('hide');
+                
+                // Google Maps'i aç
+                window.open(googleMapsUrl, '_blank');
+                
+                // Başarı mesajı
+                setTimeout(() => {
+                    alert(`🎯 Son teslimat noktasına navigasyon başladı!\n\n📍 ${eczaneListesi[0]}`);
+                }, 500);
+                return;
+            }
+            
+            // Çoklu nokta için waypoints kullan
+            const destination = destinations[destinations.length - 1];
+            const waypoints = destinations.slice(0, -1);
+            
+            // Google Maps URL oluştur
+            let googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${destination}&travelmode=driving`;
+            
+            if (waypoints.length > 0) {
+                googleMapsUrl += `&waypoints=${waypoints.join('|')}`;
+            }
+            
+            console.log('Multi Waypoint Navigation URL:', googleMapsUrl);
+            console.log('Bekleyen teslimatlar:', eczaneListesi);
+            
+            // Modal'ı kapat
+            $('#navigasyonModal').modal('hide');
+            
+            // Google Maps'i aç
+            window.open(googleMapsUrl, '_blank');
+            
+            // Başarı mesajı
+            setTimeout(() => {
+                alert(`🗺️ ${bekleyenTeslimatlar.length} bekleyen teslimat noktası tek pencerede açıldı!\n\n✅ Teslim edilenler otomatik filtrelendi:\n${eczaneListesi.join(', ')}`);
+            }, 500);
+        }
+        
+        // Adım adım navigasyon - Sadece bekleyen eczaneler için ayrı pencere
+        function startStepByStepNavigation() {
+            const teslimatlar = @Html.Raw(Json.Serialize(Model));
+            
+            if (!teslimatlar || teslimatlar.length === 0) {
+                alert('Teslimat verisi bulunamadı!');
+                return;
+            }
+            
+            // Sadece teslim edilmemiş teslimatları filtrele
+            const bekleyenTeslimatlar = teslimatlar.filter(teslimat => {
+                const durum = teslimat.durum || teslimat.Durum || "Bekliyor";
+                return durum !== "TeslimEdildi";
+            });
+            
+            if (bekleyenTeslimatlar.length === 0) {
+                alert('🎉 Tüm teslimatlar tamamlandı! Navigasyon gerekmiyor.');
+                $('#navigasyonModal').modal('hide');
+                return;
+            }
+            
+            // Bekleyen teslimatları sırayla hazırla
+            const adresler = [];
+            bekleyenTeslimatlar.forEach((teslimat, index) => {
+                const adres = teslimat.adres || teslimat.Adres || getDefaultAdresForEczane(teslimat.eczaneAdi || teslimat.EczaneAdi);
+                const eczaneAdi = teslimat.eczaneAdi || teslimat.EczaneAdi || `Eczane ${index + 1}`;
+                const durum = teslimat.durum || teslimat.Durum || "Bekliyor";
+                
+                adresler.push({
+                    sira: index + 1,
+                    eczane: eczaneAdi,
+                    adres: adres,
+                    durum: durum,
+                    googleMapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(adres + ", İstanbul")}&travelmode=driving`
+                });
+            });
+            
+            console.log('Adım adım navigasyon - bekleyen teslimatlar:', adresler);
+            
+            // Modal'ı kapat
+            $('#navigasyonModal').modal('hide');
+            
+            // İlk navigasyonu başlat
+            openNavigationSequence(adresler, 0);
+        }
+        
+        // Sıralı navigasyon fonksiyonu - Her eczaneyi sırayla açar (3sn bekleme YOK)
+        function openNavigationSequence(adresler, currentIndex) {
+            if (currentIndex >= adresler.length) {
+                alert('🎉 Tüm teslimatlar tamamlandı! Navigasyon sona erdi.');
+                return;
+            }
+            
+            const current = adresler[currentIndex];
+            const remaining = adresler.length - currentIndex;
+            
+            // Google Maps'i hemen aç
+            window.open(current.googleMapsUrl, '_blank');
+            
+            // Sonraki teslimat için onay iste (bekleme YOK)
+            if (currentIndex < adresler.length - 1) {
+                const nextEczane = adresler[currentIndex + 1];
+                const nextConfirm = confirm(`✅ ${current.eczane} navigasyonu açıldı.\n\n` +
+                                          `📍 ${current.adres}\n\n` +
+                                          `Sonraki: ${nextEczane.eczane}\n` +
+                                          `📍 ${nextEczane.adres}\n\n` +
+                                          `"Tamam" = Sonraki navigasyon\n` +
+                                          `"İptal" = Navigasyonu durdur`);
+                
+                if (nextConfirm) {
+                    openNavigationSequence(adresler, currentIndex + 1);
+                } else {
+                    alert('🛑 Navigasyon durduruldu.');
+                }
+            } else {
+                alert('🎉 Son teslimat navigasyonu açıldı! Tüm teslimatlar tamamlandı.');
+            }
+        }
+        
+        // SABİT koordinatlar ve adresler
+        function getEczaneKoordinatlari(eczaneAdi) {
+            const koordinatMap = {
+                // İstanbul - SABİT koordinatlar
+                'Sağlık Eczanesi': { 
+                    lat: 40.9769, lng: 29.0375, 
+                    adres: 'Bağdat Caddesi No:385, Selamiali Mahallesi, 34744 Kadıköy/İstanbul'
+                },
+                'Hayat Eczanesi': { 
+                    lat: 41.0422, lng: 29.0084, 
+                    adres: 'Barbaros Bulvarı No:145, Yıldız Mahallesi, 34349 Beşiktaş/İstanbul'
+                },
+                'Merkez Eczanesi': { 
+                    lat: 41.0370, lng: 28.9857, 
+                    adres: 'Halaskargazi Caddesi No:278, Harbiye Mahallesi, 34367 Şişli/İstanbul'
+                },
+                'Şifa Eczanesi': { 
+                    lat: 41.0214, lng: 29.0732, 
+                    adres: 'Hakimiyeti Milliye Caddesi No:56, Doğancılar Mahallesi, 34664 Üsküdar/İstanbul'
+                },
+                'İstiklal Eczanesi': { 
+                    lat: 41.0369, lng: 28.9784, 
+                    adres: 'İstiklal Caddesi No:212, Asmalımescit Mahallesi, 34430 Beyoğlu/İstanbul'
+                },
+                
+                // Ankara - SABİT koordinatlar
+                'Başkent Eczanesi': { 
+                    lat: 39.9208, lng: 32.8541, 
+                    adres: 'Tunalı Hilmi Caddesi No:125, Kavaklıdere Mahallesi, 06700 Çankaya/Ankara'
+                },
+                'Anadolu Eczanesi': { 
+                    lat: 39.9684, lng: 32.8518, 
+                    adres: 'Atatürk Bulvarı No:89, Keçiören Merkez Mahallesi, 06280 Keçiören/Ankara'
+                },
+                
+                // İzmir - SABİT koordinatlar
+                'Ege Eczanesi': { 
+                    lat: 38.4237, lng: 27.1428, 
+                    adres: 'Alsancak Caddesi No:67, Alsancak Mahallesi, 35220 Konak/İzmir'
+                },
+                'Kordon Eczanesi': { 
+                    lat: 38.4631, lng: 27.1549, 
+                    adres: 'Bostanlı Caddesi No:234, Bostanlı Mahallesi, 35590 Karşıyaka/İzmir'
+                }
+            };
+            
+            return koordinatMap[eczaneAdi] || { 
+                lat: 39.9334, lng: 32.8597, 
+                adres: 'Ankara, Türkiye' 
+            };
+        }
+        
+        // Geriye uyumluluk için
+        function getDefaultAdresForEczane(eczaneAdi) {
+            return getEczaneKoordinatlari(eczaneAdi).adres;
+        }
+        
+        // Gelişmiş rota analizi
+        function performAdvancedRouteAnalysis() {
+            $('#rotaAnaliz').show();
+            const progressBar = $('.progress-bar');
+            let progress = 0;
+            
+            const teslimatlar = @Html.Raw(Json.Serialize(Model));
+            
+            if (!teslimatlar || teslimatlar.length === 0) {
+                alert('Teslimat verisi bulunamadı!');
+                $('#rotaAnaliz').hide();
+                return;
+            }
+            
+            // Progress animation
+            const progressInterval = setInterval(() => {
+                progress += 20;
+                progressBar.css('width', progress + '%');
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    showRouteAnalysisResults(teslimatlar);
+                }
+            }, 500);
+        }
+        
+        // Rota analizi sonuçlarını göster
+        function showRouteAnalysisResults(teslimatlar) {
+            const directionsService = new google.maps.DirectionsService();
+            const adresler = teslimatlar.map(t => t.adres || t.Adres || "İstanbul");
+            
+            // İstanbul merkezi başlangıç noktası
+            const origin = "Kadıköy, İstanbul";
+            const destination = adresler[adresler.length - 1];
+            const waypoints = adresler.slice(0, -1).map(addr => ({ location: addr, stopover: true }));
+            
+            directionsService.route({
+                origin: origin,
+                destination: destination,
+                waypoints: waypoints,
+                optimizeWaypoints: true,
+                travelMode: google.maps.TravelMode.DRIVING,
+                avoidHighways: false,
+                avoidTolls: false
+            }, (result, status) => {
+                if (status === 'OK') {
+                    displayRouteAnalysis(result);
+                } else {
+                    $('#rotaAnaliz').html(`
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Rota analizi yapılamadı: ${status}
+                            <br><small>Fallback analiz kullanılıyor...</small>
+                        </div>
+                    `);
+                    displayFallbackAnalysis(teslimatlar);
+                }
+            });
+        }
+        
+        // Rota analizi sonuçlarını göster
+        function displayRouteAnalysis(result) {
+            const route = result.routes[0];
+            const totalDistance = route.legs.reduce((sum, leg) => sum + leg.distance.value, 0) / 1000; // km
+            const totalDuration = route.legs.reduce((sum, leg) => sum + leg.duration.value, 0) / 60; // dakika
+            
+            $('#rotaAnaliz').html(`
+                <div class="alert alert-success">
+                    <h6><i class="bi bi-check-circle me-2"></i>Gelişmiş Rota Analizi Tamamlandı</h6>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <strong>📏 Toplam Mesafe:</strong><br>
+                            ${totalDistance.toFixed(1)} km
+                        </div>
+                        <div class="col-6">
+                            <strong>⏱️ Tahmini Süre:</strong><br>
+                            ${Math.floor(totalDuration / 60)}s ${Math.floor(totalDuration % 60)}dk
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-6">
+                            <strong>⛽ Yakıt Maliyeti:</strong><br>
+                            ~${(totalDistance * 0.8).toFixed(0)} ₺
+                        </div>
+                        <div class="col-6">
+                            <strong>🎯 Optimizasyon:</strong><br>
+                            Google Optimize
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary mt-2" onclick="$('#rotaAnaliz').hide()">
+                        <i class="bi bi-x me-1"></i>Kapat
+                    </button>
+                </div>
+            `);
+        }
+        
+        // Fallback analiz
+        function displayFallbackAnalysis(teslimatlar) {
+            const estimatedDistance = teslimatlar.length * 12; // Ortalama 12km per eczane
+            const estimatedDuration = teslimatlar.length * 25; // Ortalama 25dk per eczane
+            
+            $('#rotaAnaliz').html(`
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-info-circle me-2"></i>Tahmin Edilen Rota Analizi</h6>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <strong>📏 Tahmini Mesafe:</strong><br>
+                            ${estimatedDistance} km
+                        </div>
+                        <div class="col-6">
+                            <strong>⏱️ Tahmini Süre:</strong><br>
+                            ${Math.floor(estimatedDuration / 60)}s ${estimatedDuration % 60}dk
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary mt-2" onclick="$('#rotaAnaliz').hide()">
+                        <i class="bi bi-x me-1"></i>Kapat
+                    </button>
+                </div>
+            `);
+        }
+        
+        // Gelişmiş rota önerileri göster
+        function showDistanceMatrix() {
+            const teslimatlar = @Html.Raw(Json.Serialize(Model));
+            
+            if (!teslimatlar || teslimatlar.length === 0) {
+                alert('Teslimat verisi bulunamadı!');
+                return;
+            }
+            
+            const adresler = teslimatlar.map((t, i) => ({
+                name: t.eczaneAdi || t.EczaneAdi || `Eczane ${i + 1}`,
+                address: t.adres || t.Adres || "İstanbul",
+                ilce: getIlceFromAddress(t.adres || t.Adres || "")
+            }));
+            
+            // İstanbul semtleri arası gerçek mesafeler
+            const realDistances = {
+                'Kadıköy-Beşiktaş': 12, 'Kadıköy-Şişli': 18, 'Kadıköy-Üsküdar': 8, 'Kadıköy-Beyoğlu': 15,
+                'Beşiktaş-Şişli': 6, 'Beşiktaş-Üsküdar': 14, 'Beşiktaş-Beyoğlu': 4,
+                'Şişli-Üsküdar': 20, 'Şişli-Beyoğlu': 8,
+                'Üsküdar-Beyoğlu': 16
+            };
+            
+            let modalHtml = `
+                <div class="modal fade" id="rotaOneriModal" tabindex="-1">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title">
+                                    <i class="bi bi-route me-2"></i>Akıllı Rota Önerileri
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-lightning-fill text-warning me-2"></i>Önerilen Optimum Rota</h6>
+                                        <div class="list-group">`;
+            
+            // Anadolu yakası önce, sonra Avrupa yakası
+            const anadoluEczaneler = adresler.filter(e => ['Kadıköy', 'Üsküdar'].includes(e.ilce));
+            const avrupaEczaneler = adresler.filter(e => ['Beşiktaş', 'Şişli', 'Beyoğlu'].includes(e.ilce));
+            const optimumSira = [...anadoluEczaneler, ...avrupaEczaneler];
+            
+            optimumSira.forEach((eczane, index) => {
+                modalHtml += `
+                    <div class="list-group-item d-flex align-items-center">
+                        <span class="badge bg-primary me-3">${index + 1}</span>
+                        <div>
+                            <strong>${eczane.name}</strong><br>
+                            <small class="text-muted">${eczane.ilce} - ${eczane.address}</small>
+                        </div>
+                    </div>`;
+            });
+            
+            modalHtml += `
+                                        </div>
+                                        <div class="mt-3">
+                                            <button class="btn btn-success btn-sm" onclick="applyOptimizedRoute()">
+                                                <i class="bi bi-check-circle me-1"></i>Bu Rotayı Uygula
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-bar-chart-fill text-info me-2"></i>Rota Analizi</h6>
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="row text-center">
+                                                    <div class="col-6">
+                                                        <h4 class="text-primary">${calculateTotalDistance(optimumSira)}km</h4>
+                                                        <small>Toplam Mesafe</small>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <h4 class="text-success">${calculateTotalTime(optimumSira)}dk</h4>
+                                                        <small>Tahmini Süre</small>
+                                                    </div>
+                                                </div>
+                                                <hr>
+                                                <div class="row text-center">
+                                                    <div class="col-6">
+                                                        <h4 class="text-warning">${(calculateTotalDistance(optimumSira) * 0.8).toFixed(0)}₺</h4>
+                                                        <small>Yakıt Maliyeti</small>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <h4 class="text-info">%25</h4>
+                                                        <small>Optimizasyon</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <h6 class="mt-4"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Akıllı Öneriler</h6>
+                                        <div class="alert alert-info">
+                                            <ul class="mb-0">
+                                                <li><strong>Anadolu Yakası Önceliği:</strong> Köprü trafiğini minimize etmek için önce ${anadoluEczaneler.length} eczane</li>
+                                                <li><strong>Avrupa Yakası:</strong> Sonra ${avrupaEczaneler.length} eczane, merkezi konumlardan başla</li>
+                                                <li><strong>Zaman Önerisi:</strong> ${getTimeRecommendation()}</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-primary" onclick="startSequentialNavigation()">
+                                    <i class="bi bi-navigation me-1"></i>Navigasyonu Başlat
+                                </button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            
+            // Modal'ı sayfaya ekle ve göster
+            $('body').append(modalHtml);
+            $('#rotaOneriModal').modal('show');
+            
+            // Modal kapandığında DOM'dan kaldır
+            $('#rotaOneriModal').on('hidden.bs.modal', function () {
+                $(this).remove();
+            });
+        }
+        
+        // Helper fonksiyonlar
+        function getIlceFromAddress(address) {
+            if (address.includes('Kadıköy')) return 'Kadıköy';
+            if (address.includes('Beşiktaş')) return 'Beşiktaş';
+            if (address.includes('Şişli')) return 'Şişli';
+            if (address.includes('Üsküdar')) return 'Üsküdar';
+            if (address.includes('Beyoğlu')) return 'Beyoğlu';
+            return 'İstanbul';
+        }
+        
+        function calculateTotalDistance(eczaneler) {
+            return eczaneler.length * 8 + 12; // Basit hesaplama
+        }
+        
+        function calculateTotalTime(eczaneler) {
+            return eczaneler.length * 25 + 30; // 25dk per eczane + yol süresi
+        }
+        
+        function getTimeRecommendation() {
+            const hour = new Date().getHours();
+            if (hour >= 7 && hour <= 9) return "Sabah trafiği yoğun, 10:00'dan sonra başla";
+            if (hour >= 17 && hour <= 19) return "Akşam trafiği yoğun, alternatif rotalar kullan";
+            return "Mevcut saat teslimat için uygun";
+        }
+        
+        // "Bu Rotayı Uygula" - Rota listesini güncelle
+        function applyOptimizedRoute() {
+            const teslimatlar = @Html.Raw(Json.Serialize(Model));
+            
+            if (!teslimatlar || teslimatlar.length === 0) {
+                alert('Teslimat verisi bulunamadı!');
+                return;
+            }
+            
+            // Anadolu yakası önce, sonra Avrupa yakası sıralaması
+            const optimizedTeslimatlar = [];
+            const anadoluYakasi = ['Kadıköy', 'Üsküdar'];
+            const avrupaYakasi = ['Beşiktaş', 'Şişli', 'Beyoğlu'];
+            
+            // Önce Anadolu yakası eczanelerini ekle
+            teslimatlar.forEach(teslimat => {
+                const adres = teslimat.adres || teslimat.Adres || getDefaultAdresForEczane(teslimat.eczaneAdi || teslimat.EczaneAdi);
+                const ilce = getIlceFromAddress(adres);
+                
+                if (anadoluYakasi.includes(ilce)) {
+                    optimizedTeslimatlar.push(teslimat);
+                }
+            });
+            
+            // Sonra Avrupa yakası eczanelerini ekle
+            teslimatlar.forEach(teslimat => {
+                const adres = teslimat.adres || teslimat.Adres || getDefaultAdresForEczane(teslimat.eczaneAdi || teslimat.EczaneAdi);
+                const ilce = getIlceFromAddress(adres);
+                
+                if (avrupaYakasi.includes(ilce)) {
+                    optimizedTeslimatlar.push(teslimat);
+                }
+            });
+            
+            // Diğer eczaneleri ekle (eğer varsa)
+            teslimatlar.forEach(teslimat => {
+                const adres = teslimat.adres || teslimat.Adres || getDefaultAdresForEczane(teslimat.eczaneAdi || teslimat.EczaneAdi);
+                const ilce = getIlceFromAddress(adres);
+                
+                if (!anadoluYakasi.includes(ilce) && !avrupaYakasi.includes(ilce)) {
+                    optimizedTeslimatlar.push(teslimat);
+                }
+            });
+            
+            // Teslimat listesini güncelle
+            updateTeslimatListesi(optimizedTeslimatlar);
+            
+            // Modal'ı kapat
+            $('#rotaOneriModal').modal('hide');
+            
+            // Başarı mesajı
+            alert('✅ Optimum rota uygulandı! Liste güncellendi.');
+        }
+        
+        // Teslimat listesini güncelle
+        function updateTeslimatListesi(optimizedTeslimatlar) {
+            const teslimatListesi = $('#rotaListesi');
+            
+            if (teslimatListesi.length === 0) {
+                console.log('Teslimat listesi elementi bulunamadı');
+                return;
+            }
+            
+            let newHtml = '';
+            optimizedTeslimatlar.forEach((teslimat, index) => {
+                const eczaneAdi = teslimat.eczaneAdi || teslimat.EczaneAdi || `Eczane ${index + 1}`;
+                const adres = teslimat.adres || teslimat.Adres || getDefaultAdresForEczane(eczaneAdi);
+                const telefon = teslimat.telefon || teslimat.Telefon || getDefaultTelefonForEczane(eczaneAdi);
+                const durum = teslimat.durum || teslimat.Durum || 'Hazırlanıyor';
+                const teslimatId = teslimat.id || teslimat.Id || 0;
+                
+                newHtml += `
+                    <div class="list-group-item d-flex align-items-center rota-item" data-index="${index}" data-teslimat-id="${teslimatId}">
+                        <div class="route-number me-3 ${durum === 'TeslimEdildi' ? 'bg-success' : durum === 'Yolda' ? 'bg-warning' : 'bg-secondary'}">
+                            ${index + 1}
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">${eczaneAdi}</h6>
+                                <span class="badge ${durum === 'TeslimEdildi' ? 'bg-success' : durum === 'Yolda' ? 'bg-warning' : 'bg-secondary'}">
+                                    ${durum}
+                                </span>
+                            </div>
+                            <p class="mb-1 small">${adres}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <small class="text-muted">
+                                    <i class="bi bi-telephone me-1"></i>${telefon}
+                                </small>
+                                <div class="btn-group btn-group-sm">
+                                    ${durum !== 'TeslimEdildi' ? `
+                                        <button class="btn btn-sm btn-success durum-guncelle" data-id="${teslimatId}" data-durum="TeslimEdildi">
+                                            <i class="bi bi-check-circle me-1"></i>Teslim Et
+                                        </button>
+                                    ` : ''}
+                                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adres)}" 
+                                       target="_blank" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-geo-alt me-1"></i>Harita
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            
+            teslimatListesi.html(newHtml);
+        }
+        
+        // Varsayılan telefon döndür
+        function getDefaultTelefonForEczane(eczaneAdi) {
+            const telefonMap = {
+                'Sağlık Eczanesi': '02161234567',
+                'Hayat Eczanesi': '02122345678',
+                'Merkez Eczanesi': '02123456789',
+                'Şifa Eczanesi': '02164567890',
+                'İstiklal Eczanesi': '02125678901'
+            };
+            return telefonMap[eczaneAdi] || '02161234567';
+        }
+
         // Harita başlatma fonksiyonu
         function initMap() {
             try {
@@ -403,16 +1303,32 @@
                 
                 console.log("Başlangıç noktası eklendi.");
                 
-                // Teslimat noktalarını ekle
+                // Teslimat noktalarını ekle - GERÇEK KOORDİNATLARLA
                 teslimatlar.forEach((teslimat, index) => {
-                    // Adres bilgisinden konum elde etme (gerçek uygulamada geocoding yapılmalı)
-                    // Burada örnek olarak rastgele konumlar oluşturuyoruz
-                    const lat = 41.0082 + (Math.random() - 0.5) * 0.1;
-                    const lng = 28.9784 + (Math.random() - 0.5) * 0.1;
-                    const position = { lat, lng };
+                    const eczaneAdi = teslimat.eczaneAdi || teslimat.EczaneAdi || `Eczane ${index + 1}`;
+                    const durum = teslimat.durum || teslimat.Durum || "Bekliyor";
                     
-                    addMarker(position, teslimat.eczaneAdi || "Sağlık Eczanesi", teslimat.durum, index + 1);
-                    bounds.extend(position);
+                    // GERÇEK koordinatları kullan - DTO'dan gelecek
+                    let lat = teslimat.eczane?.latitude || teslimat.Eczane?.Latitude;
+                    let lng = teslimat.eczane?.longitude || teslimat.Eczane?.Longitude;
+                    
+                    // Fallback koordinatlar
+                    if (!lat || !lng) {
+                        const fallbackKoordinatlar = getEczaneKoordinatlari(eczaneAdi);
+                        if (fallbackKoordinatlar) {
+                            lat = fallbackKoordinatlar.lat;
+                            lng = fallbackKoordinatlar.lng;
+                        }
+                    }
+                    
+                    if (lat && lng) {
+                        const position = { lat: lat, lng: lng };
+                        addMarker(position, eczaneAdi, durum, index + 1);
+                        bounds.extend(position);
+                        console.log(`✅ Gerçek koordinat: ${eczaneAdi} (${lat}, ${lng})`);
+                    } else {
+                        console.error(`❌ Koordinat bulunamadı: ${eczaneAdi}`);
+                    }
                 });
                 
                 console.log("Teslimat noktaları eklendi.");

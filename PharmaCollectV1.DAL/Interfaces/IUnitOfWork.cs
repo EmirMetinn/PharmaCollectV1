@@ -9,6 +9,7 @@ namespace PharmaCollectV1.DAL.Interfaces
 {
     public interface IUnitOfWork: IDisposable 
     {
+        PharmaCollectDbContext Context { get; }
         IRepository<T> GetRepository<T>() where T : BaseEntity;
         Task<int> SaveAsync();
     }

@@ -13,6 +13,7 @@ namespace PharmaCollectV1.DAL.UnitOfWork
         private readonly PharmaCollectDbContext _context;
         private readonly Dictionary<string, dynamic> _repositories = new();
 
+        public PharmaCollectDbContext Context => _context;
 
         public UnitOfWork(PharmaCollectDbContext context)
         {

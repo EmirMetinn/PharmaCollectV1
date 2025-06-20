@@ -60,6 +60,8 @@ namespace PharmaCollectV1.DAL.Context
             // Sabit tarih kullan
             var baseDate = new DateTime(2023, 1, 1);
             
+            // Identity kullanıcıları Program.cs'de oluşturuluyor
+            
             // İşlem Türleri
             modelBuilder.Entity<IslemTuru>().HasData(
                 new IslemTuru { Id = 1, IslemAdi = "Bakiye Yükleme", CreatedDate = baseDate, Status = DataStatus.Created },
@@ -85,13 +87,24 @@ namespace PharmaCollectV1.DAL.Context
                 new Il { Id = 3, Ad = "İzmir", CreatedDate = baseDate, Status = DataStatus.Created }
             );
             
-            // İlçeler (İstanbul için)
+            // İlçeler
             modelBuilder.Entity<Ilce>().HasData(
+                // İstanbul İlçeleri
                 new Ilce { Id = 1, Ad = "Kadıköy", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
                 new Ilce { Id = 2, Ad = "Beşiktaş", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
                 new Ilce { Id = 3, Ad = "Şişli", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
                 new Ilce { Id = 4, Ad = "Üsküdar", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
-                new Ilce { Id = 5, Ad = "Beyoğlu", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created }
+                new Ilce { Id = 5, Ad = "Beyoğlu", IlId = 1, CreatedDate = baseDate, Status = DataStatus.Created },
+                
+                // Ankara İlçeleri
+                new Ilce { Id = 6, Ad = "Çankaya", IlId = 2, CreatedDate = baseDate, Status = DataStatus.Created },
+                new Ilce { Id = 7, Ad = "Keçiören", IlId = 2, CreatedDate = baseDate, Status = DataStatus.Created },
+                new Ilce { Id = 8, Ad = "Yenimahalle", IlId = 2, CreatedDate = baseDate, Status = DataStatus.Created },
+                
+                // İzmir İlçeleri
+                new Ilce { Id = 9, Ad = "Konak", IlId = 3, CreatedDate = baseDate, Status = DataStatus.Created },
+                new Ilce { Id = 10, Ad = "Karşıyaka", IlId = 3, CreatedDate = baseDate, Status = DataStatus.Created },
+                new Ilce { Id = 11, Ad = "Bornova", IlId = 3, CreatedDate = baseDate, Status = DataStatus.Created }
             );
             
             // Kategoriler
@@ -115,22 +128,28 @@ namespace PharmaCollectV1.DAL.Context
                     Id = 1, 
                     AdSoyad = "Demo Sürücü", 
                     Telefon = "05551234567",
+                    EPosta = "demo@test.com",
+                    PlakaNo = "34 ABC 123",
+                    KullaniciId = null, // Program.cs'de bağlanacak
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 }
             );
             
-            // Demo Eczaneler
+            // Demo Eczaneler - Gerçek Türkiye Adresleri
             modelBuilder.Entity<Eczane>().HasData(
+                // İstanbul Eczaneleri - Gerçek koordinatlarla
                 new Eczane { 
                     Id = 1, 
                     EczaneAdi = "Sağlık Eczanesi", 
                     SahipAdSoyad = "Ahmet Yılmaz", 
-                    Adres = "Bağdat Caddesi No:123, Kadıköy", 
+                    Adres = "Bağdat Caddesi No:385, Selamiali Mahallesi, 34744 Kadıköy/İstanbul", 
                     Telefon = "02161234567", 
                     Bakiye = 5000, 
                     IlceId = 1, 
-                    TicketAdet = 10, 
+                    TicketAdet = 10,
+                    Latitude = 40.9769,
+                    Longitude = 29.0375,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -138,11 +157,13 @@ namespace PharmaCollectV1.DAL.Context
                     Id = 2, 
                     EczaneAdi = "Hayat Eczanesi", 
                     SahipAdSoyad = "Mehmet Demir", 
-                    Adres = "Barbaros Bulvarı No:45, Beşiktaş", 
+                    Adres = "Barbaros Bulvarı No:145, Yıldız Mahallesi, 34349 Beşiktaş/İstanbul", 
                     Telefon = "02122345678", 
                     Bakiye = 7500, 
                     IlceId = 2, 
-                    TicketAdet = 15, 
+                    TicketAdet = 15,
+                    Latitude = 41.0422,
+                    Longitude = 29.0084,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -150,11 +171,13 @@ namespace PharmaCollectV1.DAL.Context
                     Id = 3, 
                     EczaneAdi = "Merkez Eczanesi", 
                     SahipAdSoyad = "Ayşe Kaya", 
-                    Adres = "Halaskargazi Caddesi No:78, Şişli", 
+                    Adres = "Halaskargazi Caddesi No:278, Harbiye Mahallesi, 34367 Şişli/İstanbul", 
                     Telefon = "02123456789", 
                     Bakiye = 3000, 
                     IlceId = 3, 
-                    TicketAdet = 5, 
+                    TicketAdet = 5,
+                    Latitude = 41.0370,
+                    Longitude = 28.9857,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -162,11 +185,13 @@ namespace PharmaCollectV1.DAL.Context
                     Id = 4, 
                     EczaneAdi = "Şifa Eczanesi", 
                     SahipAdSoyad = "Fatma Şahin", 
-                    Adres = "Mimar Sinan Caddesi No:12, Üsküdar", 
+                    Adres = "Hakimiyeti Milliye Caddesi No:56, Doğancılar Mahallesi, 34664 Üsküdar/İstanbul", 
                     Telefon = "02164567890", 
                     Bakiye = 4500, 
                     IlceId = 4, 
-                    TicketAdet = 8, 
+                    TicketAdet = 8,
+                    Latitude = 41.0214,
+                    Longitude = 29.0732,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 },
@@ -174,11 +199,73 @@ namespace PharmaCollectV1.DAL.Context
                     Id = 5, 
                     EczaneAdi = "İstiklal Eczanesi", 
                     SahipAdSoyad = "Ali Öztürk", 
-                    Adres = "İstiklal Caddesi No:56, Beyoğlu", 
+                    Adres = "İstiklal Caddesi No:212, Asmalımescit Mahallesi, 34430 Beyoğlu/İstanbul", 
                     Telefon = "02125678901", 
                     Bakiye = 6000, 
                     IlceId = 5, 
-                    TicketAdet = 12, 
+                    TicketAdet = 12,
+                    Latitude = 41.0369,
+                    Longitude = 28.9784,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                
+                // Ankara Eczaneleri - Gerçek koordinatlarla
+                new Eczane { 
+                    Id = 6, 
+                    EczaneAdi = "Başkent Eczanesi", 
+                    SahipAdSoyad = "Zeynep Arslan", 
+                    Adres = "Tunalı Hilmi Caddesi No:125, Kavaklıdere Mahallesi, 06700 Çankaya/Ankara", 
+                    Telefon = "03124567890", 
+                    Bakiye = 4200, 
+                    IlceId = 6, 
+                    TicketAdet = 8,
+                    Latitude = 39.9208,
+                    Longitude = 32.8597,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Eczane { 
+                    Id = 7, 
+                    EczaneAdi = "Anadolu Eczanesi", 
+                    SahipAdSoyad = "Hasan Kılıç", 
+                    Adres = "Atatürk Bulvarı No:89, Keçiören Merkez Mahallesi, 06280 Keçiören/Ankara", 
+                    Telefon = "03125678901", 
+                    Bakiye = 3800, 
+                    IlceId = 7, 
+                    TicketAdet = 6,
+                    Latitude = 39.9500,
+                    Longitude = 32.8543,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                
+                // İzmir Eczaneleri - Gerçek koordinatlarla
+                new Eczane { 
+                    Id = 8, 
+                    EczaneAdi = "Ege Eczanesi", 
+                    SahipAdSoyad = "Elif Çelik", 
+                    Adres = "Alsancak Caddesi No:67, Alsancak Mahallesi, 35220 Konak/İzmir", 
+                    Telefon = "02323456789", 
+                    Bakiye = 5500, 
+                    IlceId = 9, 
+                    TicketAdet = 11,
+                    Latitude = 38.4192,
+                    Longitude = 27.1287,
+                    CreatedDate = baseDate, 
+                    Status = DataStatus.Created 
+                },
+                new Eczane { 
+                    Id = 9, 
+                    EczaneAdi = "Kordon Eczanesi", 
+                    SahipAdSoyad = "Murat Özkan", 
+                    Adres = "Bostanlı Caddesi No:234, Bostanlı Mahallesi, 35590 Karşıyaka/İzmir", 
+                    Telefon = "02324567890", 
+                    Bakiye = 4800, 
+                    IlceId = 10, 
+                    TicketAdet = 9,
+                    Latitude = 38.4602,
+                    Longitude = 27.1567,
                     CreatedDate = baseDate, 
                     Status = DataStatus.Created 
                 }
