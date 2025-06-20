@@ -97,9 +97,31 @@
           </div>
           <button type="submit" class="btn btn-gradient w-100">Giriş Yap</button>
           <div class="d-flex justify-content-between mt-3">
-            <a href="/Identity/Account/ForgotPassword">Şifremi Unuttum</a>
-            <a href="/Identity/Account/Register">Kayıt Ol</a>
+            <a href="#" id="forgotPasswordLink">Şifremi Unuttum</a>
           </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title w-100 text-center" id="forgotPasswordModalLabel">Şifre Sıfırlama</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form id="forgotPasswordForm" method="post">
+          <div id="forgotPasswordError" class="alert alert-danger d-none"></div>
+          <div id="forgotPasswordSuccess" class="alert alert-success d-none"></div>
+          <div class="mb-3">
+            <label for="Input_Email" class="form-label">E-posta</label>
+            <input type="email" class="form-control" id="Input_Email" name="Input.Email" required autocomplete="username" placeholder="E-posta adresiniz">
+          </div>
+          <button type="submit" class="btn btn-gradient w-100">Şifre Sıfırlama Bağlantısı Gönder</button>
         </form>
       </div>
     </div>
@@ -436,6 +458,48 @@ $(function() {
   $('#loginModal').on('show.bs.modal', function() {
     $('#loginError').addClass('d-none').text('');
     $('#modalLoginForm')[0].reset();
+  });
+});
+</script>
+
+<script>
+$(document).ready(function() {
+  // Şifremi Unuttum linki tıklandığında modalı aç
+  $('#forgotPasswordLink').on('click', function(e) {
+    e.preventDefault();
+    $('#loginModal').modal('hide');
+    setTimeout(function() {
+      $('#forgotPasswordModal').modal('show');
+    }, 400);
+  });
+
+  // Şifre sıfırlama formu submit
+  $('#forgotPasswordForm').on('submit', function(e) {
+    e.preventDefault();
+    $('#forgotPasswordError').addClass('d-none').text('');
+    $('#forgotPasswordSuccess').addClass('d-none').text('');
+    $.ajax({
+      url: '/Identity/Account/ForgotPassword',
+      type: 'POST',
+      data: $(this).serialize(),
+      success: function(data, status, xhr) {
+        if (xhr.responseURL && xhr.responseURL.includes('ForgotPasswordConfirmation')) {
+          $('#forgotPasswordSuccess').removeClass('d-none').text('Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.');
+          $('#Input_Email').val('');
+          $('#forgotPasswordError').addClass('d-none').text('');
+        } else {
+          var errorMatch = $(data).find('.validation-summary-errors, .text-danger[role=alert]').text().trim();
+          if (errorMatch) {
+            $('#forgotPasswordError').removeClass('d-none').text(errorMatch);
+          } else {
+            $('#forgotPasswordError').removeClass('d-none').text('Böyle bir kullanıcı bulunamadı.');
+          }
+        }
+      },
+      error: function(xhr) {
+        $('#forgotPasswordError').removeClass('d-none').text('Bir hata oluştu. Lütfen tekrar deneyin.');
+      }
+    });
   });
 });
 </script>

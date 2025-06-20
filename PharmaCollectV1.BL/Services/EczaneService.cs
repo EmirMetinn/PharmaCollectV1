@@ -9,6 +9,8 @@ using PharmaCollectV1.DAL.Repositories;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Linq;
+using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.AspNetCore.Identity;
 
 namespace PharmaCollectV1.BL.Services
 {
@@ -17,12 +19,16 @@ namespace PharmaCollectV1.BL.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IRepository <Eczane> _eczaneRepository;
+        private readonly IEmailSender _emailSender;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public EczaneService(IUnitOfWork unitOfWork, IMapper mapper)
+        public EczaneService(IUnitOfWork unitOfWork, IMapper mapper, IEmailSender emailSender, UserManager<IdentityUser> userManager)
         {
             _unitOfWork = unitOfWork;
             _eczaneRepository = _unitOfWork.GetRepository<Eczane>();
             _mapper = mapper;
+            _emailSender = emailSender;
+            _userManager = userManager;
         }
 
         public async Task<List<EczaneDTO>> GetAllAsync()
@@ -87,6 +93,20 @@ namespace PharmaCollectV1.BL.Services
             entity.OnaylandiMi = true;
             _eczaneRepository.Update(entity);
             await _unitOfWork.SaveAsync();
+
+            // Kullanıcıya e-posta gönder
+            if (!string.IsNullOrEmpty(entity.KullaniciId))
+            {
+                var user = await _userManager.FindByIdAsync(entity.KullaniciId);
+                if (user != null && !string.IsNullOrEmpty(user.Email))
+                {
+                    await _emailSender.SendEmailAsync(
+                        user.Email,
+                        "Eczane Başvurunuz Onaylandı",
+                        $"Sayın {entity.SahipAdSoyad}, eczane başvurunuz onaylanmıştır. Sisteme giriş yapabilirsiniz."
+                    );
+                }
+            }
         }
 
         public async Task ReddetAsync(int id)

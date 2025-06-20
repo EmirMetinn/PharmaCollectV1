@@ -12,6 +12,7 @@ using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.UnitOfWork;
 using Microsoft.AspNetCore.Identity;
 using AutoMapper;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 namespace PharmaCollectV1.BL
 {
@@ -20,7 +21,14 @@ namespace PharmaCollectV1.BL
         public static IServiceCollection AddBusinessLayer(this IServiceCollection services, IConfiguration configuration)
         {
             // Service Layer
-            services.AddScoped<IEczaneService, EczaneService>();
+            services.AddScoped<IEczaneService, EczaneService>(provider =>
+            {
+                var unitOfWork = provider.GetRequiredService<IUnitOfWork>();
+                var mapper = provider.GetRequiredService<IMapper>();
+                var emailSender = provider.GetRequiredService<IEmailSender>();
+                var userManager = provider.GetRequiredService<UserManager<IdentityUser>>();
+                return new EczaneService(unitOfWork, mapper, emailSender, userManager);
+            });
             services.AddScoped<IIhaleService, IhaleService>();
             services.AddScoped<IIlService, IlService>();
             services.AddScoped<IIlceService, IlceService>();
