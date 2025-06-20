@@ -15,6 +15,7 @@ namespace PharmaCollectV1.BL.Services
 {
     public class IhaleService : IIhaleService
     {
+
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IRepository<Ihale> _ihaleRepository; 
