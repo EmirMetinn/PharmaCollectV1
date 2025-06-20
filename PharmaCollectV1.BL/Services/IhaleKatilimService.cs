@@ -87,5 +87,26 @@ namespace PharmaCollectV1.BL.Services
             _ihaleKatilimRepository.Add(yeniKatilim);
             await _unitOfWork.SaveAsync();
         }
+
+        public async Task<bool> KatilAsync(int ihaleId, int eczaneId, decimal teklifFiyati)
+        {
+            try
+            {
+                var yeniKatilim = new IhaleKatilim
+                {
+                    EczaneId = eczaneId,
+                    IhaleId = ihaleId,
+                    TalepMiktar = (int)teklifFiyati // Simplified mapping
+                };
+
+                _ihaleKatilimRepository.Add(yeniKatilim);
+                await _unitOfWork.SaveAsync();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
     }
 }

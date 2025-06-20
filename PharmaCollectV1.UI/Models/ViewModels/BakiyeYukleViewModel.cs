@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.UI.Models.ViewModels
 {
@@ -8,6 +9,14 @@ namespace PharmaCollectV1.UI.Models.ViewModels
         [Range(1, 50000, ErrorMessage = "Bakiye miktarı 1 ₺ ile 50.000 ₺ arasında olmalıdır")]
         [Display(Name = "Yüklenecek Miktar")]
         public decimal Miktar { get; set; }
+
+        [Required(ErrorMessage = "Yüklenecek miktar zorunludur")]
+        [Range(1, 50000, ErrorMessage = "Yüklenecek miktar 1 ₺ ile 50.000 ₺ arasında olmalıdır")]
+        [Display(Name = "Yüklenecek Miktar")]
+        public decimal YuklenecekMiktar { get; set; }
+
+        [Display(Name = "Açıklama")]
+        public string Aciklama { get; set; } = "";
 
         [Display(Name = "Mevcut Bakiye")]
         public decimal MevcutBakiye { get; set; }
@@ -26,5 +35,8 @@ namespace PharmaCollectV1.UI.Models.ViewModels
 
         // Quick amount buttons
         public decimal[] HizliMiktarlar { get; set; } = { 100, 250, 500, 1000, 2500, 5000 };
+
+        // Bakiye işlemleri listesi
+        public List<BakiyeIslemDTO> BakiyeIslemleri { get; set; } = new List<BakiyeIslemDTO>();
     }
 } 

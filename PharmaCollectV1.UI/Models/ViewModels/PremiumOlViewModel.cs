@@ -1,3 +1,4 @@
+using PharmaCollectV1.BL.DTOs;
 using System.ComponentModel.DataAnnotations;
 
 namespace PharmaCollectV1.UI.Models.ViewModels
@@ -68,5 +69,29 @@ namespace PharmaCollectV1.UI.Models.ViewModels
 
         // Seçilen pakete göre bitiş tarihi
         public DateTime YeniBitisTarihi => DateTime.Now.AddDays(SecilenPaketSure);
+
+        public PremiumUyelikDTO? MevcutUyelik { get; set; }
+        
+        [Display(Name = "Paket Türü")]
+        public string SecilenPaket { get; set; } = "Aylık";
+        
+        // Premium paket bilgileri
+        public Dictionary<string, decimal> PaketFiyatlari { get; set; } = new Dictionary<string, decimal>
+        {
+            { "Aylık", 50m },
+            { "3 Aylık", 120m },
+            { "6 Aylık", 200m },
+            { "Yıllık", 350m }
+        };
+        
+        public List<string> PremiumOzellikler { get; set; } = new List<string>
+        {
+            "Sınırsız ihale katılımı",
+            "Gelişmiş analitik raporlar",
+            "Öncelikli müşteri desteği",
+            "Özel indirimler ve kampanyalar",
+            "Gelişmiş filtreleme seçenekleri",
+            "Otomatik bildirimler"
+        };
     }
 } 

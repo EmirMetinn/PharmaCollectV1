@@ -1,0 +1,260 @@
+@model PharmaCollectV1.UI.Models.ViewModels.IhalelerViewModel
+
+@{
+    ViewData["Title"] = "İhale Yönetimi";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-primary">
+                    <i class="bi bi-trophy"></i> İhale Yönetimi
+                </h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-area="Eczane" asp-controller="EczaneDashboard" asp-action="Index">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active">İhale Yönetimi</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- İhale Özet Kartları -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Katılabileceğim</h6>
+                            <h3>@(Model.KatilabilecegiIhaleler?.Count() ?? 0)</h3>
+                            <small>İhale</small>
+                        </div>
+                        <i class="bi bi-trophy fa-2x opacity-75"></i>
+                    </div>
+                </div>
+                <div class="card-footer bg-primary">
+                    <a asp-action="KatilabilecegiIhaleler" class="text-white text-decoration-none">
+                        <small>Detayları görüntüle <i class="bi bi-arrow-right"></i></small>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Katıldığım</h6>
+                            <h3>@(Model.KatildigiIhaleler?.Count() ?? 0)</h3>
+                            <small>İhale</small>
+                        </div>
+                        <i class="bi bi-check-circle fa-2x opacity-75"></i>
+                    </div>
+                </div>
+                <div class="card-footer bg-success">
+                    <a asp-action="KatildigiIhaleler" class="text-white text-decoration-none">
+                        <small>Detayları görüntüle <i class="bi bi-arrow-right"></i></small>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Aktif İhaleler</h6>
+                            <h3>@(Model.KatilabilecegiIhaleler?.Count(x => DateTime.Now >= x.BaslangicTarihi && DateTime.Now <= x.BitisTarihi) ?? 0)</h3>
+                            <small>İhale</small>
+                        </div>
+                        <i class="bi bi-clock fa-2x opacity-75"></i>
+                    </div>
+                </div>
+                <div class="card-footer bg-warning">
+                    <a asp-action="KatilabilecegiIhaleler" class="text-white text-decoration-none">
+                        <small>Aktif ihaleleri gör <i class="bi bi-arrow-right"></i></small>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Son 3 Gün</h6>
+                            <h3>@(Model.KatilabilecegiIhaleler?.Count(x => (x.BitisTarihi - DateTime.Now).Days <= 3 && DateTime.Now <= x.BitisTarihi) ?? 0)</h3>
+                            <small>İhale</small>
+                        </div>
+                        <i class="bi bi-exclamation-triangle fa-2x opacity-75"></i>
+                    </div>
+                </div>
+                <div class="card-footer bg-info">
+                    <a asp-action="KatilabilecegiIhaleler" class="text-white text-decoration-none">
+                        <small>Acil ihaleleri gör <i class="bi bi-arrow-right"></i></small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana İşlem Butonları -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-gear"></i> İhale İşlemleri
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a asp-action="KatilabilecegiIhaleler" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-trophy"></i>
+                                    <div>
+                                        <strong>Katılabileceğim İhaleler</strong><br>
+                                        <small>Mevcut ihaleleri görüntüle ve katıl</small>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a asp-action="KatildigiIhaleler" class="btn btn-success btn-lg">
+                                    <i class="bi bi-check-circle"></i>
+                                    <div>
+                                        <strong>Katıldığım İhaleler</strong><br>
+                                        <small>Teklif verdiğim ihaleleri takip et</small>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Son İhaleler Listesi -->
+    @if (Model.KatilabilecegiIhaleler != null && Model.KatilabilecegiIhaleler.Any())
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-list-ul"></i> Son İhaleler
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Ürün</th>
+                                        <th>Tedarikçi</th>
+                                        <th>İhale Fiyatı</th>
+                                        <th>Hedef Miktar</th>
+                                        <th>Bitiş Tarihi</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var ihale in Model.KatilabilecegiIhaleler.Take(5))
+                                    {
+                                        var kalanGun = (ihale.BitisTarihi - DateTime.Now).Days;
+                                        var ihaleDurumu = DateTime.Now < ihale.BaslangicTarihi ? "Henüz Başlamadı" : 
+                                                         DateTime.Now > ihale.BitisTarihi ? "Sona Erdi" : "Devam Ediyor";
+                                        
+                                        <tr>
+                                            <td>
+                                                <strong>@ihale.UrunAdi</strong>
+                                            </td>
+                                            <td>@ihale.TedarikciAdi</td>
+                                            <td>
+                                                <span class="fw-bold text-primary">@ihale.UrunIhaleFiyati.ToString("C2")</span>
+                                            </td>
+                                            <td>@ihale.HedefMiktar.ToString("N0") adet</td>
+                                            <td>
+                                                @ihale.BitisTarihi.ToString("dd.MM.yyyy")
+                                                @if (kalanGun > 0 && DateTime.Now <= ihale.BitisTarihi)
+                                                {
+                                                    <br><span class="badge @(kalanGun <= 1 ? "bg-danger" : kalanGun <= 3 ? "bg-warning" : "bg-info")">@kalanGun gün kaldı</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <span class="badge @(DateTime.Now > ihale.BitisTarihi ? "bg-secondary" : 
+                                                                    DateTime.Now < ihale.BaslangicTarihi ? "bg-warning" : "bg-success")">
+                                                    @ihaleDurumu
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a asp-action="IhaleDetay" asp-route-id="@ihale.Id" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-eye"></i> Detay
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="text-center">
+                            <a asp-action="KatilabilecegiIhaleler" class="btn btn-primary">
+                                <i class="bi bi-list"></i> Tüm İhaleleri Görüntüle
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-info-circle display-1 text-muted mb-3"></i>
+                        <h4 class="text-muted">Katılabileceğiniz İhale Bulunamadı</h4>
+                        <p class="text-muted">
+                            Şu anda bölgenizde açık olan herhangi bir ihale bulunmamaktadır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+    </script>
+} 

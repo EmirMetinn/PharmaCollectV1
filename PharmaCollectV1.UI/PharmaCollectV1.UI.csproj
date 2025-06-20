@@ -7,6 +7,17 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Compile Remove="Areas\Eczane\Data\**" />
+	  <Compile Remove="Areas\Eczane\Models\**" />
+	  <Content Remove="Areas\Eczane\Data\**" />
+	  <Content Remove="Areas\Eczane\Models\**" />
+	  <EmbeddedResource Remove="Areas\Eczane\Data\**" />
+	  <EmbeddedResource Remove="Areas\Eczane\Models\**" />
+	  <None Remove="Areas\Eczane\Data\**" />
+	  <None Remove="Areas\Eczane\Models\**" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.2.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.5">
 			<PrivateAssets>all</PrivateAssets>
@@ -28,8 +39,6 @@
 	<ItemGroup>
 		<Folder Include="Areas\Admin\Controllers\" />
 		<Folder Include="Areas\Admin\Views\" />
-		<Folder Include="Areas\Eczane\Data\" />
-		<Folder Include="Areas\Eczane\Models\ViewModels\" />
 		<Folder Include="wwwroot\assets\img\" />
 	</ItemGroup>
 

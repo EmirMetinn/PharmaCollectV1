@@ -12,6 +12,6 @@ namespace PharmaCollectV1.BL.Interfaces
         Task UpdateAsync(IhaleKatilimDTO dto);
         Task DeleteAsync(IhaleKatilimDTO dto);
         Task IhaleyeKatilAsync(int eczaneId, int ihaleId, int talepMiktar);
-
+        Task<bool> KatilAsync(int ihaleId, int eczaneId, decimal teklifFiyati);
     }
 } 

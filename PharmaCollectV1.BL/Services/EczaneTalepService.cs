@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using PharmaCollectV1.BL.DTOs;
 using PharmaCollectV1.BL.Interfaces;
+using PharmaCollectV1.Core.Entities.Abstract;
 using PharmaCollectV1.Core.Entities.Concrete;
 using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
@@ -16,6 +17,7 @@ namespace PharmaCollectV1.BL.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IRepository<EczaneTalep> _eczaneTalepRepository;
+
 
         public EczaneTalepService(IUnitOfWork unitOfWork, IMapper mapper)
         {
@@ -62,6 +64,10 @@ namespace PharmaCollectV1.BL.Services
             await _unitOfWork.SaveAsync();
         }
 
-        
+        public async Task<List<EczaneTalepDTO>> GetByEczaneIdAsync(int eczaneId)
+        {
+            var talepler = await _eczaneTalepRepository.Search(x=>x.EczaneId==eczaneId);
+            return _mapper.Map<List<EczaneTalepDTO>>(talepler);
+        }
     }
 } 

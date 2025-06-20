@@ -1,0 +1,182 @@
+@model PharmaCollectV1.UI.Models.ViewModels.SatinAlimGecmisiViewModel
+
+@{
+    ViewData["Title"] = "Satın Alım Geçmişi";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Satın Alım Geçmişi</h3>
+                    <div class="card-tools">
+                        <span class="badge bg-primary">Toplam Harcama: @Model.ToplamHarcama.ToString("C")</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- Özet Bilgiler -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Toplam İşlem</h5>
+                                    <h3 class="text-primary">@Model.SatinAlimlar.Count()</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Bu Ay</h5>
+                                    <h3 class="text-info">@Model.SatinAlimlar.Count(s => s.IslemTarihi.Month == DateTime.Now.Month)</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Bu Yıl</h5>
+                                    <h3 class="text-success">@Model.SatinAlimlar.Count(s => s.IslemTarihi.Year == DateTime.Now.Year)</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Ortalama</h5>
+                                    <h3 class="text-warning">@(Model.SatinAlimlar.Any() ? Model.SatinAlimlar.Average(s => s.Tutar).ToString("C") : "0 ₺")</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Satın Alım Listesi -->
+                    @if (Model.SatinAlimlar != null && Model.SatinAlimlar.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Tarih</th>
+                                        <th>İşlem Türü</th>
+                                        <th>Açıklama</th>
+                                        <th>Tutar</th>
+                                        <th>Durum</th>
+                                        <th>Detaylar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var satinAlim in Model.SatinAlimlar.OrderByDescending(s => s.IslemTarihi))
+                                    {
+                                        <tr>
+                                            <td>@satinAlim.IslemTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                                            <td>
+                                                <span class="badge bg-info">@satinAlim.IslemTuru</span>
+                                            </td>
+                                            <td>@satinAlim.Aciklama</td>
+                                            <td>
+                                                <strong class="text-danger">@satinAlim.Tutar.ToString("C")</strong>
+                                            </td>
+                                            <td>
+                                                <span class="badge @(satinAlim.Durum == "Tamamlandı" ? "bg-success" : 
+                                                                    satinAlim.Durum == "Beklemede" ? "bg-warning" : 
+                                                                    satinAlim.Durum == "İptal" ? "bg-danger" : "bg-secondary")">
+                                                    @satinAlim.Durum
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                        data-bs-toggle="modal" 
+                                                        data-bs-target="#detayModal" 
+                                                        data-id="@satinAlim.Id"
+                                                        data-tarih="@satinAlim.IslemTarihi.ToString("dd.MM.yyyy HH:mm")"
+                                                        data-turu="@satinAlim.IslemTuru"
+                                                        data-aciklama="@satinAlim.Aciklama"
+                                                        data-tutar="@satinAlim.Tutar.ToString("C")"
+                                                        data-durum="@satinAlim.Durum">
+                                                    Görüntüle
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            Henüz herhangi bir satın alım işleminiz bulunmamaktadır.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detay Modal -->
+<div class="modal fade" id="detayModal" tabindex="-1" aria-labelledby="detayModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="detayModalLabel">İşlem Detayları</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Tarih:</dt>
+                    <dd class="col-sm-8" id="modalTarih"></dd>
+                    
+                    <dt class="col-sm-4">İşlem Türü:</dt>
+                    <dd class="col-sm-8" id="modalTuru"></dd>
+                    
+                    <dt class="col-sm-4">Açıklama:</dt>
+                    <dd class="col-sm-8" id="modalAciklama"></dd>
+                    
+                    <dt class="col-sm-4">Tutar:</dt>
+                    <dd class="col-sm-8" id="modalTutar"></dd>
+                    
+                    <dt class="col-sm-4">Durum:</dt>
+                    <dd class="col-sm-8" id="modalDurum"></dd>
+                </dl>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Modal detay doldurma
+        var detayModal = document.getElementById('detayModal');
+        detayModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            
+            document.getElementById('modalTarih').textContent = button.getAttribute('data-tarih');
+            document.getElementById('modalTuru').textContent = button.getAttribute('data-turu');
+            document.getElementById('modalAciklama').textContent = button.getAttribute('data-aciklama');
+            document.getElementById('modalTutar').textContent = button.getAttribute('data-tutar');
+            document.getElementById('modalDurum').textContent = button.getAttribute('data-durum');
+        });
+    </script>
+} 

@@ -11,6 +11,7 @@ namespace PharmaCollectV1.BL.DTOs
         public string Telefon { get; set; }
         public int TicketAdet { get; set; }
         public decimal Bakiye { get; set; }
+        public DateTime CreatedDate { get; set; }
         
         // Premium Üyelik Alanları
         public string? UyelikTipi { get; set; } = "Standart";

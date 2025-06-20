@@ -40,15 +40,6 @@ namespace PharmaCollectV1.BL.Services
 
             return _mapper.Map<EczaneDTO>(entity);
         }
-
-
-        public async Task AddAsync(EczaneDTO dto)
-        {
-            var entity = _mapper.Map<Eczane>(dto);
-            _eczaneRepository.Add(entity);
-            await _unitOfWork.SaveAsync();
-        }
-
         public async Task UpdateAsync(EczaneDTO dto)
         {
             var entity = _mapper.Map<Eczane>(dto);
@@ -58,14 +49,6 @@ namespace PharmaCollectV1.BL.Services
 
             _eczaneRepository.Update(entity);
             await _unitOfWork.SaveAsync(); ;
-        }
-
-        public async Task DeleteAsync(EczaneDTO dto)
-        {
-            var entity = _mapper.Map<Eczane>(dto);
-            _eczaneRepository.Delete(entity);
-            await _unitOfWork.SaveAsync();
-
         }
         public async Task<int> GetAktifIhaleSayisiAsync(int eczaneId)
         {

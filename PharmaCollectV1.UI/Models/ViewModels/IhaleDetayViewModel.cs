@@ -6,6 +6,7 @@ namespace PharmaCollectV1.UI.Models.ViewModels
     {
         public IhaleDTO Ihale { get; set; }
         public List<IhaleKatilimDTO> Katilimlar { get; set; }
+        public int EczaneId { get; set; }
         public bool TicketYeterliMi { get; set; }
         public bool KatildiMi { get; set; }
         public decimal BeklenenKar { get; set; }

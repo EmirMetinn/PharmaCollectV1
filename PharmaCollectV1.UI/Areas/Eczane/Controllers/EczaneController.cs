@@ -98,44 +98,6 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
 
             return View(models);
         }
-
-        public async Task<IActionResult> Create()
-        {
-            var ilceler =
-            ViewBag.Ilceler = await _ilceService.GetAllAsync();
-            var model = new EczaneViewModel();
-            await FillDropdowns(model);
-            return View(model);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(EczaneViewModel model)
-        {
-            ModelState.Remove("Ilceler");
-            if (!ModelState.IsValid)
-            {
-                await FillDropdowns(model);
-                return View(model);
-            }
-
-            var dto = new EczaneDTO
-            {
-                EczaneAdi = model.EczaneAdi,
-                SahipAdSoyad = model.SahipAdSoyad,
-                Adres = model.Adres,
-                Telefon = model.Telefon,
-                TicketAdet = model.TicketAdet,
-                Bakiye = model.Bakiye,
-                IlceId = model.IlceId,
-                KullaniciId = 1 // Sabit kullanıcı ID
-            };
-
-            await _eczaneService.AddAsync(dto);
-            TempData["SuccessMessage"] = "Eczane başarıyla eklendi.";
-            return RedirectToAction("Index");
-        }
-
         public async Task<IActionResult> Edit(int id)
         {
             var dto = await _eczaneService.GetByIdAsync(id);
@@ -207,44 +169,6 @@ namespace PharmaCollectV1.UI.Areas.Eczane.Controllers
             };
 
             return View(model);
-        }
-
-        public async Task<IActionResult> Delete(int id)
-        {
-            var dto = await _eczaneService.GetByIdAsync(id);
-            if (dto == null) return NotFound();
-
-            var model = new EczaneViewModel
-            {
-                Id = dto.Id,
-                EczaneAdi = dto.EczaneAdi
-            };
-
-            return View(model);
-        }
-
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            try
-            {
-                var dto = await _eczaneService.GetByIdAsync(id);
-                if (dto == null)
-                {
-                    TempData["ErrorMessage"] = "Eczane bulunamadı.";
-                    return RedirectToAction("Index");
-                }
-
-                await _eczaneService.DeleteAsync(dto);
-                TempData["SuccessMessage"] = "Eczane başarıyla silindi.";
-                return RedirectToAction("Index");
-            }
-            catch (Exception ex)
-            {
-                TempData["ErrorMessage"] = $"Eczane silinirken hata oluştu: {ex.Message}";
-                return RedirectToAction("Index");
-            }
         }
 
         public async Task<IActionResult> Profile(int? id)

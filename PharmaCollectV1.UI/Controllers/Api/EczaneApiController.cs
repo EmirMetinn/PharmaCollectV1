@@ -76,40 +76,6 @@ namespace PharmaCollectV1.UI.Controllers.Api
                 return StatusCode(500, "Eczane getirilemedi");
             }
         }
-
-        /// <summary>
-        /// Yeni eczane oluşturur
-        /// </summary>
-        /// <param name="eczaneDto">Eczane bilgileri</param>
-        /// <returns>Oluşturulan eczane</returns>
-        /// <response code="201">Başarıyla oluşturuldu</response>
-        /// <response code="400">Geçersiz veri</response>
-        /// <response code="500">Sunucu hatası</response>
-        [HttpPost]
-        [ProducesResponseType(typeof(EczaneDTO), StatusCodes.Status201Created)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<ActionResult<EczaneDTO>> Create([FromBody] EczaneDTO eczaneDto)
-        {
-            try
-            {
-                if (!ModelState.IsValid)
-                {
-                    return BadRequest(ModelState);
-                }
-
-                _logger.LogInformation("Yeni eczane oluşturuluyor: {EczaneAdi}", eczaneDto.EczaneAdi);
-                await _eczaneService.AddAsync(eczaneDto);
-                
-                return CreatedAtAction(nameof(GetById), new { id = eczaneDto.Id }, eczaneDto);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Eczane oluşturulurken hata oluştu: {EczaneAdi}", eczaneDto.EczaneAdi);
-                return StatusCode(500, "Eczane oluşturulamadı");
-            }
-        }
-
         /// <summary>
         /// Eczane bilgilerini günceller
         /// </summary>
@@ -154,40 +120,6 @@ namespace PharmaCollectV1.UI.Controllers.Api
             {
                 _logger.LogError(ex, "Eczane güncellenirken hata oluştu: {EczaneId}", id);
                 return StatusCode(500, "Eczane güncellenemedi");
-            }
-        }
-
-        /// <summary>
-        /// Eczane siler
-        /// </summary>
-        /// <param name="id">Eczane ID</param>
-        /// <returns>Silme sonucu</returns>
-        /// <response code="204">Başarıyla silindi</response>
-        /// <response code="404">Eczane bulunamadı</response>
-        /// <response code="500">Sunucu hatası</response>
-        [HttpDelete("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> Delete([Required] int id)
-        {
-            try
-            {
-                var eczane = await _eczaneService.GetByIdAsync(id);
-                if (eczane == null)
-                {
-                    return NotFound($"ID: {id} olan eczane bulunamadı");
-                }
-
-                _logger.LogInformation("Eczane siliniyor: {EczaneId}", id);
-                await _eczaneService.DeleteAsync(eczane);
-                
-                return NoContent();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Eczane silinirken hata oluştu: {EczaneId}", id);
-                return StatusCode(500, "Eczane silinemedi");
             }
         }
 

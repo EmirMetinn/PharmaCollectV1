@@ -18,7 +18,8 @@ namespace PharmaCollectV1.BL.MappingProfiles
                 .ForMember(dest => dest.IlAdi, opt => opt.MapFrom(src => src.Ilce.Il.Ad))
                 .ForMember(dest => dest.UyelikTipi, opt => opt.MapFrom(src => src.UyelikTipi))
                 .ForMember(dest => dest.PremiumBaslangic, opt => opt.MapFrom(src => src.PremiumBaslangic))
-                .ForMember(dest => dest.PremiumBitis, opt => opt.MapFrom(src => src.PremiumBitis));
+                .ForMember(dest => dest.PremiumBitis, opt => opt.MapFrom(src => src.PremiumBitis))
+                .ForMember(dest => dest.CreatedDate, opt => opt.MapFrom(src => src.CreatedDate));
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using PharmaCollectV1.BL.DTOs;
 
 namespace PharmaCollectV1.UI.Models.ViewModels
 {
@@ -21,6 +22,10 @@ namespace PharmaCollectV1.UI.Models.ViewModels
 
         [Display(Name = "Aktif Mi")]
         public bool AktifMi { get; set; }
+        
+        // Premium specific properties
+        public PremiumUyelikDTO? MevcutUyelik { get; set; }
+        public decimal MevcutBakiye { get; set; }
         
         // Navigation Property
         public EczaneViewModel Eczane { get; set; }

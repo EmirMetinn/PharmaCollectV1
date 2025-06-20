@@ -7,6 +7,7 @@ using PharmaCollectV1.DAL.Interfaces;
 using PharmaCollectV1.DAL.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace PharmaCollectV1.BL.Services
@@ -37,6 +38,41 @@ namespace PharmaCollectV1.BL.Services
             return _mapper.Map<PremiumUyelikDTO>(entity);
         }
 
+        public async Task<PremiumUyelikDTO?> GetByEczaneIdAsync(int eczaneId)
+        {
+            var entities = await _premiumUyelikRepository.Search(x => x.EczaneId == eczaneId);
+            var entity = entities.FirstOrDefault();
+            return entity != null ? _mapper.Map<PremiumUyelikDTO>(entity) : null;
+        }
+
+        public async Task<bool> SatinAlAsync(int eczaneId, string paketTuru)
+        {
+            try
+            {
+                var yeniUyelik = new PremiumUyelik
+                {
+                    EczaneId = eczaneId,
+                    BaslangicTarihi = DateTime.Now,
+                    BitisTarihi = paketTuru switch
+                    {
+                        "Aylık" => DateTime.Now.AddMonths(1),
+                        "3 Aylık" => DateTime.Now.AddMonths(3),
+                        "6 Aylık" => DateTime.Now.AddMonths(6),
+                        "Yıllık" => DateTime.Now.AddYears(1),
+                        _ => DateTime.Now.AddMonths(1)
+                    }
+                };
+
+                _premiumUyelikRepository.Add(yeniUyelik);
+                await _unitOfWork.SaveAsync();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public async Task AddAsync(PremiumUyelikDTO dto)
         {
             var entity = _mapper.Map<PremiumUyelik>(dto);
@@ -49,7 +85,7 @@ namespace PharmaCollectV1.BL.Services
             var entity = _mapper.Map<PremiumUyelik>(dto);
 
             if (entity == null)
-                throw new Exception("Premiun �yelik bulunamad�");
+                throw new Exception("Premiun �yelik bulunamad�");
 
             _premiumUyelikRepository.Update(entity);
             await _unitOfWork.SaveAsync();

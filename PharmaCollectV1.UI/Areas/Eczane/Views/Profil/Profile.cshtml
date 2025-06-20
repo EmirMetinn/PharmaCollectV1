@@ -214,7 +214,7 @@
                         <p class="text-muted small">
                             Premium üyelik ile daha fazla özellikten yararlanabilirsiniz.
                         </p>
-                        <a asp-action="PremiumOl" class="btn btn-warning w-100">
+                        <a asp-controller="Profil" asp-action="PremiumOl" class="btn btn-warning w-100">
                             <i class="fas fa-crown"></i> Premium Ol
                         </a>
                     }
@@ -233,13 +233,13 @@
                         <button class="btn btn-outline-primary" onclick="location.href='@Url.Action("Edit", "Eczane", new { id = 1 })'">
                             <i class="fas fa-edit"></i> Bilgilerimi Güncelle
                         </button>
-                        <a asp-action="BakiyeYukle" class="btn btn-outline-success">
+                        <a asp-controller="GecmisIslemler" asp-action="BakiyeYukle" class="btn btn-outline-success">
                             <i class="fas fa-credit-card"></i> Bakiye Yükle
                         </a>
-                        <a asp-action="TicketSatinAl" class="btn btn-outline-info">
+                        <a asp-controller="Profil" asp-action="TicketSatinAl" class="btn btn-outline-info">
                             <i class="fas fa-ticket-alt"></i> Ticket Satın Al
                         </a>
-                        <a asp-area="Eczane" asp-controller="Eczane" asp-action="KatilabilecegiIhaleler" class="btn btn-outline-warning">
+                        <a asp-area="Eczane" asp-controller="Ihaleler" asp-action="KatilabilecegiIhaleler" class="btn btn-outline-warning">
                             <i class="fas fa-gavel"></i> İhaleleri Görüntüle
                         </a>
                         <a asp-area="Eczane" asp-controller="Teslimatlar" asp-action="Index" class="btn btn-outline-secondary">
