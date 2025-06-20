@@ -40,7 +40,7 @@ namespace PharmaCollectV1.BL.Services
 
         public async Task<EczaneDTO> GetByIdAsync(int id)
         {
-            var entity = await _eczaneRepository
+            var entity =  _eczaneRepository
                 .GetQueryable()
                 .Include(x => x.Ilce)
                 .ThenInclude(i => i.Il)
