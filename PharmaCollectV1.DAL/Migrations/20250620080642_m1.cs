@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace PharmaCollectV1.DAL.Migrations
 {
     /// <inheritdoc />
-    public partial class v1 : Migration
+    public partial class m1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -364,7 +364,7 @@ namespace PharmaCollectV1.DAL.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Ad = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PiyasaFiyati = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    UrunResim = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UrunResim = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     MarkaId = table.Column<int>(type: "int", nullable: false),
                     KategoriId = table.Column<int>(type: "int", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),

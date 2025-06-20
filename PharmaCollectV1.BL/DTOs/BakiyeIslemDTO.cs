@@ -18,7 +18,11 @@ namespace PharmaCollectV1.BL.DTOs
         
         // Sadece düz metin navigation adları
         public string OdemeSekli { get; set; }
-        public string EczaneAdi { get; set; }
-        public string IslemTuruAdi { get; set; }
+        public string EczaneAdi => Eczane?.EczaneAdi ?? "N/A";
+        public string IslemTuruAdi => IslemTuru?.IslemAdi ?? "N/A";
+        
+        // Navigation Properties
+        public EczaneDTO Eczane { get; set; }
+        public IslemTuruDTO IslemTuru { get; set; }
     }
 } 

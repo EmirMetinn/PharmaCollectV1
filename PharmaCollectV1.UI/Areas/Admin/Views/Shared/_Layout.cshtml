@@ -30,6 +30,71 @@
             padding-top: .5rem;
             overflow-x: hidden;
             overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #ccc #f1f1f1;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+
+        /* Premium Üyelikler özel simge */
+        .premium-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: white;
+            font-size: 8px;
+            padding: 2px 4px;
+            border-radius: 8px;
+            margin-left: 8px;
+            font-weight: bold;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .premium-badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+        }
+
+        .premium-icon {
+            color: #FFD700;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .premium-icon:hover {
+            color: #FFA500;
+            text-shadow: 0 0 10px rgba(255, 165, 0, 0.6);
+            transform: scale(1.1);
+        }
+
+        /* Basit yanıp sönme efekti */
+        .premium-badge {
+            opacity: 0.9;
+        }
+
+        .nav-link:hover .premium-badge {
+            opacity: 1;
+            background: linear-gradient(45deg, #FFA500, #FF8C00);
+        }
+
+        .nav-link:hover .premium-icon {
+            color: #FF8C00;
         }
         
         .navbar-brand {
@@ -109,12 +174,37 @@
     <div class="container-fluid">
         <div class="row">
             <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
-                <div class="position-sticky pt-3">
+                <div class="sidebar-sticky pt-3">
                     <ul class="nav flex-column">
                         <li class="nav-item">
                             <a class="nav-link" href="@Url.Action("Index", "Home", new { area = "Admin" })">
                                 <i class="bi bi-house-door me-2"></i>
                                 Dashboard
+                            </a>
+                        </li>
+                    </ul>
+
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                        <span>FİNANSAL YÖNETİM</span>
+                    </h6>
+                    <ul class="nav flex-column mb-2">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="PremiumUyelik" asp-action="Index">
+                                <i class="bi bi-crown me-2 premium-icon"></i>
+                                Premium Üyelikler
+                                <span class="premium-badge">NEW</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="BakiyeIslem" asp-action="Index">
+                                <i class="bi bi-cash-coin me-2"></i>
+                                Bakiye İşlemleri
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="IslemTuru" asp-action="Index">
+                                <i class="bi bi-tags me-2"></i>
+                                İşlem Türleri
                             </a>
                         </li>
                     </ul>
@@ -207,7 +297,14 @@
                                 Sürücüler
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Teslimat" asp-action="Index">
+                                <i class="fas fa-truck me-2"></i>
+                                Teslimat Takibi
+                            </a>
+                        </li>
                     </ul>
+
                 </div>
             </nav>
 

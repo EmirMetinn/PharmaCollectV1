@@ -37,9 +37,30 @@ public class GenericRepository<T> : IRepository<T> where T : BaseEntity
 
     public void Delete(T entity) // Soft delete
     {
+        // Bu satır kritik: Aynı ID ile zaten izlenen varsa çıkar
+        var trackedEntity = _context.ChangeTracker.Entries<T>()
+                                    .FirstOrDefault(e => e.Entity.Id == entity.Id);
+
+        if (trackedEntity != null)
+        {
+            _context.Entry(trackedEntity.Entity).State = EntityState.Detached;
+        }
+
         entity.DeletedDate = DateTime.Now;
         entity.Status = DataStatus.Deleted;
-        _dbSet.Update(entity);
+
+        _context.Entry(entity).State = EntityState.Modified;
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        var entity = await _dbSet.FindAsync(id);
+        if (entity == null) return;
+
+        entity.DeletedDate = DateTime.Now;
+        entity.Status = DataStatus.Deleted;
+
+        _context.Entry(entity).State = EntityState.Modified;
     }
 
     public void Remove(T entity) // Hard delete
@@ -50,6 +71,24 @@ public class GenericRepository<T> : IRepository<T> where T : BaseEntity
     public async Task<T> GetById(int id)
     {
         return await _dbSet.FirstOrDefaultAsync(x => x.Id == id && x.Status != DataStatus.Deleted);
+    }
+
+    public async Task<T> GetByIdWithIncludes(int id)
+    {
+        var query = _dbSet.Where(x => x.Id == id && x.Status != DataStatus.Deleted).AsQueryable();
+        
+        // Tüm navigasyon özelliklerini otomatik olarak dahil et
+        var entityType = _context.Model.FindEntityType(typeof(T));
+        if (entityType != null)
+        {
+            var navigations = entityType.GetNavigations();
+            foreach (var navigation in navigations)
+            {
+                query = query.Include(navigation.Name);
+            }
+        }
+
+        return await query.FirstOrDefaultAsync();
     }
 
     public Task<T> GetDeletedById(int id)

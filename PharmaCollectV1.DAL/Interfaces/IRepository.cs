@@ -42,6 +42,12 @@ public interface IRepository<T> where T : class
     public void Delete(T entity);
 
     /// <summary>
+    /// ID'ye göre silme (gerçekten silme değil durumunu silindi yapacak)
+    /// </summary>
+    /// <param name="id"></param>
+    public Task DeleteAsync(int id);
+
+    /// <summary>
     /// Türe göre silme (gerçekten silecek)
     /// </summary>
     /// <param name="entity"></param>
@@ -73,6 +79,13 @@ public interface IRepository<T> where T : class
     /// </summary>
     /// <returns></returns>
     public Task<List<T>> GetAllWithIncludes();
+
+    /// <summary>
+    /// Id'ye göre getir (Include ile)
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    public Task<T> GetByIdWithIncludes(int id);
 
 
 

@@ -12,8 +12,8 @@ using PharmaCollectV1.DAL.Context;
 namespace PharmaCollectV1.DAL.Migrations
 {
     [DbContext(typeof(PharmaCollectDbContext))]
-    [Migration("20250620043259_v1")]
-    partial class v1
+    [Migration("20250620120126_PremiumSeedData")]
+    partial class PremiumSeedData
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -271,6 +271,52 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("OdemeGecmisiId");
 
                     b.ToTable("BakiyeIslem");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Aciklama = "Bakiye yükleme",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 1,
+                            IslemTarihi = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IslemTuruId = 1,
+                            Status = 1,
+                            Tutar = 1000m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Aciklama = "Premium üyelik ödemesi",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 2,
+                            IslemTarihi = new DateTime(2022, 12, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IslemTuruId = 3,
+                            Status = 1,
+                            Tutar = 2500m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Aciklama = "İhale katılım ödemesi",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 1,
+                            IslemTarihi = new DateTime(2022, 12, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IslemTuruId = 2,
+                            Status = 1,
+                            Tutar = -500m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Aciklama = "İade işlemi",
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 3,
+                            IslemTarihi = new DateTime(2022, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IslemTuruId = 4,
+                            Status = 1,
+                            Tutar = 750m
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.Eczane", b =>
@@ -1286,6 +1332,38 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("EczaneId");
 
                     b.ToTable("PremiumUyelik");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AktifMi = true,
+                            BaslangicTarihi = new DateTime(2025, 6, 13, 15, 1, 23, 649, DateTimeKind.Local).AddTicks(1534),
+                            BitisTarihi = new DateTime(2025, 7, 13, 15, 1, 23, 655, DateTimeKind.Local).AddTicks(6546),
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 1,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AktifMi = true,
+                            BaslangicTarihi = new DateTime(2022, 11, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            BitisTarihi = new DateTime(2023, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AktifMi = false,
+                            BaslangicTarihi = new DateTime(2022, 11, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            BitisTarihi = new DateTime(2022, 12, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EczaneId = 3,
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("PharmaCollectV1.Core.Entities.Concrete.SatisIlan", b =>
@@ -1784,7 +1862,6 @@ namespace PharmaCollectV1.DAL.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("UrunResim")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -1862,6 +1939,48 @@ namespace PharmaCollectV1.DAL.Migrations
                     b.HasIndex("IlceId");
 
                     b.ToTable("YakinIlce");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlceId = 1,
+                            Status = 1,
+                            YakinIlceId = 4
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlceId = 1,
+                            Status = 1,
+                            YakinIlceId = 5
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlceId = 2,
+                            Status = 1,
+                            YakinIlceId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlceId = 2,
+                            Status = 1,
+                            YakinIlceId = 5
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedDate = new DateTime(2023, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IlceId = 3,
+                            Status = 1,
+                            YakinIlceId = 5
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
